@@ -40,3 +40,14 @@ log/
 experiments/local/
 *.db3
 *.mcap
+
+# SO100 local-only assets
+*.kicad_prl
+*-backups/
+*.kicad_pcb.lck
+.DS_Store
+__MACOSX/
+/vision/pivision/PiVision5/
+/vision/vision_lab/data/
+/vision/vision_lab/runs/
+/vision/vision_lab/vision-lab-models/

@@ -8,7 +8,7 @@
 
 A development platform derived from the SO-100 manipulator, combining custom power distribution electronics, embedded supervision, ROS 2, computer vision and a structured verification process. This repository initially contains engineering documentation, not a fully operational robot or a validated safety system.
 
-**Current release:** `v0.1.0` is the preliminary document baseline. Repository organization and tracking have subsequently been added. Hardware and application code are not yet imported.
+**Development baseline:** preliminary engineering documentation and imported hardware/vision sources. Physical validation and missing dependencies remain open.
 
 ![Proposed system architecture](architecture/SYS-002.svg)
 
@@ -34,13 +34,13 @@ A development platform derived from the SO-100 manipulator, combining custom pow
 ```text
 architecture/     System diagrams, interfaces and fault trees
 docs/            Academic reports and LaTeX sources
-hardware/        Electrical design notes; KiCad import pending
-mechanical/      CAD, drawings and mechanical configuration (pending)
+hardware/        PCB sources, fabrication files and verification evidence
+mechanical/      STL print files; editable CAD pending
 firmware/        Embedded controller sources (pending)
 ros2_ws/         ROS 2 workspace (pending)
 software/        Software architecture
 kinematics/      Mathematical notes and a generic 2R example
-vision/          Benchmark methodology; pipeline import pending
+vision/          PiVision8, Vision Lab and benchmark methodology
 validation/      FMEA, requirement traceability and test register
 experiments/     Experiment records and reviewed evidence
 scripts/         Repository integrity checks
@@ -88,3 +88,15 @@ SPDX-License-Identifier: CERN-OHL-S-2.0
 Source location: https://github.com/shynoba/SO100-Robotics-Platform
 
 Third-party components retain their respective licenses.
+
+<!-- SO100-IMPORT-2026-12-17 -->
+## Imported development sources
+
+- [PCB design and manufacturing](hardware/PCB_IMPORT.md) — V2.30 R11d prototype; supplied checks require reconciliation with the delivered file.
+- [PiVision8 and Vision Lab](vision/IMPORT_STATUS.md) — source baseline; V5 prerequisite supplied locally; exact model files still needed.
+- [Mechanical print files](mechanical/STL_IMPORT.md) — supplied STL meshes; editable CAD not yet supplied.
+- [Vision technical notes (PDF)](docs/vision/Vision_Robotique.pdf).
+- [Import status and limitations](docs/IMPORT_2026-12-17.md).
+
+These are development snapshots, not a validated hardware/software release. Review licences and test evidence before distribution.
+<!-- /SO100-IMPORT-2026-12-17 -->
