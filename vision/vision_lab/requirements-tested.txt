@@ -1,0 +1,13 @@
+# Versions des dépendances directes validées sur ce Mac, Python 3.13.
+# Lecture des métadonnées installées ; ce fichier n'est pas un verrou complet
+# de toutes les dépendances transitives ni une garantie pour chaque plateforme.
+ultralytics==8.4.175
+torch==2.14.1
+torchvision==0.29.1
+Pillow==12.3.0
+numpy==2.5.4
+ncnn==1.0.20260526
+pnnx==20260526
+onnx==1.23.2
+onnxslim==0.1.98
+onnxruntime==1.31.0

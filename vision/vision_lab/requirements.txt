@@ -1,0 +1,11 @@
+# Optionnel : l'application de préparation fonctionne sans ces dépendances.
+# Install-YOLO.command installe le véritable moteur d'entraînement et de prédiction.
+ultralytics>=8.4.14,<9
+Pillow>=10,<13
+# Conversion explicite : aucun pip lancé automatiquement pendant un export.
+ncnn==1.0.20260526
+# Version recommandée par le moteur officiel Ultralytics (stabilité du convertisseur).
+pnnx==20260526
+onnx>=1.12,<2
+onnxslim>=0.1.82
+onnxruntime>=1.17,<2

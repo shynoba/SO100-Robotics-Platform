@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#152b29">
+  <meta name="description" content="Votre atelier local pour préparer des images, entraîner YOLO et tester la vision de votre robot.">
+  <title>Vision Lab — L’atelier de votre robot</title>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigation principale">
+      <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>vision<span class="brand-light">lab</span><small>ATELIER DE VISION</small></span></a>
+      <div class="project-switch"><span class="tiny-label">PROJET LOCAL</span><button id="project-button"><span class="project-dot"></span><span id="sidebar-project">Mon robot</span><span class="icon" data-icon="settings"></span></button></div>
+      <nav id="navigation">
+        <a href="#overview" data-route="overview"><span class="icon" data-icon="grid"></span>Vue d’ensemble</a>
+        <span class="nav-label">APPRENTISSAGE</span>
+        <a href="#images" data-route="images"><span class="icon" data-icon="image"></span>Images<span class="nav-count" id="images-count">0</span></a>
+        <a href="#annotate" data-route="annotate"><span class="icon" data-icon="box"></span>Annoter<span class="nav-count" id="review-count">0</span></a>
+        <a href="#train" data-route="train"><span class="icon" data-icon="spark"></span>Entraîner</a>
+        <a href="#test" data-route="test"><span class="icon" data-icon="play"></span>Tester & exporter</a>
+      </nav>
+      <div class="sidebar-bottom"><button id="pi-button"><span class="icon" data-icon="cpu"></span><span>Raspberry Pi<small id="pi-sidebar-status">À connecter</small></span><i class="connection-dot" id="pi-dot"></i></button><div class="local-note"><span class="icon" data-icon="lock"></span>Données sur votre Mac</div><button class="help-button" id="help-button"><span class="icon" data-icon="help"></span>Guide de démarrage</button></div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar"><div class="breadcrumb"><span>LABORATOIRE</span><i>/</i><strong id="header-project">Mon robot</strong></div><div class="topbar-actions"><span class="save-status" id="save-status"><i></i>Enregistré localement</span><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Mode sombre" aria-pressed="false" title="Passer au mode sombre"><span class="icon" data-icon="sun" aria-hidden="true"></span><span class="theme-label">Mode clair</span></button></div></header>
+      <main id="main" tabindex="-1"></main>
+      <footer class="app-footer"><span>Vision Lab <b>2.0</b></span><span>Du premier exemple au modèle de votre robot.</span><span id="engine-footer">Vérification du moteur…</span></footer>
+    </div>
+  </div>
+  <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+  <input id="test-file-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+  <input id="restore-input" type="file" accept=".zip,application/zip" hidden>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+  <div id="toasts" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>

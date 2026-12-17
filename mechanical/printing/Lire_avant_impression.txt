@@ -1,0 +1,4 @@
+Pièces imprimables du robot avec pince horizontale.
+Coordonnées en millimètres.
+Imprimer Pince_Pivot_Arm et Pince_Cilinder deux fois chacun, et toutes les autres pièces une fois.
+Le format STL ne conserve pas la couleur. Choisir le filament bleu dans le logiciel de découpe.

@@ -1,0 +1,8 @@
+# Local prerequisite until provenance/redistribution verified
+/PiVision5/
+.env
+*.pt
+*.onnx
+*.bin
+*.param
+__pycache__/
