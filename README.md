@@ -2,6 +2,7 @@
 
 [![Engineering status](https://img.shields.io/badge/status-preliminary-lightgrey)](ROADMAP.md)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0002--5741--6472-A6CE39)](https://orcid.org/0009-0002-5741-6472)
+[![Hardware License: CERN-OHL-S-2.0](https://img.shields.io/badge/Hardware%20License-CERN--OHL--S--2.0-blue.svg)](hardware/LICENSE)
 
 **Independent robotics engineering project — Benjamin Piras** · [Portfolio](https://benjaminpiras.com/) · [ORCID](https://orcid.org/0009-0002-5741-6472)
 
