@@ -1,0 +1,324 @@
+\documentclass[11pt,a4paper,oneside,openany]{report}
+\usepackage[margin=20mm,top=23mm,bottom=23mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,tabularx,array,booktabs,xcolor,colortbl,enumitem,graphicx,tikz,fancyhdr,hyperref,caption,titlesec}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\definecolor{navy}{gray}{0.13}\definecolor{teal}{gray}{0.28}\definecolor{muted}{gray}{0.25}\definecolor{pale}{gray}{0.95}\definecolor{line}{gray}{0.8}\definecolor{warn}{gray}{0.15}
+\hypersetup{hidelinks,pdftitle={Analyse des risques et conception des fonctions de sécurité d'un robot manipulateur SO-100},pdfauthor={Benjamin Piras}}
+\setlength{\parindent}{1em}\setlength{\parskip}{3pt}\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{4pt}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[R]{\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}}
+\titleformat{\chapter}[display]{\normalfont\Large}{\chaptertitlename\ \thechapter}{12pt}{\huge}
+\titlespacing*{\chapter}{0pt}{0pt}{20pt}
+\titleformat{\section}{\normalfont\Large}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\normalfont\large}{\thesubsection}{0.75em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+\captionsetup{font=small,labelfont=bf,justification=centering,skip=5pt}
+\newcommand{\callout}[2]{\par\medskip\noindent\textbf{#1.} #2\par\medskip}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\thead}[1]{\textbf{#1}}
+\newcommand{\hdr}{\rowcolor{black!10}}
+\newcommand{\src}[1]{[#1]}
+\setcounter{tocdepth}{1}\setcounter{secnumdepth}{2}
+\begin{document}
+\begin{titlepage}
+\centering
+{\large Faculté des Sciences et Ingénierie de Sorbonne Université\par}
+\vspace{2.8cm}
+{\Large\bfseries Analyse des risques et conception des fonctions de sécurité d’un robot manipulateur SO-100\par}
+\vspace{0.6cm}
+{\large Étude préliminaire de la sûreté de fonctionnement d’un système à deux bras\par}
+\vspace{1.8cm}
+{\large Benjamin Piras\par}
+\vspace{1.6cm}
+{Licence 3 -- Électronique, Électrotechnique, Automatique\\Mineure Mathématiques\par}
+\vspace{0.8cm}
+{Projet personnel de robotique\par}
+\vfill
+{17 décembre 2026\par}
+\medskip
+{Référence BP-SO100-SAF-001 -- Révision 0.2\par}
+\end{titlepage}
+\pagenumbering{roman}
+\chapter*{English Summary}
+\addcontentsline{toc}{chapter}{English Summary}
+This report presents a preliminary safety engineering study of a modified SO-100 robotic platform with two 12 V power distribution branches, a Raspberry Pi 4 and embedded supervision. The aim is to identify hazardous situations, analyse failure modes and define verifiable safety requirements before powered integration. The study considers electrical overload, unintended motion, loss of holding torque, thermal hazards and perception failures. A qualitative risk assessment and failure mode and effects analysis are combined with electrical sizing estimates and a proposed verification and validation plan. A theoretical simultaneous stall current of 27 A for ten servomotors exceeds the stated 16 A supply capacity; this is a worst-case estimate rather than a measured operating current. The proposed safety architecture distinguishes functional control from independent energy isolation, and explicitly accounts for gravitational hazards. The PCB schematics, final component values and physical test results have not been independently reviewed. Therefore, the report does not establish regulatory compliance or safety certification.\par
+\medskip\noindent\textbf{Keywords:} robotics, risk assessment, FMEA, electrical protection, functional safety, verification and validation.
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+Ce rapport présente une étude préliminaire de sécurité appliquée à une plateforme robotique SO-100 modifiée. Le système étudié comprend deux branches de distribution de puissance à 12 V, une supervision embarquée et une chaîne de perception. L’objectif est de déterminer les situations dangereuses, d’identifier les défaillances susceptibles de les provoquer et de spécifier les mesures de réduction ainsi que les essais permettant de les vérifier. La démarche associe une appréciation qualitative des risques, une analyse des modes de défaillance, de leurs effets et de leur criticité (AMDEC), des calculs de dimensionnement et une proposition d’architecture d’arrêt. Le courant de blocage théorique simultané des dix servomoteurs atteint 27 A, contre 16 A annoncés pour l’alimentation. Ce résultat souligne la nécessité de coordonner les protections électriques et de caractériser les régimes transitoires. La perte de couple et les risques liés à la gravité sont étudiés indépendamment de la coupure de puissance. Les schémas définitifs et les résultats expérimentaux n’ayant pas été examinés, les conclusions restent préliminaires et ne constituent pas une certification.\par
+\medskip\noindent\textbf{Mots-clés :} robotique, analyse des risques, AMDEC, électronique de puissance, sécurité, validation expérimentale.
+\tableofcontents
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{Table des figures}\listoffigures
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{Liste des tableaux}\listoftables
+\chapter*{Liste des acronymes}
+\addcontentsline{toc}{chapter}{Liste des acronymes}
+\begin{tabular}{@{}ll@{}}
+AMDEC & Analyse des modes de défaillance, de leurs effets et de leur criticité\\
+BOM & Bill of Materials (nomenclature des composants)\\
+DRC & Design Rule Check (contrôle des règles de conception)\\
+MCU & Microcontroller Unit\\
+NPR & Nombre de priorité du risque\\
+PCB & Printed Circuit Board\\
+PL & Performance Level\\
+ROS & Robot Operating System\\
+TTL & Transistor-Transistor Logic\\
+UVLO & Under-Voltage Lockout\\
+YOLO & You Only Look Once\\
+\end{tabular}
+\clearpage\pagenumbering{arabic}
+\chapter{Introduction}\section{Contexte et problématique}
+Le développement d’un robot manipulateur ne se limite pas à la réalisation d’une chaîne de commande fonctionnelle. Une défaillance électrique, logicielle ou mécanique peut entraîner une perte de maîtrise du mouvement ou de l’énergie. La problématique de cette étude est donc la suivante : comment identifier les risques d’un prototype robotique à deux bras, spécifier les mesures de réduction nécessaires et préparer une validation expérimentale traçable ?
+
+Le SO-100 est une plateforme robotique expérimentale dérivée du projet LeRobot \cite{ref1,ref2}. La modification étudiée ajoute une distribution de puissance à deux branches, une supervision embarquée et une chaîne de perception. L'objectif est de construire un dossier de preuves traçable, et non de revendiquer prématurément une sûreté de fonctionnement.
+\subsection{Résultats clés de la revue}
+\par\noindent\captionof{table}{Synthèse des décisions de conception}\par\smallskip\begin{tabularx}{\linewidth}{L{29mm}Y Y}
+\hdr\thead{Priorité}&\thead{Constat}&\thead{Décision de conception}\\
+\rowcolor{pale} P0 · Énergie & 10 servos C018 à 2,7 A au blocage donnent 27 A théoriques, hors pince et auxiliaires ; source annoncée 16 A. & Budget de courant par voie, limitation coordonnée et essais sur charge électronique.\\
+P0 · Mouvement & Un défaut logiciel, une perte TTL ou une remise sous tension peut créer ou maintenir un mouvement. & Autorisation matérielle indépendante à étudier ; arrêt verrouillé et réarmement volontaire séparé du départ.\\
+\rowcolor{pale} P0 · Gravité & La coupure du couple ne garantit pas l'immobilité ; le bras ou la charge peut tomber. & Retenue mécanique, posture de test, confinement et définition d'un état sûr par scénario.\\
+P1 · Thermique & PCB compact 2 couches, cuivre 1 oz : courant admissible non démontré. & Revue de routage, calcul des pertes, mesures de température stabilisée.\\
+\rowcolor{pale} P1 · Perception & YOLO et ROS 2 sont des composants fonctionnels non qualifiés de sécurité. & Aucun crédit de protection des personnes attribué à la vision ou au logiciel seul.\\
+\end{tabularx}
+\subsection{Hypothèses de travail et limites}
+Configuration communiquée : 5 STS3215-C018 par bras, deux bus TTL indépendants ; pince ST100 envisagée, nombre exact et courant à confirmer. Alimentation externe 12 V / 200 W (16 A annoncés). Carte V2.21, 90 × 70 mm, 2 couches, 1 oz, DRC annoncé valide. Aucun fichier KiCad, BOM final, schéma mécanique ni relevé de test de puissance n'a été examiné dans cette révision. Les données de conception communiquées ne valent donc pas vérification de leur implémentation.
+
+\callout{Décision de passage}{Pas de fonctionnement motorisé libre avant la clôture des prérequis P0. La mise sous tension initiale doit être réalisée avec énergie limitée, zone isolée et opérateur compétent.}
+
+\chapter{Architecture du système robotique}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,box/.style={draw=navy,rounded corners=2pt,align=center,minimum height=11mm,text width=34mm,fill=white}, arrow/.style={-{Stealth[length=2mm]},thick,draw=navy}]
+\node[box] (s) at (1.9,0) {Alim. externe\\12 V / 16 A annoncé};
+\node[box] (f) at (6.2,0) {Fusible d'entrée\\MOSFET à vérifier};
+\node[box] (r) at (10.5,0) {Distribution 12 V\\carte V2.21};
+\node[box] (a) at (8.4,-2.0) {eFuse A + INA226\\5 servos A};
+\node[box] (b) at (12.7,-2.0) {eFuse B + INA226\\5 servos B};
+\node[box] (p) at (1.9,-2.0) {Raspberry Pi 4\\ROS 2 / YOLO26n};
+\node[box] (c) at (1.9,-3.9) {Caméra / interface\\opérateur};
+\node[box] (m) at (6.2,-3.9) {XIAO ESP32-C6\\Supervision / SPI};
+\node[box,draw=teal,dashed,text width=47mm] (e) at (11.8,-3.9) {Arrêt matériel indépendant\\proposé, non démontré};
+\draw[arrow] (s)--(f);\draw[arrow] (f)--(r);\draw[arrow] (r.south)--++(0,-.35)-|(a.north);\draw[arrow] (r.south)--++(0,-.35)-|(b.north);
+\draw[arrow,dashed,draw=muted] (c)--(p);\draw[arrow,dashed,draw=muted] (p.east)--++(.55,0)|-(m.west);\draw[arrow,dashed,draw=muted] (m.north)--++(0,.2)-|(a.south west);\draw[arrow,dashed,draw=muted] (m.north)--++(0,.2)-|(b.south west);
+\draw[arrow,dashed,draw=teal] (e.north)--++(0,.65)-|(a.south east);\draw[arrow,dashed,draw=teal] (e.north)--++(0,.65)-|(b.south east);
+\end{tikzpicture}
+\end{center}
+\captionof{figure}[Architecture fonctionnelle du système]{Schéma fonctionnel, non électrique. Traits pleins : puissance principale ; pointillés clairs : interfaces fonctionnelles simplifiées ; pointillés foncés : fonction d'arrêt proposée. La topologie physique, les chemins de retour et l'indépendance restent à vérifier.}
+\section{Inventaire de la configuration}
+\par\noindent\captionof{table}{Inventaire des sous-systèmes et état des preuves}\par\smallskip\begin{tabularx}{\linewidth}{L{38mm}Y L{35mm}}
+\hdr\thead{Sous-système}&\thead{Éléments / fonctions}&\thead{État de preuve}\\
+Puissance & 2 TPS259824LNRGER, 2 INA226, Si7145DP, fusible entrée, buck 5 V, LDO 3,3 V, 470 µF annoncé. & Conception communiquée\\
+\rowcolor{pale} Commande & 2 bus TTL ; CH343, USB-C ; ESP32-C6 et Raspberry Pi 4 8 Go. & Intégration à vérifier\\
+Mécanique & Bras imprimés, articulations, pince, fixation de base, charge utile. & Géométrie non fournie\\
+\rowcolor{pale} Perception & YOLO26n / NCNN, ROS 2 ; prototype vision documenté \cite{ref12}. & Démo fonctionnelle ; pas de qualification sécurité\\
+\end{tabularx}
+\section{Limites d'utilisation proposées}
+Essais sur établi fixé, en zone interdite aux tiers ; un opérateur formé, sans contact avec les axes pendant leur activation. Pas d'usage collaboratif, médical, industriel ni de manipulation d'objets dangereux. Montage, calibrage, nettoyage, maintenance, mise hors service et erreurs de branchement entrent dans le périmètre d'analyse.
+
+\chapter{Analyse des dangers et appréciation du risque}
+Méthode qualitative de projet inspirée de l'ISO 12100 \cite{ref3} : identifier le danger, le scénario d'exposition et le dommage, puis réduire le risque par conception intrinsèque, protections et informations d'utilisation, dans cet ordre. Les scores ne sont pas une méthode normative de détermination de PLr.
+\par\noindent\captionof{table}{Échelle qualitative d’appréciation du risque}\par\smallskip\begin{tabularx}{\linewidth}{L{31mm}Y Y}
+\hdr\thead{Échelle}&\thead{Gravité S (dommage)}&\thead{Probabilité P (exposition, événement, évitement)}\\
+1 & Blessure mineure & Rare, évitable dans les conditions définies\\
+2 & Blessure réversible nécessitant des soins & Occasionnelle ou évitement incertain\\
+3 & Blessure grave ou séquelle & Plausible lors des usages ou défauts prévisibles\\
+4 & Dommage critique, potentiellement fatal & Fréquente ou difficilement évitable\\
+\end{tabularx}
+\vspace{2mm}
+\par\noindent\begin{minipage}[t]{.43\linewidth}
+\textbf{Matrice initiale : R = S × P}\par\smallskip
+\begin{tabular}{c|cccc}
+S / P & 1 & 2 & 3 & 4\\\hline
+4 & \cellcolor{yellow!25}4 & \cellcolor{orange!35}8 & \cellcolor{red!25}12 & \cellcolor{red!25}16\\
+3 & \cellcolor{green!15}3 & \cellcolor{yellow!25}6 & \cellcolor{orange!35}9 & \cellcolor{red!25}12\\
+2 & \cellcolor{green!15}2 & \cellcolor{yellow!25}4 & \cellcolor{yellow!25}6 & \cellcolor{orange!35}8\\
+1 & \cellcolor{green!15}1 & \cellcolor{green!15}2 & \cellcolor{green!15}3 & \cellcolor{yellow!25}4\\
+\end{tabular}
+\end{minipage}\hfill\begin{minipage}[t]{.53\linewidth}
+\small 1–3 : faible ; 4–6 : modéré ; 8–9 : élevé ; 12–16 : critique. Toute gravité 4 impose une revue spécifique, même avec un score faible. Les estimations initiales sont conservatrices et doivent être revues après mesures. Aucun score résiduel n'est attribué avant preuve.
+\end{minipage}
+\section{Registre des dangers (avant crédit des mesures)}
+\par
+{\small\captionof{table}{Scénarios dangereux et mesures de réduction}\par\smallskip\begin{tabularx}{\linewidth}{L{10mm}Y L{17mm}Y}
+\hdr\thead{ID}&\thead{Danger / situation dangereuse}&\thead{S,P,R}&\thead{Réduction prioritaire / exigence}\\
+H01 & Écrasement, pincement entre axes, pince et établi. & 3,3,9 & Zone exclue, limites mécaniques et logicielles ; E03, E06.\\
+\rowcolor{pale}H02 & Collision ou mouvement inattendu (commande, reboot). & 3,3,9 & Autorisation, timeout, arrêt et réarmement ; E01–E04.\\
+H03 & Chute de bras/objet sur perte du couple ; basculement. & 3,3,9 & Fixation, retenue, charge limitée ; E05–E06.\\
+\rowcolor{pale}H04 & Échauffement, brûlure, départ de feu sur surcharge ou court-circuit. & 4,3,12 & Coordination protections, thermique ; E07–E09.\\
+H05 & Choc électrique côté secteur de l'alimentation externe. & 4,2,8 & Alimentation fermée adaptée, protection des connexions ; E10.\\
+\rowcolor{pale}H06 & Erreur de perception, calibration ou cible hors espace autorisé. & 3,3,9 & Validation indépendante de trajectoire et fraîcheur ; E11.\\
+H07 & Perte d'une branche affectant l'autre ; défaut commun 12 V ou GND. & 3,3,9 & Essai de défaut transversal, arrêt global si nécessaire ; E12.\\
+\end{tabularx}}
+
+\chapter{Analyse des modes de défaillance}\section{AMDEC électronique}
+L'AMDEC (analyse des modes de défaillance, de leurs effets et de leur criticité) complète l'analyse des dangers : elle part d'un composant ou d'une fonction et remonte jusqu'au dommage système. Démarche inspirée de l'IEC 60812 \cite{ref4}. Les notes sont des hypothèses d'ingénierie, pas des taux de panne mesurés.
+\smallskip
+\textbf{Cotation AMDEC :} G = gravité (1 à 4, échelle S) ; O = occurrence estimée (1 rare, 2 occasionnelle, 3 plausible, 4 fréquente) ; D = difficulté de détection avant effet dangereux (1 évidente, 2 détectable, 3 difficile, 4 non démontrée). NPR = G × O × D. P0 si G=4 ou NPR $\geq 32$ ; P1 si NPR $\geq 16$ sinon P2. Le NPR n'est pas une autorisation d'acceptation du risque.
+\par
+{\footnotesize\captionof{table}{AMDEC électronique}\par\smallskip\begin{tabularx}{\linewidth}{L{9mm}L{31mm}Y Y L{17mm}L{13mm}}
+\hdr\thead{ID}&\thead{Mode / cause}&\thead{Effets locaux et système}&\thead{Détection / réduction proposée}&\thead{G/O/D}&\thead{NPR}\\
+F01 & Court-circuit 12 V (câble ou servo) & Surintensité, chute de tension, feu, arrêt autre voie. H04/H07. & eFuse, fusible coordonné ; vérifier sélectivité. T02/T04. & 4/3/2 & 24 P0\\
+\rowcolor{pale}F02 & eFuse ne coupe plus (défaut interne, EN) & Puissance maintenue malgré défaut ; protection perdue. H02/H04. & Coupure amont indépendante, retour d'état, essai défaut simulé. T09. & 4/2/4 & 32 P0\\
+F03 & eFuse coupe à tort (pic de courant, thermique) & Perte de couple et chute ; arrêt des mouvements. H03. & Retenue mécanique, réglage validé, arrêt verrouillé. T03/T10. & 3/3/3 & 27 P1\\
+\rowcolor{pale}F04 & INA226 muet ou dérive (I²C, shunt) & Courant sous-estimé, surcharge non signalée. H04. & Test de plausibilité, timeout, protection matérielle distincte. T05. & 4/2/3 & 24 P0\\
+F05 & Piste, via ou bornier résistif & Point chaud, chute de tension, dommage PCB. H04. & Kelvin, revue cuivre, thermographie, couple de serrage. T03. & 4/3/3 & 36 P0\\
+\rowcolor{pale}F06 & Alimentation s'effondre / brownout & Reset logique, perte de couple ou reprise intempestive. H02/H03/H07. & UVLO, reset sûr, limitation globale, retenue. T04/T07. & 3/3/3 & 27 P1\\
+F07 & Retour d'énergie / surtension & Dégradation du bus, reset, claquage. H04/H07. & Mesure transitoires, limitation ou absorption à dimensionner. T06. & 4/2/3 & 24 P0\\
+\rowcolor{pale}F08 & Injection 12 V en aval des protections / retour USB & Contournement de la coupure, retour de courant. H02/H04. & Cartographier tous les chemins, interdire alimentation parallèle non étudiée. T01/T09. & 4/2/4 & 32 P0\\
+\end{tabularx}}
+\callout{Point critique}{Deux eFuses ne constituent pas deux canaux redondants de sécurité : elles protègent deux charges distinctes et partagent notamment la source 12 V.}
+
+\clearpage\section{AMDEC de la commande, de la perception et de la mécanique}
+\par
+{\footnotesize\captionof{table}{AMDEC de la commande et de la mécanique}\par\smallskip\begin{tabularx}{\linewidth}{L{9mm}L{31mm}Y Y L{17mm}L{13mm}}
+\hdr\thead{ID}&\thead{Mode / cause}&\thead{Effets locaux et système}&\thead{Détection / réduction proposée}&\thead{G/O/D}&\thead{NPR}\\
+F09 & Bus TTL interrompu ou trame invalide & Servo peut conserver sa dernière consigne ; collision. H01/H02. & Timeout local indépendant, vérifier comportement réel des servos. T08. & 3/3/4 & 36 P0\\
+\rowcolor{pale}F10 & Pi ou ESP32 figé ; GPIO bloqué & Ordre de mouvement persistant, arrêt logiciel absent. H02. & Watchdog et chaîne de coupure indépendante du logiciel. T08/T09. & 3/3/4 & 36 P0\\
+F11 & Reboot, réarmement automatique & Mouvement inattendu à la remise d'énergie. H02. & État désarmé au démarrage, reset manuel + ordre distinct. T07. & 3/3/3 & 27 P1\\
+\rowcolor{pale}F12 & Erreur de calibration / ID servo & Mouvement inverse, hors course, collision inter-bras. H01/H06. & Liste ID autorisée, limites, calibration hors énergie dangereuse. T11. & 3/3/3 & 27 P1\\
+F13 & Détection YOLO fausse / image périmée & Cible erronée, trajectoire dangereuse. H06. & Timestamp, rejet, vérification géométrique ; aucune fonction de protection humaine. T12. & 3/3/4 & 36 P0\\
+\rowcolor{pale}F14 & Rupture pièce imprimée / fixation desserrée & Chute, projection ou basculement. H03. & Inspection, limites de charge, retenue, fixation. T10/T13. & 3/2/3 & 18 P1\\
+F15 & Servo bloqué, butée, objet coincé & Couple de maintien, échauffement, pincement. H01/H04. & Limites de course, vitesse et courant, durée maximale de défaut. T02/T11. & 4/3/3 & 36 P0\\
+\rowcolor{pale}F16 & Arrêt matériel défaillant / liaison ouverte & Coupure non disponible ou non détectée. H02. & Architecture à contacts surveillés adaptée, essai de défaut, analyse de cause commune. T09. & 3/2/4 & 24 P1\\
+F17 & Perte de couple en axe vertical & Chute même si la puissance est correctement coupée. H03. & Support/contrepoids/frein adapté ou confinement ; aucun crédit au réducteur sans preuve. T10. & 3/3/4 & 36 P0\\
+\end{tabularx}}
+\subsection{Priorité de traitement}
+\begin{tikzpicture}[x=.22cm,y=.43cm,font=\small]
+\foreach \lab/\val/\yy in {F05 · F09 · F10 · F13 · F15 · F17/36/4,F02 · F08/32/3,F03 · F06 · F11 · F12/27/2,F01 · F04 · F07 · F16/24/1,F14/18/0}{\node[anchor=east,text=muted,font=\scriptsize] at (-.5,\yy) {\lab};\fill[teal!85] (0,\yy-.28) rectangle (\val,\yy+.28);\node[anchor=west,font=\scriptsize] at (\val+.3,\yy) {\val};}
+\end{tikzpicture}
+\par\captionof{figure}[Répartition des criticités initiales]{NPR initial par groupe. Les modes de gravité 4 restent P0 même avec un NPR inférieur à 32. F16 doit également être traité avant autorisation des essais motorisés, car il compromet directement E01.}
+
+\chapter{Dimensionnement électrique}
+\section{Budget de courant et couple}
+Le constructeur FEETECH indique pour le C018 : 12 V, 2,7 A au blocage et 30 kgf·cm de couple de blocage \cite{ref5}. Ces valeurs ne décrivent ni le régime continu ni les pointes réelles de commutation.
+\begin{equation} I_{\mathrm{bloc},A}=5\times2{,}7=13{,}5\ \mathrm{A},\qquad I_{\mathrm{bloc},A+B}=27\ \mathrm{A} \end{equation}
+\begin{equation} P_{\mathrm{bloc}}=12\times27=324\ \mathrm{W},\qquad P_{\mathrm{source}}=12\times16=192\ \mathrm{W}. \end{equation}
+L'écart est de 11 A, soit 69 \% de la capacité annoncée. Pince et auxiliaires sont exclus : le budget définitif sera plus contraignant. Il ne faut pas relever les seuils de protection pour rendre ce scénario admissible. Définir les enveloppes d'utilisation, mesurer les appels réels, limiter les accélérations simultanées et vérifier la protection commune. Exemple de pré-budget non validé : 7 A par voie, 2 A de réserve globale (auxiliaires et marge à confirmer).
+\section{Pertes Joule et mesure de courant}
+\par\noindent\captionof{table}{Estimation des pertes électriques}\par\smallskip\begin{tabularx}{\linewidth}{L{43mm}Y}
+\hdr\thead{Élément}&\thead{Calcul illustratif, non mesure}\\
+eFuse (famille TPS25982) & $P=I^2R$ ; à 7 A, avec $R_{\mathrm{on,typ}}=2{,}7$ mΩ, $P\approx0{,}132$ W ; à 13,5 A, $P\approx0{,}492$ W. Vérifier maximum à chaud, cuivre et transitoires \cite{ref6}.\\
+\rowcolor{pale} Shunt hypothétique 5 mΩ & À 7 A : 35 mV, 0,245 W ; à 13,5 A : 67,5 mV, 0,911 W. Valeur réelle, puissance et dérating à confirmer. INA226 : étalonnage et connexions Kelvin \cite{ref7}.\\
+Cuivre 1 oz, 35 µm & Exemple piste 50 mm × 3 mm : $R=\rho L/(wt)\approx8{,}2$ mΩ à 20 °C ; à 16 A, $P\approx2{,}1$ W et $\Delta V\approx0{,}13$ V. Hors vias, retours, étranglements et température.\\
+\end{tabularx}
+\section{Protection et stockage d'énergie}
+La famille TPS25982 est annoncée 2,7–24 V, jusqu'à 15 A et seuils réglables ; ne pas assimiler 15 A à un courant garanti sur la carte assemblée \cite{ref6}. Vérifier le réglage ILIM, la temporisation, le comportement latch-off, l'UVLO et la coordination avec le fusible et la source. Le condensateur annoncé de 470 µF à 12 V stocke $E=\tfrac12CV^2\approx33{,}8$ mJ ; les capacités internes et la régénération des moteurs peuvent ajouter de l'énergie. Mesurer les surtensions au freinage ; ne pas supposer que la source absorbe le courant inverse.
+\callout{Critère de dimensionnement}{Seuils définitifs et température limite établis à partir des composants réels, du routage, des conditions ambiantes et du courant admissible le plus faible (câble, bornier, cuivre, protection). Aucun courant nominal de carte n'est encore démontré.}
+
+\chapter{Conception des fonctions de sécurité}\section{Stratégie d’arrêt et état sûr}
+\subsection{Principes d'architecture}
+Le système doit distinguer arrêt fonctionnel, inhibition du mouvement, coupure d'énergie et isolement pour maintenance. L'arrêt d'urgence est une mesure complémentaire, pas un substitut à la conception intrinsèque et au confinement \cite{ref8}. La fonction matérielle proposée doit rester disponible si le Pi, l'ESP32 ou le bus TTL est en défaut. Le choix du dispositif de coupure, de sa surveillance et de son éventuelle redondance dépendra de l'appréciation du risque ; aucun PL n'est attribué.
+\begin{center}
+\begin{tikzpicture}[font=\small, state/.style={draw=navy,rounded corners=3pt,align=center,text width=32mm,minimum height=12mm,fill=pale}, ar/.style={-{Stealth[length=2mm]},thick,draw=navy}]
+\node[state] (off) {S0\\Désarmé};\node[state,right=14mm of off] (ready) {S1\\Prêt};\node[state,right=14mm of ready] (run) {S2\\Actif};\node[state,below=17mm of ready,draw=warn,fill=black!7] (fault) {S3\\Défaut verrouillé};
+\draw[ar] (off)--node[above,font=\scriptsize]{Contrôles + armement}(ready);\draw[ar] (ready)--node[above,font=\scriptsize]{Départ volontaire}(run);\draw[ar] (run.south)--node[right,font=\scriptsize]{Défaut / arrêt}(fault.east);\draw[ar] (ready)--(fault);\draw[ar] (fault.west)--node[left,font=\scriptsize,align=center]{Cause levée,\\reset manuel}(off.south);\draw[ar] (run.north) to[bend right=25] node[above,font=\scriptsize]{Arrêt normal}(ready.north);
+\end{tikzpicture}
+\end{center}
+\captionof{figure}[Machine d’états proposée]{Machine d'états proposée. Toute perte d'énergie ou redémarrage revient à S0, sans mouvement automatique. L'état S3 impose un traitement physique du danger ; un état logiciel seul ne suffit pas.}
+\subsection{Gestion de la gravité et de la pince}
+Le couple de blocage de 30 kgf·cm correspond à environ 2,94 N·m. Pour un bras de levier idéal de 0,10 m, $F=\tau/r\approx29,4$ N. À 0,02 m, le même calcul donne 147 N. Ces valeurs ne sont pas des forces de contact mesurées : la géométrie, les rapports mécaniques, l'inertie et les axes combinés modifient fortement le résultat. Une limite de courant ne démontre donc pas une limite de force humaine sûre.
+\begin{itemize}
+\item Coupure de puissance : supprimer l'actionnement dangereux sans créer de chute non maîtrisée ; prévoir retenue ou confinement avant essais.
+\item Arrêt commandé : décélération sous limites, puis inhibition/coupure selon le scénario ; ne pas compter sur cette décélération si le contrôleur est en panne.
+\item Réarmement : action volontaire, défaut levé, espace dégagé, contrôle des positions et nouvelle commande de départ. Le reset seul ne provoque aucun mouvement.
+\end{itemize}
+\subsection{Temps de réaction à caractériser}
+\begin{equation}t_{\mathrm{arrêt}}=t_{\mathrm{détection}}+t_{\mathrm{décision}}+t_{\mathrm{coupure}}+t_{\mathrm{immobilisation}}.\end{equation}
+Mesurer chacun des termes et le déplacement résiduel dans les cas défavorables. Les délais de coupure électrique et d'immobilisation mécanique sont distincts ; aucune valeur de temps sûre n'est déduite des caractéristiques logicielles.
+
+\clearpage\section{Spécification et traçabilité des exigences}
+\par
+{\footnotesize\captionof{table}{Exigences de sécurité et traçabilité}\par\smallskip\begin{tabularx}{\linewidth}{L{11mm}Y L{27mm}L{24mm}}
+\hdr\thead{ID}&\thead{Exigence proposée (critère vérifiable)}&\thead{Dangers}&\thead{Vérification}\\
+E01 & L'arrêt matériel inhibe les deux voies même avec commande figée ; aucun redémarrage sur relâchement. Temps et déplacement à borner selon H01–H03. & H01/H02/H03 & T09/T10\\
+\rowcolor{pale}E02 & Au boot, brownout et reset, aucune activation spontanée ; réarmement et départ distincts. & H02 & T07\\
+E03 & Une perte de commandes fraîches ou de retour critique entraîne une réaction définie et verrouillée ; timeout à fixer selon distance d'arrêt. & H01/H02 & T08\\
+\rowcolor{pale}E04 & Une commande invalide, dupliquée ou hors limites est rejetée ; seule une source autorisée peut commander. & H02/H06 & T08/T11\\
+E05 & Aucune chute hors confinement après perte de couple dans les postures et charges autorisées. & H03 & T10\\
+\rowcolor{pale}E06 & Zone interdite aux tiers ; base fixée ; limites articulaires, vitesse et charge documentées et respectées. & H01/H03 & T11/T13\\
+E07 & Surintensité et court-circuit maîtrisés sans dommage ni reprise automatique ; seuils sous limites matérielles. & H04/H07 & T02/T04\\
+\rowcolor{pale}E08 & Températures, chutes de tension et transitoires restent dans les limites documentées des composants. & H04 & T03/T06\\
+E09 & Courant et tension mesurés avec erreur définie ; perte de télémétrie signalée et réaction prévue. & H04 & T05\\
+\rowcolor{pale}E10 & Secteur inaccessible ; connectique protégée, polarité et chemins de puissance vérifiés avant mise sous tension. & H04/H05 & T01\\
+E11 & Aucune cible périmée, non calibrée ou hors espace admissible ne produit une commande ; vision sans crédit sécurité humaine. & H06 & T12\\
+\rowcolor{pale}E12 & Défaut d'une voie ne provoque aucun mouvement dangereux de l'autre ; arrêt global si isolation non démontrée. & H07 & T04/T09\\
+\end{tabularx}}
+\subsection{Cas particulier de la perception}
+Le prototype vision décrit dans le document technique du projet \cite{ref12} utilise le Pi 4, YOLO26n et NCNN. Un débit d'affichage de 20 images/s a été rapporté séparément ; ce n'est pas une preuve de cadence d'inférence, de latence maximale ou de détection fiable des personnes. Pour une cible à vitesse $v$, l'erreur due au retard $\Delta t$ vaut $v\Delta t$ en translation uniforme. À 0,2 m/s et 150 ms (exemple), elle vaut 30 mm, hors calibration et erreurs de modèle. Horodater à la capture, rejeter les données trop anciennes, mesurer les latences de bout en bout et définir une enveloppe de mouvement indépendante des prédictions.
+
+\chapter{Vérification et validation}\section{Plan d’essais électrique}
+Tous les essais ci-dessous sont planifiés, aucun n'est déclaré réussi. Pré-requis : schéma revu, alimentation isolée et limitée, charge électronique correctement dimensionnée, banc incombustible, protections et instrumentation adaptées. Pas de court-circuit improvisé ni de blocage prolongé de servomoteur ; utiliser un banc de défaut contrôlé sous supervision compétente.
+\par
+{\small\captionof{table}{Protocoles de validation électrique}\par\smallskip\begin{tabularx}{\linewidth}{L{12mm}Y Y L{21mm}}
+\hdr\thead{ID}&\thead{Méthode / instrumentation}&\thead{Critère d'acceptation / preuve}&\thead{Liens}\\
+T01 & Inspection hors tension : BOM, polarités, continuité, isolation des chemins, bornes d'injection et USB. DMM, schéma. & Pas de court-circuit ni de chemin contournant la coupure ; secteur inaccessible. Photos et checklist signée. & E10, F08\\
+\rowcolor{pale}T02 & Charge électronique sur chaque branche ; rampe et transitoires limités, fixture de défaut dédiée. Oscilloscope et sonde courant. & Déclenchement dans la fenêtre calculée ; énergie et courant sous limites, pas de réarmement spontané. Courbes I/V/t. & E07, F01/F15\\
+T03 & Courant continu progressif, puis jusqu'au plateau thermique dans l'enveloppe validée ; mesure bornes, cuivre, vias, shunt, eFuse. & Températures inférieures aux limites dératées, tension acceptable ; pas de point chaud anormal. Images thermiques et CSV. & E08, F03/F05\\
+\rowcolor{pale}T04 & Charge A puis B, simultanée, défaut contrôlé d'une voie ; surveiller bus commun, logique et autre voie. & Aucune conséquence dangereuse sur l'autre voie ; arrêt global sûr si nécessaire. Mesure des resets et sélectivité. & E07/E12, F01/F06\\
+T05 & Comparer chaque INA226 à un instrument étalonné sur plusieurs courants et tensions ; simuler bus I²C muet sans moteur. & Cible initiale d'erreur ±(3 \% de lecture + 0,10 A) à confirmer ; défaut détecté, réaction conforme E09. & E09, F04\\
+\rowcolor{pale}T06 & Oscilloscope à l'entrée et aux sorties pendant appels, décélération et coupure contrôlée ; commencer à faible énergie. & Aucun dépassement des limites opérationnelles transitoires spécifiées ; pas de retour de courant non prévu. & E08, F07\\
+\end{tabularx}}
+\subsection{Séquence de mise en service}
+G0 : dossier de schéma, routage, fusibles, fils et connecteurs revu ; G1 : logique seule et alimentation limitée, sans servo ; G2 : charge électronique sur une voie, puis deux ; G3 : actionneur isolé, sans charge dangereuse, avec retenue et zone fermée. Chaque passage nécessite un résultat documenté et une autorisation de revue ; un échec suspend la progression.
+
+\clearpage\section{Plan d’essais robot et logiciel}
+Prérequis supplémentaires : protections mécaniques, confinement de la zone, arrêt matériel vérifié sans mouvement, support du bras et limitation d'énergie. Les défauts dangereux sont d'abord injectés en simulation ou sur banc inerte ; aucun essai avec une personne comme obstacle.
+\par
+{\small\captionof{table}{Protocoles de validation du système robotique}\par\smallskip\begin{tabularx}{\linewidth}{L{12mm}Y Y L{21mm}}
+\hdr\thead{ID}&\thead{Méthode / instrumentation}&\thead{Critère d'acceptation / preuve}&\thead{Liens}\\
+T07 & Démarrage froid, reset MCU/Pi, perte/reprise 12 V ; consigne ancienne en mémoire. & 0 départ spontané ; état désarmé ; réarmement distinct du départ. Journal et vidéo. & E02, F06/F11\\
+\rowcolor{pale}T08 & Simuler rupture TTL, commandes périmées, trames invalides, process figé. Mesurer signal d'inhibition puis position. & Rejet/arrêt conforme ; délais mesurés et sous borne approuvée ; aucune reprise automatique. & E03/E04, F09/F10\\
+T09 & Déclencher arrêt physique, d'abord sans moteurs ; simuler défaillance d'autorisation et de liaison par fixture dédiée. & Coupure conforme malgré panne fonctionnelle ; reset ne redémarre pas. Défaut de coupure détecté ou architecture révisée. & E01/E12, F02/F08/F16\\
+\rowcolor{pale}T10 & Postures défavorables, masses inertes retenues, perte de couple ; filmer sur banc confiné. & Aucun élément ne sort du confinement ; immobilisation et déplacement dans bornes approuvées. & E01/E05, F03/F17\\
+T11 & Vérifier identifiants, calibration, course, vitesse, collision entre bras et trajectoire hors limite (simulation puis vitesse basse). & Aucune commande hors enveloppe ; marges mécaniques maintenues dans toute la trajectoire. & E04/E06, F12/F15\\
+\rowcolor{pale}T12 & Rejouer images fausses, retardées, absentes, calibration erronée ; mesurer âge, p95/p99 et maximum observé. & Rejet de données invalides selon seuil ; aucune trajectoire hors enveloppe ; perte de perception inhibe l'autonomie. & E11, F13\\
+T13 & Inspection fixations, pièces imprimées, câblage, dégagements ; essais de charge inerte dans limites approuvées. & Pas de desserrage, rupture ou basculement ; maintenance et charge maximale documentées. & E06, F14\\
+\end{tabularx}}
+\subsection{Répétabilité et critères manquants}
+Proposition initiale : 10 répétitions par condition nominale/défaut et posture retenue pour les essais non destructifs ; augmenter la campagne selon la dispersion, les risques et les conditions limites. Un seul échec de fonction critique bloque la validation. Le p99 d'un petit échantillon ne constitue pas une garantie de pire cas. Les seuils de temps, déplacement, courant, température, charge et vitesse devront être fixés avant essai à partir de la conception et de l'analyse du risque, non ajustés après coup pour déclarer un succès.
+
+\chapter{Discussion et clôture de la revue}
+\section{Dossier de preuves à compléter}
+\par
+{\small\captionof{table}{Dossier de preuves et critères de clôture}\par\smallskip\begin{tabularx}{\linewidth}{L{18mm}Y L{30mm}}
+\hdr\thead{ID}&\thead{Livrable / critère de clôture}&\thead{Statut initial}\\
+P01 & Schéma KiCad et BOM révisés ; cartographie des chemins de puissance, valeurs de seuil et références exactes. & À fournir\\
+\rowcolor{pale}P02 & DRC, largeur cuivre, vias, chemins thermiques, calcul coordination protections et câblage. & À vérifier\\
+P03 & Architecture de coupure, analyse des défauts communs, retenue mécanique, limites d'emploi. & À concevoir/valider\\
+\rowcolor{pale}P04 & Rapports T01–T13, traces brutes, photos, versions HW/SW, instruments et étalonnage. & Non exécutés ici\\
+P05 & Réévaluation H01–H07 et F01–F17, risques résiduels, décision signée et limites d'exploitation. & Ouvert\\
+\end{tabularx}}
+\smallskip
+Fiche d'essai type : ID ; date/opérateur ; révision PCB/firmware ; configuration, charge et ambiance ; instruments ; critère préapprouvé ; mesures (min/max, incertitude) ; résultat PASS/FAIL/BLOQUÉ ; fichier de preuve ; anomalie et action corrective ; signature de revue. Aucune case PASS n'est préremplie.
+\section{Référentiel et statut réglementaire}
+ISO 12100 et IEC 60812 structurent la démarche ; ISO 13849-1:2023 et ISO 13849-2:2012 concernent la conception/validation des commandes de sécurité. ISO 10218-1/-2:2025 traite les robots industriels et cellules ; utilisé ici comme repère, sans présumer l'applicabilité. Au 17 décembre 2026, la directive machines 2006/42/CE reste le cadre général applicable aux machines entrant dans son champ ; le règlement (UE) 2023/1230 s'appliquera en règle générale le 20 janvier 2027 \cite{ref11}. L'applicabilité au prototype et les obligations doivent faire l'objet d'une analyse spécifique. Les résumés publics des normes ont été consultés, pas leur texte intégral.
+\section{Conclusion et perspectives}
+Cette étude préliminaire met en évidence trois priorités : la maîtrise de la puissance distribuée, l’indépendance des fonctions d’arrêt par rapport à la commande fonctionnelle et la prévention des chutes lors d’une perte de couple. Les calculs établissent des ordres de grandeur et les analyses de défaillance permettent de relier les dangers aux exigences puis aux essais. Ils ne constituent toutefois pas une preuve de conformité. La prochaine étape consiste à examiner le schéma et le routage réels, à fixer les critères quantitatifs manquants et à exécuter les essais progressivement sur un banc adapté. La réévaluation des risques résiduels devra être documentée avant toute extension du domaine d’utilisation.
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{Bibliographie}\begin{thebibliography}{99}
+
+\bibitem{ref1} LeRobot, \href{https://huggingface.co/docs/lerobot/so100}{Documentation SO-100}.\quad \bibitem{ref2} B. Piras, \href{https://benjaminpiras.com/13-bras-robotique-so-100-jlcpcb/}{Projet 13 – Bras robotique SO-100 et vision}.
+
+\bibitem{ref3} ISO, \href{https://www.iso.org/fr/standard/51528.html}{ISO 12100:2010}.\quad \bibitem{ref4} IEC, \href{https://webstore.iec.ch/en/publication/26359}{IEC 60812:2018 — FMEA/FMECA}.
+
+\bibitem{ref5} FEETECH, \href{https://ftservo.github.io/ftservo-wiki/en/products/models/st-3215-c018/main/}{ST-3215-C018 — fiche constructeur}.
+
+\bibitem{ref6} Texas Instruments, \href{https://www.ti.com/product/TPS25982}{TPS25982 — famille eFuse}, \href{https://www.ti.com/product/TPS25982/part-details/TPS259824LNRGER}{référence TPS259824LNRGER}.
+
+\bibitem{ref7} Texas Instruments, \href{https://www.ti.com/product/INA226}{INA226 — moniteur de courant/tension/puissance}.
+
+\bibitem{ref8} ISO, \href{https://www.iso.org/standard/59970.html}{ISO 13850:2015 — arrêt d'urgence}.
+
+\bibitem{ref9} ISO, \href{https://www.iso.org/fr/standard/73481.html}{ISO 13849-1:2023}, \href{https://www.iso.org/fr/standard/53640.html}{ISO 13849-2:2012}.
+
+\bibitem{ref10} ISO, \href{https://www.iso.org/fr/standard/73933.html}{ISO 10218-1:2025}, \href{https://www.iso.org/fr/standard/73934.html}{ISO 10218-2:2025}.
+
+\bibitem{ref11} EUR-Lex, \href{https://eur-lex.europa.eu/eli/reg/2023/1230/en}{Règlement (UE) 2023/1230, version consolidée}.
+
+\bibitem{ref12} B. Piras, \textit{Vision\_Robotique.pdf}, décembre 2026, document personnel, notamment p. 1 et 8–9. Configuration V2.21 et mesures rapportées : informations de projet communiquées par l'auteur, non auditées.
+
+\end{thebibliography}
+
+\end{document}

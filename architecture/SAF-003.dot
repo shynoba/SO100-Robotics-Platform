@@ -1,0 +1,13 @@
+digraph FTA {
+ graph [rankdir=TB,bgcolor=white,pad=.3,nodesep=.3,ranksep=.5,label="BP-SO100-SAF-003 — Arbre qualitatif des défaillances\nÉvénement redouté : dommage dû à un mouvement ou une énergie non maîtrisée",labelloc=t,fontname="DejaVu Sans",fontsize=17];
+ node [shape=box,style="rounded,filled",fillcolor="#f4f6f9",color="#40566e",fontname="DejaVu Sans",fontsize=10]; edge [dir=none,color="#65788a"];
+ top [label="Dommage physique ou matériel",fillcolor="#fce8e3"]; or0 [label="OU",shape=diamond]; top->or0;
+ and1 [label="ET",shape=diamond]; and2 [label="ET",shape=diamond]; and3 [label="ET",shape=diamond]; or0->{and1 and2 and3};
+ a [label="Mouvement non maîtrisé"]; exposure [label="Exposition / confinement insuffisant"]; and1->{a exposure};
+ fall [label="Perte de couple / rupture"]; retain [label="Retenue insuffisante"]; and2->{fall retain};
+ energy [label="Énergie électrique excessive"]; protect [label="Protection / limitation insuffisante"]; and3->{energy protect};
+ oa [label="OU",shape=diamond]; a->oa; oa->{ttl stale reboot}; ttl [label="Bus / contrôleur figé\nAMDEC F09/F10"]; stale [label="Cible ou calibration fausse\nF12/F13"]; reboot [label="Départ intempestif\nF11"];
+ of [label="OU",shape=diamond]; fall->of; of->{cut break}; cut [label="Coupure / brownout\nF03/F06/F17"]; break [label="Rupture mécanique\nF14"];
+ oe [label="OU",shape=diamond]; energy->oe; oe->{short heat regen}; short [label="Court-circuit / blocage\nF01/F15"]; heat [label="Résistance locale\nF05"]; regen [label="Surtension\nF07"];
+ protect->p [style=dashed]; p [label="Causes à approfondir :\nF02/F04/F08/F16"];
+}

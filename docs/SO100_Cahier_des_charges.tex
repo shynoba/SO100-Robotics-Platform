@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage[french]{babel}
+\usepackage{booktabs,tabularx,array,hyperref,tikz,fancyhdr}
+\usetikzlibrary{positioning,arrows.meta}
+\hypersetup{hidelinks,pdfauthor={Benjamin Piras},pdftitle={Cahier des charges fonctionnel du SO-100}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small SO-100 -- Cahier des charges}\fancyhead[R]{\small Rév. 0.1}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\parskip}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{document}
+\begin{titlepage}\centering
+{\large Projet personnel de robotique\par}
+\vspace{3cm}
+{\LARGE\bfseries Cahier des charges fonctionnel\\[3mm] d'une plateforme robotique SO-100\par}
+\vspace{1cm}{\large Spécification préliminaire et critères de réception\par}
+\vspace{2cm}{\large Benjamin Piras\par}
+\medskip\href{https://orcid.org/0009-0002-5741-6472}{ORCID : 0009-0002-5741-6472}\par
+\vspace{1cm}Licence 3 -- Électronique, Électrotechnique, Automatique\\Mineure Mathématiques -- Sorbonne Université
+\vfill 17 décembre 2026\\[3mm] BP-SO100-SYS-001 -- Révision 0.1\\Document de travail -- exigences proposées
+\end{titlepage}
+\section{Objet et périmètre}
+Le projet vise à développer une plateforme de manipulation robotique modulaire dérivée du SO-100, permettant l'expérimentation en électronique embarquée, automatique et perception visuelle. Le démonstrateur doit être documenté, reproductible et progressivement validé sur banc. Le présent cahier des charges définit les fonctions attendues indépendamment des solutions détaillées.
+
+La première étape concerne un bras fonctionnel ; l'architecture cible prévoit deux bras. La manipulation autonome et l'apprentissage par imitation constituent des extensions, et non des conditions de réception du premier démonstrateur.
+\subsection{Architecture de référence}
+\begin{center}
+\begin{tikzpicture}[n/.style={draw,rounded corners=2pt,align=center,text width=32mm,minimum height=12mm,font=\small},a/.style={-{Stealth},thick}]
+\node[n](cam){Caméra\\Perception};
+\node[n,right=9mm of cam](pi){Raspberry Pi 4\\ROS 2 / NCNN};
+\node[n,right=9mm of pi](arm){Bus TTL\\Bras A / B};
+\node[n,below=10mm of pi](sup){Supervision\\ESP32-C6};
+\node[n,right=9mm of sup](pcb){Distribution 12 V\\Protections A / B};
+\draw[a](cam)--(pi);\draw[a](pi)--(arm);\draw[a](pcb)--(arm);\draw[a](pcb)--(sup);\draw[a,dashed](sup)--(pi);
+\end{tikzpicture}
+\end{center}
+\noindent Architecture fonctionnelle cible ; interfaces et révision matérielle à confirmer sur les fichiers définitifs. La supervision représentée n'est pas une fonction de sécurité qualifiée.
+\subsection{Contraintes de conception}
+\par\noindent\begin{tabularx}{\linewidth}{p{37mm}Y}
+\toprule Paramètre & Référence de travail\\\midrule
+Calcul embarqué & Raspberry Pi 4 (8 Go), ROS 2 ; YOLO26n / NCNN.\\
+Actionnement & STS3215-C018, 12 V ; cinq servos prévus par bras, pince à confirmer.\\
+Alimentation & Source externe 12 V, capacité annoncée 16 A ; budget réel à vérifier.\\
+Électronique & PCB de distribution à deux voies, mesures INA226 et protections eFuse envisagées ; révision exacte à figer.\\
+Utilisation & Banc expérimental intérieur, zone de mouvement isolée ; aucune utilisation collaborative revendiquée.\\
+\bottomrule
+\end{tabularx}\par
+\newpage
+\section{Fonctions et critères de réception}
+Les priorités P0, P1 et P2 désignent respectivement les prérequis de mise en service, les fonctions du démonstrateur et les extensions. Les valeurs chiffrées proposées ci-dessous ne sont pas des performances acquises. Tous les essais restent à confirmer.
+\par\noindent\begin{tabularx}{\linewidth}{p{11mm}p{9mm}Y Y}
+\toprule ID & Pr. & Fonction attendue & Critère de réception proposé\\\midrule
+F01 & P0 & Distribuer l'énergie aux actionneurs. & Tensions et températures dans les limites documentées ; protections vérifiées sur banc adapté.\\
+F02 & P0 & Maîtriser l'arrêt et le redémarrage. & Exigences E01 à E08 et E10 du dossier SAF-001 applicables vérifiées avant mouvement libre.\\
+F03 & P1 & Commander un bras via ROS 2. & Exécuter une séquence de positions admissibles, sans erreur de communication non traitée.\\
+F04 & P1 & Publier les états articulaires. & Objectif de 20 Hz ; fréquence et pertes mesurées sur 60 s.\\
+F05 & P1 & Superviser courant et tension. & Mesures comparées à un instrument de référence ; tolérance à fixer avant essai (E09).\\
+F06 & P1 & Détecter des objets dans une image. & Résultats horodatés ; latence P50/P95 et débit d'inférence mesurés sur un jeu d'images identifié.\\
+F07 & P1 & Fournir une interface de suivi. & Afficher positions, état de communication, défauts et mesures disponibles ; signaler les données périmées.\\
+F08 & P2 & Commander deux bras distincts. & Vérifier l'adressage, la coordination du budget électrique et l'absence de mouvement dangereux en cas de défaut d'une voie (E12).\\
+F09 & P2 & Localiser et saisir un objet. & Calibration validée ; taux de réussite et erreur de position mesurés sur un protocole défini (E11).\\
+F10 & P1 & Permettre la reproduction du montage. & Un tiers dispose des versions, plans, nomenclatures, instructions et scripts requis.\\
+\bottomrule
+\end{tabularx}\par
+\subsection{Limites à fixer avant les essais motorisés}
+La vitesse maximale, la charge admissible, les limites articulaires, les seuils de courant et de température, ainsi que le délai et la distance d'arrêt doivent être établis à partir des composants effectivement montés et de l'analyse des risques. Aucune valeur arbitraire ne doit être utilisée comme limite de sécurité.
+\newpage
+\section{Livrables et jalons de réception}
+\par\noindent\begin{tabularx}{\linewidth}{p{15mm}Y p{36mm}}
+\toprule Jalon & Livrable attendu & État initial\\\midrule
+J0 & Cahier des charges et dossier de sécurité BP-SO100-SAF-001. & Versions préliminaires\\
+J1 & Schéma, PCB, Gerber, BOM, CPL, revue des protections et fiche de câblage. & Conception engagée ; version à figer\\
+J2 & Firmware, pilotes TTL, packages ROS 2, configuration et tests. & Intégration à consolider\\
+J3 & Rapport de mise en service électrique et mécanique, résultats des essais F01 à F05. & À réaliser\\
+J4 & Pipeline vision, scripts de benchmark, données brutes et résultats F06/F07. & Prototype existant ; protocole à consolider\\
+J5 & Calibration caméra-robot et essais de manipulation ; extension à deux bras. & À réaliser\\
+J6 & Dépôt versionné, README, guide d'installation, licences et archive de résultats. & À structurer\\
+\bottomrule
+\end{tabularx}\par
+\subsection{Règles de réception}
+Pour chaque essai, enregistrer l'identifiant de fonction, la version du matériel et du logiciel, la configuration, les conditions d'essai, les données brutes, le résultat et les écarts. Un essai ne peut être déclaré conforme que si son critère a été défini avant son exécution. La clôture d'une fonction ne vaut pas certification du système.
+\subsection{Documents associés}
+\begin{itemize}
+\item B. Piras, \textit{Analyse des risques et conception des fonctions de sécurité d'un robot manipulateur SO-100}, BP-SO100-SAF-001, révision 0.2, décembre 2026. Les identifiants E01--E12 renvoient à ce document.
+\item B. Piras, \textit{Vision Robotique}, document technique personnel, décembre 2026.
+\end{itemize}
+\section{Décisions ouvertes}
+La révision finale du PCB, le nombre exact d'actionneurs et de pinces, les limites mécaniques, les critères quantitatifs de sécurité et le scénario de manipulation de référence restent à confirmer. Le document sera révisé après examen des fichiers définitifs et avant la première réception physique.
+\end{document}

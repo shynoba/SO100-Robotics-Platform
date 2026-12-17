@@ -1,0 +1,42 @@
+# Local secrets and settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets/
+.DS_Store
+.idea/
+.vscode/
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+# ROS 2 generated files
+build/
+install/
+log/
+# LaTeX intermediates (published PDFs are tracked)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+# KiCad local files
+*.kicad_prl
+*.lck
+*-backups/
+*.bak
+# Experiment files to review before intentional inclusion
+experiments/local/
+*.db3
+*.mcap

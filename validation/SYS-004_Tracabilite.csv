@@ -1,0 +1,23 @@
+﻿Exigence;Description;Critère ou dangers;Essais;Statut;Preuve
+SYS-F01;Distribuer l'énergie aux actionneurs.;"Tensions et températures dans les limites documentées ; protections vérifiées sur banc adapté.";T01/T02/T03/T04/T06;À vérifier;
+SYS-F02;Maîtriser l'arrêt et le redémarrage.;Exigences E01 à E08 et E10 du dossier SAF-001 applicables vérifiées avant mouvement libre.;T07/T08/T09/T10/T11;À vérifier;
+SYS-F03;Commander un bras via ROS 2.;Exécuter une séquence de positions admissibles, sans erreur de communication non traitée.;T08/T11;À vérifier;
+SYS-F04;Publier les états articulaires.;"Objectif de 20 Hz ; fréquence et pertes mesurées sur 60 s.";V14;À vérifier;
+SYS-F05;Superviser courant et tension.;"Mesures comparées à un instrument de référence ; tolérance à fixer avant essai (E09).";T05;À vérifier;
+SYS-F06;Détecter des objets dans une image.;"Résultats horodatés ; latence P50/P95 et débit d'inférence mesurés sur un jeu d'images identifié.";V15;À vérifier;
+SYS-F07;Fournir une interface de suivi.;"Afficher positions, état de communication, défauts et mesures disponibles ; signaler les données périmées.";V16;À vérifier;
+SYS-F08;Commander deux bras distincts.;Vérifier l'adressage, la coordination du budget électrique et l'absence de mouvement dangereux en cas de défaut d'une voie (E12).;T04/T09/T11;À vérifier;
+SYS-F09;Localiser et saisir un objet.;"Calibration validée ; taux de réussite et erreur de position mesurés sur un protocole défini (E11).";T12/V17;À vérifier;
+SYS-F10;Permettre la reproduction du montage.;Un tiers dispose des versions, plans, nomenclatures, instructions et scripts requis.;V18;À vérifier;
+SAF-E01;"L'arrêt matériel inhibe les deux voies même avec commande figée ; aucun redémarrage sur relâchement. Temps et déplacement à borner selon H01–H03.";H01/H02/H03;T09/T10;À vérifier;
+SAF-E02;"Au boot, brownout et reset, aucune activation spontanée ; réarmement et départ distincts.";H02;T07;À vérifier;
+SAF-E03;"Une perte de commandes fraîches ou de retour critique entraîne une réaction définie et verrouillée ; timeout à fixer selon distance d'arrêt.";H01/H02;T08;À vérifier;
+SAF-E04;"Une commande invalide, dupliquée ou hors limites est rejetée ; seule une source autorisée peut commander.";H02/H06;T08/T11;À vérifier;
+SAF-E05;Aucune chute hors confinement après perte de couple dans les postures et charges autorisées.;H03;T10;À vérifier;
+SAF-E06;"Zone interdite aux tiers ; base fixée ; limites articulaires, vitesse et charge documentées et respectées.";H01/H03;T11/T13;À vérifier;
+SAF-E07;"Surintensité et court-circuit maîtrisés sans dommage ni reprise automatique ; seuils sous limites matérielles.";H04/H07;T02/T04;À vérifier;
+SAF-E08;Températures, chutes de tension et transitoires restent dans les limites documentées des composants.;H04;T03/T06;À vérifier;
+SAF-E09;"Courant et tension mesurés avec erreur définie ; perte de télémétrie signalée et réaction prévue.";H04;T05;À vérifier;
+SAF-E10;"Secteur inaccessible ; connectique protégée, polarité et chemins de puissance vérifiés avant mise sous tension.";H04/H05;T01;À vérifier;
+SAF-E11;"Aucune cible périmée, non calibrée ou hors espace admissible ne produit une commande ; vision sans crédit sécurité humaine.";H06;T12;À vérifier;
+SAF-E12;"Défaut d'une voie ne provoque aucun mouvement dangereux de l'autre ; arrêt global si isolation non démontrée.";H07;T04/T09;À vérifier;

@@ -1,25 +1,76 @@
-# Modified SO-100 Robotic Arm with an Improved Gripper and ROS 2 Vision
+# SO-100 Robotics Platform
 
-<img width="3024" height="1614" alt="Robot_Pince_Horizontale_BLEU_2026-Oct-12_07-58-42AM-000_CustomizedView28347459514" src="https://github.com/user-attachments/assets/5a8f6200-943f-4c8e-9478-32a6bec51cec" />
+[![Engineering status](https://img.shields.io/badge/status-preliminary-lightgrey)](ROADMAP.md)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0002--5741--6472-A6CE39)](https://orcid.org/0009-0002-5741-6472)
 
-This project aims to upgrade the SO-100 robotic arm with an improved gripper, a custom power distribution PCB, and a USB camera for AI-based vision.
+**Independent robotics engineering project — Benjamin Piras** · [Portfolio](https://benjaminpiras.com/) · [ORCID](https://orcid.org/0009-0002-5741-6472)
 
-I am developing a power distribution PCB designed to supply 12 V at 16 A, providing approximately 200 W to six Feetech STS3125 servomotors. Each servo has a maximum current draw of 2.7 A and a torque of 30 kg·cm. The servos communicate over a TTL bus, allowing them to be daisy-chained and controlled through a shared connection.
+A development platform derived from the SO-100 manipulator, combining custom power distribution electronics, embedded supervision, ROS 2, computer vision and a structured verification process. This repository initially contains engineering documentation, not a fully operational robot or a validated safety system.
 
-The robot will be controlled using ROS 2 running on a Raspberry Pi 4 Model B with 8 GB of RAM. As a bachelor's student in electronics and mathematics who wants to pursue robotics, I see this project as a practical way to learn ROS 2 and gain experience integrating hardware and software.
+**Current release:** `v0.1.0` is the preliminary document baseline. Repository organization and tracking have subsequently been added. Hardware and application code are not yet imported.
 
-Foxglove will be used to monitor servo data and visualize the robot in 3D, making it easier to understand its behavior and troubleshoot issues.
+![Proposed system architecture](architecture/SYS-002.svg)
 
-To add computer vision capabilities, I have designed a camera mount for a USB webcam connected to the Raspberry Pi. I plan to use YOLO for object detection and train the model on images captured by the camera.
+## Engineering documents
 
-I also want to explore using OpenClaw to query an AI model through a command-line interface when detections are uncertain or confidence scores are low. This could help interpret ambiguous results and make interaction with the robot more intuitive.
+| Reference | Deliverable | Status |
+| --- | --- | --- |
+| SYS-001 | [Functional specification (PDF)](docs/SO100_Cahier_des_charges.pdf) · [LaTeX](docs/SO100_Cahier_des_charges.tex) | Draft |
+| SYS-002 | [System architecture](architecture/SYS-002.svg) · [PDF](architecture/SYS-002.pdf) | Proposed |
+| SYS-003 | [Interface specification](architecture/SYS-003_Interfaces.md) | Proposed |
+| SYS-004 | [Requirements traceability](validation/SYS-004_Tracabilite.csv) | Draft |
+| SAF-001 | [Safety engineering report (PDF)](docs/SO100_Rapport_Academique.pdf) · [LaTeX](docs/SO100_Rapport_Academique.tex) | Preliminary risk study |
+| SAF-002 | [FMEA register](validation/SAF-002_AMDEC.csv) | Estimated ratings |
+| SAF-003 | [Fault tree](architecture/SAF-003.svg) · [PDF](architecture/SAF-003.pdf) | Qualitative |
+| VAL-001 | [Verification plan](validation/VAL-001_Plan.md) · [Test register](validation/VAL-001_Essais.csv) | Tests pending |
+| HW-001 | [Electrical sizing note](hardware/HW-001_Dimensionnement.md) | Preliminary |
+| MTH-001 | [Kinematic model notes](kinematics/MTH-001_Modele.md) | Generic model only |
+| SW-001 | [Software architecture](software/SW-001_Architecture.md) | Proposed |
+| VIS-001 | [Vision benchmark protocol](vision/VIS-001_Benchmark.md) | Proposed |
 
-## Planned system architecture
-<img width="912" height="142" alt="Robot_SO100" src="https://github.com/user-attachments/assets/6b1df583-14e6-4e5b-a95f-22a369bb7d8c" />
+## Repository structure
 
+```text
+architecture/     System diagrams, interfaces and fault trees
+docs/            Academic reports and LaTeX sources
+hardware/        Electrical design notes; KiCad import pending
+mechanical/      CAD, drawings and mechanical configuration (pending)
+firmware/        Embedded controller sources (pending)
+ros2_ws/         ROS 2 workspace (pending)
+software/        Software architecture
+kinematics/      Mathematical notes and a generic 2R example
+vision/          Benchmark methodology; pipeline import pending
+validation/      FMEA, requirement traceability and test register
+experiments/     Experiment records and reviewed evidence
+scripts/         Repository integrity checks
+tests/           Software tests
+```
 
+## Local checks
 
-## Power distribution PCB
+Python 3 only; no robot, hardware connection or ROS installation is required:
 
-<img width="855" height="585" alt="PCBPicture" src="https://github.com/user-attachments/assets/f6993297-2770-418b-849e-28a902309a6b" />
+```bash
+python3scripts/check_repository.py
+python3kinematics/example_2r.py
+python3 -m unittest discover -s tests -v
+```
 
+These checks validate repository consistency and a pedagogical two-joint mathematical example; they are **not** tests of the real SO-100 or its safety functions.
+
+## Development and publication
+
+- [Roadmap and status](ROADMAP.md)
+- [Installation on a local Mac and GitHub publishing (French)](GETTING_STARTED_FR.md)
+- [Contribution and validation rules](CONTRIBUTING.md)
+- [Change history](CHANGELOG.md)
+- [Licensing and release checklist](RIGHTS_AND_RELEASE.md)
+- [Citation metadata](CITATION.cff)
+
+The reports are currently in French. Open the CSV registers using UTF-8 and a semicolon separator.
+
+## Safety and scope
+
+This is a work in progress. Requirements, risk estimates and proposed acceptance thresholds are not evidence of conformity. No physical test is marked as passed in the initial register. The platform is not certified, and the proposed software, vision pipeline and eFuses must not be relied on as validated protective functions. Do not energize an unreviewed assembly or run uncontrolled motion.
+
+Keep the repository private until release rights, upstream licences, attribution, sponsor disclosures and confidential material have been reviewed. No open-source licence has been granted by this archive. See [RIGHTS_AND_RELEASE.md](RIGHTS_AND_RELEASE.md).

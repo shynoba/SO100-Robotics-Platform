@@ -1,0 +1,23 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad=.35,nodesep=.45,ranksep=.65,label="BP-SO100-SYS-002 | Architecture cible — Rev. 0.1\nInterfaces et fonctions de sécurité à confirmer",labelloc=t,fontname="DejaVu Sans",fontsize=19];
+ node [shape=box,style="rounded,filled",fillcolor="#f4f6f9",color="#40566e",fontname="DejaVu Sans",fontsize=11,margin=".18,.12"];
+ edge [fontname="DejaVu Sans",fontsize=9,color="#40566e"];
+ user [label="Opérateur / interface web\nCommandes et supervision"];
+ cam [label="Caméra\nImages horodatées"];
+ pi [label="Raspberry Pi 4\nROS 2 • NCNN • validation des commandes"];
+ source [label="Alimentation externe 12 V\n16 A annoncés ; à caractériser",fillcolor="#fff3e0"];
+ stop [label="Arrêt matériel indépendant\nÀ concevoir et valider",style="rounded,dashed",color="#a04735"];
+ cut [label="Coupure amont / inhibition\nArchitecture à définir",style="rounded,dashed",color="#a04735"];
+ pcb [label="PCB de distribution\nFusible / eFuses A et B / shunts",fillcolor="#fff3e0"];
+ mcu [label="ESP32-C6\nSupervision INA226 / défauts"];
+ a [label="Bras A\nBus TTL A / servos 12 V"];
+ b [label="Bras B (extension)\nBus TTL B / servos 12 V"];
+ retention [label="Confinement / retenue mécanique\nÀ définir avant mouvement",style="rounded,dashed",color="#a04735"];
+ user->pi [dir=both,label="commandes / états"]; cam->pi [label="images"];
+ pi->a [dir=both,label="TTL A via interface"]; pi->b [dir=both,label="TTL B via interface"];
+ source->cut [color="#b87724",penwidth=2,label="12 V"]; stop->cut [style=dashed,color="#a04735",label="inhibition indépendante"];
+ cut->pcb [color="#b87724",penwidth=2]; pcb->a [color="#b87724",penwidth=2,label="voie A"]; pcb->b [color="#b87724",penwidth=2,label="voie B"];
+ pcb->mcu [label="I²C / état protections"]; mcu->pi [dir=both,style=dashed,label="télémétrie / interface à figer"];
+ retention->a [style=dashed,arrowhead=none,color="#a04735"]; retention->b [style=dashed,arrowhead=none,color="#a04735"];
+ {rank=same; user;cam;source;stop} {rank=same; a;b;retention}
+}

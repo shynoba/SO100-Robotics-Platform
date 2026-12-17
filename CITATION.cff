@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite this project using the following metadata; unpublished work in progress."
+title: "SO-100 Robotics Platform: Engineering Documentation"
+authors:
+  - family-names: Piras
+    given-names: Benjamin
+    orcid: "https://orcid.org/0009-0002-5741-6472"
+version: "0.1.0"

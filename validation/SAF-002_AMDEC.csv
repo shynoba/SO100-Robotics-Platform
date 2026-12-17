@@ -1,0 +1,18 @@
+﻿ID SAF;Mode;Effets;Mesures proposées / essais;G;O;D;NPR initial;Priorité de traitement;Statut;Preuve;Cotation résiduelle;Responsable
+F01;Court-circuit 12 V (câble ou servo);Surintensité, chute de tension, feu, arrêt autre voie. H04/H07.;"eFuse, fusible coordonné ; vérifier sélectivité. T02/T04.";4;3;2;24;P0;Ouvert;;;
+F02;eFuse ne coupe plus (défaut interne, EN);"Puissance maintenue malgré défaut ; protection perdue. H02/H04.";Coupure amont indépendante, retour d'état, essai défaut simulé. T09.;4;2;4;32;P0;Ouvert;;;
+F03;eFuse coupe à tort (pic de courant, thermique);"Perte de couple et chute ; arrêt des mouvements. H03.";Retenue mécanique, réglage validé, arrêt verrouillé. T03/T10.;3;3;3;27;P1;Ouvert;;;
+F04;INA226 muet ou dérive (I²C, shunt);Courant sous-estimé, surcharge non signalée. H04.;Test de plausibilité, timeout, protection matérielle distincte. T05.;4;2;3;24;P0;Ouvert;;;
+F05;Piste, via ou bornier résistif;Point chaud, chute de tension, dommage PCB. H04.;Kelvin, revue cuivre, thermographie, couple de serrage. T03.;4;3;3;36;P0;Ouvert;;;
+F06;Alimentation s'effondre / brownout;Reset logique, perte de couple ou reprise intempestive. H02/H03/H07.;UVLO, reset sûr, limitation globale, retenue. T04/T07.;3;3;3;27;P1;Ouvert;;;
+F07;Retour d'énergie / surtension;Dégradation du bus, reset, claquage. H04/H07.;Mesure transitoires, limitation ou absorption à dimensionner. T06.;4;2;3;24;P0;Ouvert;;;
+F08;Injection 12 V en aval des protections / retour USB;Contournement de la coupure, retour de courant. H02/H04.;Cartographier tous les chemins, interdire alimentation parallèle non étudiée. T01/T09.;4;2;4;32;P0;Ouvert;;;
+F09;Bus TTL interrompu ou trame invalide;"Servo peut conserver sa dernière consigne ; collision. H01/H02.";Timeout local indépendant, vérifier comportement réel des servos. T08.;3;3;4;36;P0;Ouvert;;;
+F10;"Pi ou ESP32 figé ; GPIO bloqué";Ordre de mouvement persistant, arrêt logiciel absent. H02.;Watchdog et chaîne de coupure indépendante du logiciel. T08/T09.;3;3;4;36;P0;Ouvert;;;
+F11;Reboot, réarmement automatique;Mouvement inattendu à la remise d'énergie. H02.;État désarmé au démarrage, reset manuel + ordre distinct. T07.;3;3;3;27;P1;Ouvert;;;
+F12;Erreur de calibration / ID servo;Mouvement inverse, hors course, collision inter-bras. H01/H06.;Liste ID autorisée, limites, calibration hors énergie dangereuse. T11.;3;3;3;27;P1;Ouvert;;;
+F13;Détection YOLO fausse / image périmée;Cible erronée, trajectoire dangereuse. H06.;"Timestamp, rejet, vérification géométrique ; aucune fonction de protection humaine. T12.";3;3;4;36;P0;Ouvert;;;
+F14;Rupture pièce imprimée / fixation desserrée;Chute, projection ou basculement. H03.;Inspection, limites de charge, retenue, fixation. T10/T13.;3;2;3;18;P1;Ouvert;;;
+F15;Servo bloqué, butée, objet coincé;Couple de maintien, échauffement, pincement. H01/H04.;Limites de course, vitesse et courant, durée maximale de défaut. T02/T11.;4;3;3;36;P0;Ouvert;;;
+F16;Arrêt matériel défaillant / liaison ouverte;Coupure non disponible ou non détectée. H02.;Architecture à contacts surveillés adaptée, essai de défaut, analyse de cause commune. T09.;3;2;4;24;P0;Ouvert;;;
+F17;Perte de couple en axe vertical;Chute même si la puissance est correctement coupée. H03.;"Support/contrepoids/frein adapté ou confinement ; aucun crédit au réducteur sans preuve. T10.";3;3;4;36;P0;Ouvert;;;
