@@ -1,0 +1,1 @@
+Schéma organisé en 11 blocs sur un folio A1. Les exports de netlist KiCad XML concordent sur 96 réseaux, 430 associations broche–net et 127 références de composants. ERC et vérification PCB–schéma dans KiCad 10.0.8 sans écart.

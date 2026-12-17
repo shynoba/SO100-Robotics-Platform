@@ -1,0 +1,46 @@
+[
+  {
+    "channel": "A",
+    "input": "P",
+    "net": "/EF_A_OUT",
+    "pad_removed_F_Cu": [
+      80.7375,
+      33
+    ],
+    "pickup_separated_from_power_without_shunt_pad": true,
+    "raster_step_mm": 0.02
+  },
+  {
+    "channel": "A",
+    "input": "N",
+    "net": "/12V_SERVO_A",
+    "pad_removed_F_Cu": [
+      86.6625,
+      33
+    ],
+    "pickup_separated_from_power_without_shunt_pad": true,
+    "raster_step_mm": 0.02
+  },
+  {
+    "channel": "B",
+    "input": "P",
+    "net": "/EF_B_OUT",
+    "pad_removed_F_Cu": [
+      80.7375,
+      52
+    ],
+    "pickup_separated_from_power_without_shunt_pad": true,
+    "raster_step_mm": 0.02
+  },
+  {
+    "channel": "B",
+    "input": "N",
+    "net": "/12V_SERVO_B",
+    "pad_removed_F_Cu": [
+      86.6625,
+      52
+    ],
+    "pickup_separated_from_power_without_shunt_pad": true,
+    "raster_step_mm": 0.02
+  }
+]

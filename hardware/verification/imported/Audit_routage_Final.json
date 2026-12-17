@@ -1,0 +1,75 @@
+{
+  "PCB_SHA256": "d9fc69036725be83de746ff9b302cab364ce16d3dcceef8566ea74e38e95d6dc",
+  "statistics": {
+    "footprint_count": 134,
+    "front_side": 134,
+    "back_side": 0,
+    "smd_count": 119,
+    "tht_count": 7,
+    "copper_layers_used": 4,
+    "copper_layer_names": [
+      "B.Cu",
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu"
+    ],
+    "track_segments": 1227,
+    "via_count": 461,
+    "zone_count": 20,
+    "total_track_length_mm": 2284.62,
+    "board_width_mm": 90.0,
+    "board_height_mm": 70.0,
+    "board_area_mm2": 6300.0,
+    "net_count": 96,
+    "routing_complete": true,
+    "unrouted_net_count": 0
+  },
+  "layers_present": {
+    "found_layers": [
+      "B.Cu",
+      "B.Mask",
+      "B.Paste",
+      "B.SilkS",
+      "Edge.Cuts",
+      "F.Cu",
+      "F.Mask",
+      "F.Paste",
+      "F.SilkS",
+      "In1.Cu",
+      "In2.Cu"
+    ],
+    "expected_layers": [
+      "B.Cu",
+      "B.Mask",
+      "B.Paste",
+      "B.SilkS",
+      "Edge.Cuts",
+      "F.Cu",
+      "F.Mask",
+      "F.Paste",
+      "F.SilkS",
+      "In1.Cu",
+      "In2.Cu"
+    ],
+    "missing": [],
+    "extra": [],
+    "has_pth_drill": true,
+    "has_npth_drill": true,
+    "complete": true,
+    "source": "gbrjob"
+  },
+  "gerber_alignment": true,
+  "DRC": 0,
+  "unconnected": 0,
+  "schematic_parity": 0,
+  "via_center_check": "warning",
+  "same_footprints_as_R11d": true,
+  "same_paste_via_coordinates_as_R11d": true,
+  "L2_GND": [
+    [
+      "/GND",
+      1,
+      5774.363726464936
+    ]
+  ]
+}

@@ -1,0 +1,20 @@
+efuse_6A_236u: behavioral active current limiter and dVdt, not vendor macro-model
+VIN in 0 12
+Bpass in out I=min(8.13,max(0,(min(v(in),max(0,(time-2.1m)*1393.94))-v(out))/.0027))
+Cout out 0 0.000236 IC=0
+Rload out 0 2.0
+.options method=gear reltol=.001
+.control
+tran 2u 40m uic
+let passpower=(v(in)-v(out))*i(VIN)*(-1)
+let branch_current = -i(VIN)
+meas tran peak_current MAX branch_current from=0 to=40m
+meas tran final_voltage AVG v(out) from=35m to=40m
+meas tran final_current AVG i(VIN) from=35m to=40m
+meas tran fet_power AVG passpower from=35m to=40m
+meas tran peak_power MAX passpower from=0 to=40m
+set wr_singlescale
+set wr_vecnames
+wrdata R11_JLC/amp/efuse_6A_236u.dat v(out)
+.endc
+.end

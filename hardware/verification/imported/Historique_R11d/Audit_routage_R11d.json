@@ -1,0 +1,72 @@
+{
+  "revision": "R11d",
+  "parent_PCB_SHA256": "b678c90bd523e9e8c3a50f26d2d49e42036b41fb86b56da8fbc1f72a4d3d3243",
+  "PCB_SHA256": "3e4162e6f3ea948d95b03825cd781fb08a46c72582829a348bdbdc07e881b92d",
+  "statistics": {
+    "footprint_count": 134,
+    "front_side": 134,
+    "back_side": 0,
+    "smd_count": 119,
+    "tht_count": 7,
+    "copper_layers_used": 4,
+    "copper_layer_names": [
+      "B.Cu",
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu"
+    ],
+    "track_segments": 1089,
+    "via_count": 437,
+    "zone_count": 20,
+    "total_track_length_mm": 2142.35,
+    "board_width_mm": 90.0,
+    "board_height_mm": 70.0,
+    "board_area_mm2": 6300.0,
+    "net_count": 96,
+    "routing_complete": true,
+    "unrouted_net_count": 0
+  },
+  "DRC": 0,
+  "unconnected": 0,
+  "schematic_parity": 0,
+  "via_center_check": "warning",
+  "R11_via_center_alerts": 57,
+  "layers_present": {
+    "found_layers": [
+      "B.Cu",
+      "B.Mask",
+      "B.Paste",
+      "B.SilkS",
+      "Edge.Cuts",
+      "F.Cu",
+      "F.Mask",
+      "F.Paste",
+      "F.SilkS",
+      "In1.Cu",
+      "In2.Cu"
+    ],
+    "expected_layers": [
+      "B.Cu",
+      "B.Mask",
+      "B.Paste",
+      "B.SilkS",
+      "Edge.Cuts",
+      "F.Cu",
+      "F.Mask",
+      "F.Paste",
+      "F.SilkS",
+      "In1.Cu",
+      "In2.Cu"
+    ],
+    "missing": [],
+    "extra": [],
+    "has_pth_drill": true,
+    "has_npth_drill": true,
+    "complete": true,
+    "source": "gbrjob"
+  },
+  "gerber_alignment": true,
+  "paste_and_outline_plot_geometry_identical_to_R11": true,
+  "gerber_advisory": "GR-004 compare les flashes du cuivre et de la pâte. Les motifs de pâte sont identiques à la R11.",
+  "Kelvin": "Quatre prises séparées du chemin de puissance après retrait virtuel de leur pastille de shunt (pas de 20 µm)."
+}

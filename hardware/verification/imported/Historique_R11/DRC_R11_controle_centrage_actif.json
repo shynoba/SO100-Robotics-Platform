@@ -1,0 +1,1352 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-12T22:05:57",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "key": "pth_inside_courtyard"
+        },
+        {
+            "description": "NPTH inside courtyard",
+            "key": "npth_inside_courtyard"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "SO100_V230_DUAL_UART.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/12V_PROT] sur F.Cu, long. 2.1000 mm",
+                    "pos": {
+                        "x": 51.7,
+                        "y": 28.64
+                    },
+                    "uuid": "0245d612-e5e4-4ea6-a7bd-b53c16fa3bf1"
+                },
+                {
+                    "description": "Via [/12V_PROT] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 51.6,
+                        "y": 28.635
+                    },
+                    "uuid": "bdadbd99-5355-4591-bbb7-764491a7052e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/12V_PROT] sur F.Cu, long. 0.9700 mm",
+                    "pos": {
+                        "x": 74.0,
+                        "y": 32.75
+                    },
+                    "uuid": "0ee685a0-7336-4b83-b4f5-95818dd43041"
+                },
+                {
+                    "description": "Via [/12V_PROT] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 73.8,
+                        "y": 32.799999
+                    },
+                    "uuid": "e69b042d-15ac-498f-9fa9-aac003237b2f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/12V_PROT] sur F.Cu, long. 6.4950 mm",
+                    "pos": {
+                        "x": 51.7,
+                        "y": 29.905
+                    },
+                    "uuid": "24ad3db8-c380-487c-ad7d-06a3a9747b87"
+                },
+                {
+                    "description": "Via [/12V_PROT] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 51.6,
+                        "y": 29.905
+                    },
+                    "uuid": "e22720ef-4a94-40e5-8239-b8e2366a4020"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/12V_PROT] sur F.Cu, long. 2.7250 mm",
+                    "pos": {
+                        "x": 48.975,
+                        "y": 27.365
+                    },
+                    "uuid": "26bc4f2d-c18c-46ae-8227-288c65b5077e"
+                },
+                {
+                    "description": "Via [/12V_PROT] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 51.6,
+                        "y": 27.365
+                    },
+                    "uuid": "61e65fd3-4a5c-4491-ac72-92b6ab9fde73"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/12V_PROT] sur F.Cu, long. 0.9700 mm",
+                    "pos": {
+                        "x": 74.0,
+                        "y": 51.75
+                    },
+                    "uuid": "3ce98645-a7ae-4884-ade5-137085ecbdb2"
+                },
+                {
+                    "description": "Via [/12V_PROT] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 73.8,
+                        "y": 51.8
+                    },
+                    "uuid": "d4bd819d-cac6-4920-b9b0-96e9f74730db"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/12V_PROT] sur F.Cu, long. 22.6100 mm",
+                    "pos": {
+                        "x": 65.8,
+                        "y": 28.64
+                    },
+                    "uuid": "3cef6928-6893-4ae4-bb2f-08684139ea35"
+                },
+                {
+                    "description": "Via [/12V_PROT] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 66.0,
+                        "y": 51.5
+                    },
+                    "uuid": "dfcec429-0238-4fde-be65-1b631150b1de"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/12V_PROT] sur F.Cu, long. 2.4850 mm",
+                    "pos": {
+                        "x": 69.515,
+                        "y": 51.75
+                    },
+                    "uuid": "49c07950-9c88-46f5-b48e-40c806cf7cfb"
+                },
+                {
+                    "description": "Via [/12V_PROT] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 72.2,
+                        "y": 51.8
+                    },
+                    "uuid": "e44c5139-4a50-4037-a601-47bfea2b6e7d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/12V_PROT] sur F.Cu, long. 0.9700 mm",
+                    "pos": {
+                        "x": 71.03,
+                        "y": 51.25
+                    },
+                    "uuid": "54e44413-98bd-4931-89b5-48254ed65db0"
+                },
+                {
+                    "description": "Via [/12V_PROT] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 72.2,
+                        "y": 51.15
+                    },
+                    "uuid": "e4d334a3-e9a2-41f4-8c02-ae1795ba2a5a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/12V_PROT] sur F.Cu, long. 0.4733 mm",
+                    "pos": {
+                        "x": 72.0,
+                        "y": 50.7767
+                    },
+                    "uuid": "553e6741-1084-4f41-b73b-a786d61ff510"
+                },
+                {
+                    "description": "Via [/12V_PROT] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 72.2,
+                        "y": 51.15
+                    },
+                    "uuid": "e4d334a3-e9a2-41f4-8c02-ae1795ba2a5a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/12V_PROT] sur F.Cu, long. 0.9700 mm",
+                    "pos": {
+                        "x": 71.03,
+                        "y": 32.25
+                    },
+                    "uuid": "8d4d711d-0a6a-4cdb-9b01-7eb008b744a8"
+                },
+                {
+                    "description": "Via [/12V_PROT] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 72.2,
+                        "y": 32.15
+                    },
+                    "uuid": "5b1e9e66-d8a1-4045-8b6c-d3483cb605a4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/12V_PROT] sur F.Cu, long. 2.5500 mm",
+                    "pos": {
+                        "x": 51.7,
+                        "y": 27.36
+                    },
+                    "uuid": "a66b7e05-28fd-4b5f-ae7f-20861ae9a173"
+                },
+                {
+                    "description": "Via [/12V_PROT] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 51.6,
+                        "y": 27.365
+                    },
+                    "uuid": "61e65fd3-4a5c-4491-ac72-92b6ab9fde73"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/12V_PROT] sur F.Cu, long. 0.9700 mm",
+                    "pos": {
+                        "x": 71.03,
+                        "y": 32.75
+                    },
+                    "uuid": "cc7b3a2d-f058-40bb-8539-5f8bf4b20338"
+                },
+                {
+                    "description": "Via [/12V_PROT] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 72.2,
+                        "y": 32.799999
+                    },
+                    "uuid": "32e2f9bd-0185-4b7b-bde7-261f57125de9"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/12V_PROT] sur F.Cu, long. 2.7250 mm",
+                    "pos": {
+                        "x": 48.975,
+                        "y": 28.635
+                    },
+                    "uuid": "e684d813-de33-444f-9822-9c6846ee2003"
+                },
+                {
+                    "description": "Via [/12V_PROT] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 51.6,
+                        "y": 28.635
+                    },
+                    "uuid": "bdadbd99-5355-4591-bbb7-764491a7052e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/12V_PROT] sur F.Cu, long. 2.7250 mm",
+                    "pos": {
+                        "x": 48.975,
+                        "y": 29.905
+                    },
+                    "uuid": "e73328e2-76d9-4114-b436-c018db6f7835"
+                },
+                {
+                    "description": "Via [/12V_PROT] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 51.6,
+                        "y": 29.905
+                    },
+                    "uuid": "e22720ef-4a94-40e5-8239-b8e2366a4020"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/3V3_TTL] sur F.Cu, long. 1.4496 mm",
+                    "pos": {
+                        "x": 40.875,
+                        "y": 57.05
+                    },
+                    "uuid": "16b96517-6f95-43e5-8e6b-4578fadc1ed3"
+                },
+                {
+                    "description": "Via [/3V3_TTL] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 39.85,
+                        "y": 58.1
+                    },
+                    "uuid": "3d5a0f9c-f672-43f6-9ddf-2e3d41440b40"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/3V3_TTL] sur F.Cu, long. 3.3941 mm",
+                    "pos": {
+                        "x": 63.7,
+                        "y": 72.5
+                    },
+                    "uuid": "9919005f-c3d7-45d1-a861-9c7fa669600a"
+                },
+                {
+                    "description": "Via [/3V3_TTL] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 66.1,
+                        "y": 75.05
+                    },
+                    "uuid": "f400c410-87b1-440e-aa9b-e0323da8253d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/3V3_TTL] sur In2.Cu, long. 2.4749 mm",
+                    "pos": {
+                        "x": 66.2,
+                        "y": 75.05
+                    },
+                    "uuid": "6ec193aa-3d50-4dae-a0c4-9d186d802a56"
+                },
+                {
+                    "description": "Via [/3V3_TTL] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 66.1,
+                        "y": 75.05
+                    },
+                    "uuid": "f400c410-87b1-440e-aa9b-e0323da8253d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/3V3_TTL] sur In2.Cu, long. 0.2121 mm",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 58.45
+                    },
+                    "uuid": "896c29c1-469b-49bc-b774-04a3b187372b"
+                },
+                {
+                    "description": "Via [/3V3_TTL] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 39.85,
+                        "y": 58.1
+                    },
+                    "uuid": "3d5a0f9c-f672-43f6-9ddf-2e3d41440b40"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/5V_USB] sur F.Cu, long. 1.5250 mm",
+                    "pos": {
+                        "x": 38.2,
+                        "y": 57.525
+                    },
+                    "uuid": "27b4117d-0b1f-4820-9fbd-f89c83a34d7d"
+                },
+                {
+                    "description": "Via [/5V_USB] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 38.35,
+                        "y": 59.2
+                    },
+                    "uuid": "c1fedb39-e0f3-4e28-8712-db235215301e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/5V_USB] sur F.Cu, long. 0.9899 mm",
+                    "pos": {
+                        "x": 37.8,
+                        "y": 67.9
+                    },
+                    "uuid": "ae169a29-db50-4d53-b435-1a46bd2f3150"
+                },
+                {
+                    "description": "Via [/5V_USB] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 38.5,
+                        "y": 67.15
+                    },
+                    "uuid": "1620a6cf-af8a-415b-b2db-3213ba36c34a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/5V_USB] sur In2.Cu, long. 3.5355 mm",
+                    "pos": {
+                        "x": 41.0,
+                        "y": 64.6
+                    },
+                    "uuid": "2c2dc215-9738-4cb5-ae5f-853fcf951b8c"
+                },
+                {
+                    "description": "Via [/5V_USB] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 38.5,
+                        "y": 67.15
+                    },
+                    "uuid": "1620a6cf-af8a-415b-b2db-3213ba36c34a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/PG_B] sur F.Cu, long. 1.4142 mm",
+                    "pos": {
+                        "x": 57.1,
+                        "y": 77.0
+                    },
+                    "uuid": "41acd4f5-2e7c-4ca7-9f82-170701ec4fe0"
+                },
+                {
+                    "description": "Via [/PG_B] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 56.1,
+                        "y": 78.2
+                    },
+                    "uuid": "2b3dde91-6acd-461d-afe3-8b394394a044"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/PG_B] sur F.Cu, long. 4.0500 mm",
+                    "pos": {
+                        "x": 81.45,
+                        "y": 64.7
+                    },
+                    "uuid": "7a46839b-3065-4af0-baf1-99313826efbb"
+                },
+                {
+                    "description": "Via [/PG_B] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 81.35,
+                        "y": 64.6
+                    },
+                    "uuid": "95913df2-aed1-4fdb-a3e8-46c38c384cca"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/PG_B] sur In2.Cu, long. 5.3740 mm",
+                    "pos": {
+                        "x": 75.5,
+                        "y": 55.4
+                    },
+                    "uuid": "c1e6bce2-6139-4ee2-9a53-a7261d550061"
+                },
+                {
+                    "description": "Via [/PG_B] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 79.3,
+                        "y": 59.3
+                    },
+                    "uuid": "acd707b6-06a8-4180-9d0c-c6ec7b6a5588"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/DATA_OFF_B] sur F.Cu, long. 0.4950 mm",
+                    "pos": {
+                        "x": 68.85,
+                        "y": 73.65
+                    },
+                    "uuid": "533b4c0a-baa5-44e0-88b4-35fc876e98b3"
+                },
+                {
+                    "description": "Via [/DATA_OFF_B] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 69.2,
+                        "y": 73.2
+                    },
+                    "uuid": "f15ed772-14dc-4f8a-8c3c-af46b320f765"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/DATA_OFF_B] sur In2.Cu, long. 4.0305 mm",
+                    "pos": {
+                        "x": 69.2,
+                        "y": 73.95
+                    },
+                    "uuid": "07c38a0f-1cc8-4d0e-92bb-ea6f64a281e2"
+                },
+                {
+                    "description": "Via [/DATA_OFF_B] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 72.1,
+                        "y": 76.8
+                    },
+                    "uuid": "052c80cd-97e0-4944-90d7-9af1d10d3a22"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/DATA_OFF_B] sur In2.Cu, long. 0.3500 mm",
+                    "pos": {
+                        "x": 71.35,
+                        "y": 80.4
+                    },
+                    "uuid": "153d04cf-a36d-4c8e-9408-3ba0d64cdb51"
+                },
+                {
+                    "description": "Via [/DATA_OFF_B] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 71.3,
+                        "y": 80.35
+                    },
+                    "uuid": "9df8fc63-fa6a-4007-827e-8e6c62e69a1e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/3V3_MON] sur In2.Cu, long. 2.8000 mm",
+                    "pos": {
+                        "x": 74.45,
+                        "y": 50.4
+                    },
+                    "uuid": "2e9854b4-c6ec-4685-b261-e265d9b2d028"
+                },
+                {
+                    "description": "Via [/3V3_MON] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 74.5,
+                        "y": 47.5
+                    },
+                    "uuid": "404860f5-de9a-4d11-b564-e2a0db918b26"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/3V3_MON] sur In2.Cu, long. 1.1599 mm",
+                    "pos": {
+                        "x": 88.94,
+                        "y": 72.96
+                    },
+                    "uuid": "e5e5d1a7-f320-410e-8f9a-f1d46985d859"
+                },
+                {
+                    "description": "Via [/3V3_MON] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 88.95,
+                        "y": 72.95
+                    },
+                    "uuid": "35310f52-c987-4f72-846b-3a6232f22f9b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/PG_A] sur F.Cu, long. 0.3000 mm",
+                    "pos": {
+                        "x": 78.6,
+                        "y": 61.7
+                    },
+                    "uuid": "df9b9180-5cd3-46c8-b8d9-e37f76ed6f31"
+                },
+                {
+                    "description": "Via [/PG_A] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 78.7,
+                        "y": 61.8
+                    },
+                    "uuid": "23eeb3b6-3ab9-4305-a073-c3ec99fff37c"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/DATA_OFF_A] sur In2.Cu, long. 0.2121 mm",
+                    "pos": {
+                        "x": 57.15,
+                        "y": 71.45
+                    },
+                    "uuid": "802727df-955f-43b7-864e-1830ff0561eb"
+                },
+                {
+                    "description": "Via [/DATA_OFF_A] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 57.3,
+                        "y": 71.1
+                    },
+                    "uuid": "77062718-c7f6-4a48-8b9c-5f32a5dc18d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/TXEN_B] sur F.Cu, long. 1.6500 mm",
+                    "pos": {
+                        "x": 48.85,
+                        "y": 62.95
+                    },
+                    "uuid": "4775abdb-4d2f-4852-86dd-16b86cb70810"
+                },
+                {
+                    "description": "Via [/TXEN_B] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.9,
+                        "y": 62.9
+                    },
+                    "uuid": "1bccaade-c9f8-464c-9d1e-b48d48dfa040"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/TTL_RX_A] sur F.Cu, long. 0.3536 mm",
+                    "pos": {
+                        "x": 43.75,
+                        "y": 59.35
+                    },
+                    "uuid": "b954ba6b-17e4-4cc9-8df2-473698597ca2"
+                },
+                {
+                    "description": "Via [/TTL_RX_A] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 44.0,
+                        "y": 59.0
+                    },
+                    "uuid": "ebb74ca5-8473-47f9-a202-0a0366734edb"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/TTL_RX_A] sur In2.Cu, long. 2.7577 mm",
+                    "pos": {
+                        "x": 49.85,
+                        "y": 70.1
+                    },
+                    "uuid": "98c45376-246d-4e79-a510-821d945f5e22"
+                },
+                {
+                    "description": "Via [/TTL_RX_A] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 51.8,
+                        "y": 72.2
+                    },
+                    "uuid": "42317df7-5ef2-48ba-8c3a-f8676ad9945d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/ILIM_A] sur F.Cu, long. 0.3500 mm",
+                    "pos": {
+                        "x": 72.7,
+                        "y": 38.6
+                    },
+                    "uuid": "78399efd-7c18-4139-a515-4feee1e7eb6f"
+                },
+                {
+                    "description": "Via [/ILIM_A] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 72.8,
+                        "y": 39.05
+                    },
+                    "uuid": "3b14a246-2b79-4454-a486-adc0397b625a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/ILIM_A] sur In2.Cu, long. 3.1000 mm",
+                    "pos": {
+                        "x": 72.9,
+                        "y": 38.95
+                    },
+                    "uuid": "95e72f44-9999-4c0f-946d-2da009634e86"
+                },
+                {
+                    "description": "Via [/ILIM_A] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 72.8,
+                        "y": 39.05
+                    },
+                    "uuid": "3b14a246-2b79-4454-a486-adc0397b625a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/DATA_A] sur F.Cu, long. 1.4142 mm",
+                    "pos": {
+                        "x": 75.3,
+                        "y": 61.0
+                    },
+                    "uuid": "c0748b07-8b8b-47e6-8a57-0db988fa1004"
+                },
+                {
+                    "description": "Via [/DATA_A] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 74.2,
+                        "y": 60.0
+                    },
+                    "uuid": "d5dfb03b-f2bd-4a2b-80f5-14b778b586cf"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/DATA_INT_A] sur In2.Cu, long. 4.1012 mm",
+                    "pos": {
+                        "x": 52.9,
+                        "y": 68.1
+                    },
+                    "uuid": "77045d98-11bd-4d94-817b-fc6e3212cbb9"
+                },
+                {
+                    "description": "Via [/DATA_INT_A] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 55.8,
+                        "y": 71.1
+                    },
+                    "uuid": "1113869b-4219-4f28-b63c-d83eb4a60a29"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/TXEN_A] sur F.Cu, long. 0.5500 mm",
+                    "pos": {
+                        "x": 45.95,
+                        "y": 60.1
+                    },
+                    "uuid": "2406d1a2-4337-4dd3-8bdc-4f9d108a4ec5"
+                },
+                {
+                    "description": "Via [/TXEN_A] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 45.95,
+                        "y": 60.8
+                    },
+                    "uuid": "756e188f-b957-4523-b59e-d55193bfec14"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/5V_XIAO] sur F.Cu, long. 1.8000 mm",
+                    "pos": {
+                        "x": 63.9,
+                        "y": 61.2
+                    },
+                    "uuid": "af8c2162-44d9-4600-b688-efe5be70d1d7"
+                },
+                {
+                    "description": "Via [/5V_XIAO] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 63.75,
+                        "y": 63.05
+                    },
+                    "uuid": "7f4efd0d-e1f5-4fa8-a77b-7c71ab61ef40"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/USB_DP] sur F.Cu, long. 0.5657 mm",
+                    "pos": {
+                        "x": 32.85,
+                        "y": 58.85
+                    },
+                    "uuid": "11026d3b-5787-49ec-97eb-a716452ff12b"
+                },
+                {
+                    "description": "Via [/USB_DP] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.4,
+                        "y": 58.2
+                    },
+                    "uuid": "cf58a09d-096d-431a-b96e-3cf43ad91a6a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/USB_DP] sur F.Cu, long. 0.1414 mm",
+                    "pos": {
+                        "x": 27.3,
+                        "y": 59.65
+                    },
+                    "uuid": "29f5bc9e-2bb6-4f95-ba7f-71f851defea4"
+                },
+                {
+                    "description": "Via [/USB_DP] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 27.15,
+                        "y": 59.65
+                    },
+                    "uuid": "85094e3e-5da8-462d-b0a1-277180ac34cb"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/USB_DP] sur F.Cu, long. 1.0500 mm",
+                    "pos": {
+                        "x": 27.4,
+                        "y": 59.75
+                    },
+                    "uuid": "4b86701b-789c-43c3-96bb-73676c5a3083"
+                },
+                {
+                    "description": "Via [/USB_DP] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 27.15,
+                        "y": 59.65
+                    },
+                    "uuid": "85094e3e-5da8-462d-b0a1-277180ac34cb"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/USB_DP] sur F.Cu, long. 0.1000 mm",
+                    "pos": {
+                        "x": 33.25,
+                        "y": 58.45
+                    },
+                    "uuid": "8663128e-a895-4aed-9c01-4282d71b5842"
+                },
+                {
+                    "description": "Via [/USB_DP] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.4,
+                        "y": 58.2
+                    },
+                    "uuid": "cf58a09d-096d-431a-b96e-3cf43ad91a6a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/USB_DP] sur F.Cu, long. 0.7500 mm",
+                    "pos": {
+                        "x": 27.4,
+                        "y": 59.75
+                    },
+                    "uuid": "878e3515-3048-482d-9266-2f067962c857"
+                },
+                {
+                    "description": "Via [/USB_DP] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 27.15,
+                        "y": 59.65
+                    },
+                    "uuid": "85094e3e-5da8-462d-b0a1-277180ac34cb"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/USB_DM] sur In2.Cu, long. 0.7500 mm",
+                    "pos": {
+                        "x": 29.6,
+                        "y": 59.5
+                    },
+                    "uuid": "aefa0796-de8e-47f2-a2e6-2559a88e5533"
+                },
+                {
+                    "description": "Via [/USB_DM] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 29.75,
+                        "y": 59.35
+                    },
+                    "uuid": "1dd832de-984d-497b-8142-90b5bc2dae77"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/TTL_RX_B] sur F.Cu, long. 0.3000 mm",
+                    "pos": {
+                        "x": 44.9,
+                        "y": 64.2
+                    },
+                    "uuid": "f5437375-8820-40bd-9cc5-b7cd4985dc4f"
+                },
+                {
+                    "description": "Via [/TTL_RX_B] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 45.0,
+                        "y": 64.3
+                    },
+                    "uuid": "4ec3acaa-66a9-4530-bd3e-a132036e2a73"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/TTL_RX_B] sur In2.Cu, long. 0.9899 mm",
+                    "pos": {
+                        "x": 45.2,
+                        "y": 64.3
+                    },
+                    "uuid": "05768461-6efa-406e-a69a-5ec26640ddab"
+                },
+                {
+                    "description": "Via [/TTL_RX_B] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 45.0,
+                        "y": 64.3
+                    },
+                    "uuid": "4ec3acaa-66a9-4530-bd3e-a132036e2a73"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/TTL_TX_A] sur F.Cu, long. 0.8375 mm",
+                    "pos": {
+                        "x": 43.25,
+                        "y": 60.0375
+                    },
+                    "uuid": "3d7b2266-4c3d-48ea-8b11-76887fa1c43c"
+                },
+                {
+                    "description": "Via [/TTL_TX_A] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 43.1,
+                        "y": 59.05
+                    },
+                    "uuid": "cfd1b0ed-9ba0-495f-863e-1bfefd832866"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/TTL_TX_A] sur In2.Cu, long. 3.0406 mm",
+                    "pos": {
+                        "x": 46.1,
+                        "y": 60.1
+                    },
+                    "uuid": "25ed5bd7-012c-4ab7-9696-1b0d94a2044a"
+                },
+                {
+                    "description": "Via [/TTL_TX_A] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.3,
+                        "y": 62.25
+                    },
+                    "uuid": "cc8aaefb-7fa8-44d4-b57b-f02a67671224"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/CC2] sur In2.Cu, long. 1.3602 mm",
+                    "pos": {
+                        "x": 30.2524,
+                        "y": 60.0772
+                    },
+                    "uuid": "022e23b2-d50f-42cf-991b-7cf1ad68e67f"
+                },
+                {
+                    "description": "Via [/CC2] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 31.2142,
+                        "y": 59.1046
+                    },
+                    "uuid": "f428b445-c6aa-43d7-a10c-29c34840af71"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/12V_FUSED] sur F.Cu, long. 2.0250 mm",
+                    "pos": {
+                        "x": 44.025,
+                        "y": 29.905
+                    },
+                    "uuid": "0f73721f-0cd0-4396-bcd8-a86bea35de95"
+                },
+                {
+                    "description": "Via [/12V_FUSED] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.3,
+                        "y": 29.9
+                    },
+                    "uuid": "082e6af8-e6ef-4d88-a142-4d2aa8157eff"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/12V_FUSED] sur F.Cu, long. 2.0250 mm",
+                    "pos": {
+                        "x": 44.025,
+                        "y": 26.095
+                    },
+                    "uuid": "1ac50a8a-9a75-4c75-a012-b9e6cc2dbf32"
+                },
+                {
+                    "description": "Via [/12V_FUSED] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.3,
+                        "y": 26.1
+                    },
+                    "uuid": "7802fe8d-ceea-4ca8-9d17-c2e79114594c"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/12V_FUSED] sur F.Cu, long. 2.0250 mm",
+                    "pos": {
+                        "x": 44.025,
+                        "y": 27.365
+                    },
+                    "uuid": "36586a3a-7c3a-4112-9e77-f4639ab45127"
+                },
+                {
+                    "description": "Via [/12V_FUSED] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.3,
+                        "y": 27.365
+                    },
+                    "uuid": "07f5db76-659e-4257-b321-95c850872a46"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/12V_FUSED] sur F.Cu, long. 2.0250 mm",
+                    "pos": {
+                        "x": 44.025,
+                        "y": 28.635
+                    },
+                    "uuid": "722cc78d-830c-49cd-9dbb-f58f20acbd5a"
+                },
+                {
+                    "description": "Via [/12V_FUSED] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.3,
+                        "y": 28.635
+                    },
+                    "uuid": "c2c31fe6-e402-4847-a23b-f88de86c2bc1"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/12V_FUSED] sur F.Cu, long. 3.8200 mm",
+                    "pos": {
+                        "x": 42.0,
+                        "y": 26.09
+                    },
+                    "uuid": "d05f7354-7f71-4e84-93c6-0015f42d27b3"
+                },
+                {
+                    "description": "Via [/12V_FUSED] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.3,
+                        "y": 29.9
+                    },
+                    "uuid": "082e6af8-e6ef-4d88-a142-4d2aa8157eff"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Piste [/LCD_DC] sur In2.Cu, long. 9.1500 mm",
+                    "pos": {
+                        "x": 63.45,
+                        "y": 84.1
+                    },
+                    "uuid": "b4fd6e57-5c71-4c00-a32b-9d7fefbb9766"
+                },
+                {
+                    "description": "Via [/LCD_DC] sur F.Cu - B.Cu",
+                    "pos": {
+                        "x": 72.7,
+                        "y": 84.2
+                    },
+                    "uuid": "ad97ed7f-9170-497a-8b2a-20c2ea1d6fea"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        }
+    ]
+}
