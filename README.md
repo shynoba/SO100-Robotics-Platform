@@ -74,3 +74,16 @@ The reports are currently in French. Open the CSV registers using UTF-8 and a se
 This is a work in progress. Requirements, risk estimates and proposed acceptance thresholds are not evidence of conformity. No physical test is marked as passed in the initial register. The platform is not certified, and the proposed software, vision pipeline and eFuses must not be relied on as validated protective functions. Do not energize an unreviewed assembly or run uncontrolled motion.
 
 Keep the repository private until release rights, upstream licences, attribution, sponsor disclosures and confidential material have been reviewed. No open-source licence has been granted by this archive. See [RIGHTS_AND_RELEASE.md](RIGHTS_AND_RELEASE.md).
+
+
+## Hardware License
+
+Copyright © 2026 Benjamin Piras.
+
+Original hardware designs explicitly designated as covered source are licensed under the CERN Open Hardware Licence Version 2 – Strongly Reciprocal (CERN-OHL-S-2.0).
+
+SPDX-License-Identifier: CERN-OHL-S-2.0
+
+Source location: https://github.com/shynoba/SO100-Robotics-Platform
+
+Third-party components retain their respective licenses.
