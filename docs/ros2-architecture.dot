@@ -1,0 +1,31 @@
+digraph ROS2 {
+ graph [rankdir=LR, bgcolor="#f8fafc", pad=0.28, nodesep=0.32, ranksep=0.62, fontname="DejaVu Sans", labelloc=t, label="SO-100  /  ROS 2 SIMULATION ARCHITECTURE\nDocumented topology · live verification pending", fontsize=18, fontcolor="#172554", splines=polyline];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, color="#94a3b8", fillcolor=white, fontcolor="#0f172a", margin="0.16,0.12"];
+ edge [fontname="DejaVu Sans", fontsize=9, color="#64748b", fontcolor="#475569", arrowsize=.75, penwidth=1.5];
+ subgraph cluster_mac {
+ label="MACBOOK PRO M3 · Desktop applications"; color="#cbd5e1"; style="rounded,filled"; fillcolor="#f1f5f9"; fontname="DejaVu Sans"; fontsize=12;
+ fox [label="Foxglove Studio\nPublish / Plot / Topic Graph", fillcolor="#ede9fe", color="#8b5cf6"];
+ sim [label="MuJoCo + Python client\nCAD model · 5 actuators\nTrajectory interpolation", fillcolor="#ccfbf1", color="#0d9488"];
+ }
+ subgraph cluster_ros {
+ label="ROS 2 HOST · Raspberry Pi 4 OR local Docker"; color="#93c5fd"; style="rounded,filled"; fillcolor="#eff6ff"; fontname="DejaVu Sans"; fontsize=12;
+ fb [label="/so100_foxglove\nFoxglove Bridge", fillcolor="#ede9fe", color="#8b5cf6"];
+ rb [label="rosbridge WebSocket\nROS 2 gateway", fillcolor="#e2e8f0", color="#64748b"];
+ tr [shape=oval,label="/so100/sim/trajectory\nJointTrajectory", fillcolor="#dbeafe", color="#2563eb"];
+ js [shape=oval,label="/so100/sim/joint_states\nJointState · 20 Hz target", fillcolor="#ccfbf1", color="#0d9488"];
+ st [shape=oval,label="/so100/sim/trajectory_status\nString · accepted / rejected", fillcolor="#ccfbf1", color="#0d9488"];
+ {rank=same; fb; rb;}
+ {rank=same; tr; js; st;}
+ fb -> tr [label="publish",color="#2563eb"];
+ tr -> rb [label="subscribe",color="#2563eb",constraint=false];
+ rb -> js [label="publish",color="#0d9488"];
+ rb -> st [label="publish",color="#0d9488"];
+ js -> fb [label="subscribe",color="#0d9488",constraint=false];
+ st -> fb [label="subscribe",color="#0d9488",constraint=false];
+ }
+ {rank=same; fox; sim;}
+ fox -> fb [dir=both,label="WebSocket :8765",color="#8b5cf6"];
+ sim -> rb [dir=both,label="WebSocket :9090",color="#64748b"];
+ future [label="PLANNED · not connected by this launch\nPiVision / YOLO · servo driver / TTL\n5 × STS3215 · custom power PCB",style="rounded,dashed,filled",fillcolor="#f8fafc",color="#94a3b8",fontcolor="#475569"];
+ rb -> future [style=invis];
+}

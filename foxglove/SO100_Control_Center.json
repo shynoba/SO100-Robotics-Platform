@@ -1,0 +1,455 @@
+{
+  "layout": "Tab!so00017",
+  "savedProps": {
+    "TopicGraph!so00001": {
+      "title": "Live ROS 2 graph"
+    },
+    "Publish!so00002": {
+      "topicName": "/so100/sim/trajectory",
+      "datatype": "trajectory_msgs/msg/JointTrajectory",
+      "buttonText": "Run demo · 6 s",
+      "buttonTooltip": "Simulation only — sends trajectory to MuJoCo",
+      "buttonColor": "#2563eb",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"joint_names\": [\n    \"base\",\n    \"shoulder\",\n    \"elbow\",\n    \"wrist\",\n    \"gripper\"\n  ],\n  \"points\": [\n    {\n      \"positions\": [\n        0.35,\n        -0.61,\n        0.96,\n        -0.17,\n        0.49\n      ],\n      \"velocities\": [],\n      \"accelerations\": [],\n      \"effort\": [],\n      \"time_from_start\": {\n        \"sec\": 2,\n        \"nanosec\": 0\n      }\n    },\n    {\n      \"positions\": [\n        0.35,\n        -0.61,\n        0.96,\n        -0.17,\n        0.14\n      ],\n      \"velocities\": [],\n      \"accelerations\": [],\n      \"effort\": [],\n      \"time_from_start\": {\n        \"sec\": 4,\n        \"nanosec\": 0\n      }\n    },\n    {\n      \"positions\": [\n        0,\n        -0.6981317008,\n        0.9599310886,\n        -0.2617993878,\n        0.3141592654\n      ],\n      \"velocities\": [],\n      \"accelerations\": [],\n      \"effort\": [],\n      \"time_from_start\": {\n        \"sec\": 6,\n        \"nanosec\": 0\n      }\n    }\n  ]\n}",
+      "title": "Demo sequence"
+    },
+    "Publish!so00003": {
+      "topicName": "/so100/sim/trajectory",
+      "datatype": "trajectory_msgs/msg/JointTrajectory",
+      "buttonText": "Home · 3 s",
+      "buttonTooltip": "Simulation only — sends trajectory to MuJoCo",
+      "buttonColor": "#64748b",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"joint_names\": [\n    \"base\",\n    \"shoulder\",\n    \"elbow\",\n    \"wrist\",\n    \"gripper\"\n  ],\n  \"points\": [\n    {\n      \"positions\": [\n        0,\n        -0.6981317008,\n        0.9599310886,\n        -0.2617993878,\n        0.3141592654\n      ],\n      \"velocities\": [],\n      \"accelerations\": [],\n      \"effort\": [],\n      \"time_from_start\": {\n        \"sec\": 3,\n        \"nanosec\": 0\n      }\n    }\n  ]\n}",
+      "title": "Return to reference pose"
+    },
+    "Publish!so00004": {
+      "topicName": "/so100/sim/trajectory",
+      "datatype": "trajectory_msgs/msg/JointTrajectory",
+      "buttonText": "Send trajectory",
+      "buttonTooltip": "Simulation only — sends trajectory to MuJoCo",
+      "buttonColor": "#0d9488",
+      "advancedView": true,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"joint_names\": [\n    \"base\",\n    \"shoulder\",\n    \"elbow\",\n    \"wrist\",\n    \"gripper\"\n  ],\n  \"points\": [\n    {\n      \"positions\": [\n        0,\n        -0.6981317008,\n        0.9599310886,\n        -0.2617993878,\n        0.3141592654\n      ],\n      \"velocities\": [],\n      \"accelerations\": [],\n      \"effort\": [],\n      \"time_from_start\": {\n        \"sec\": 3,\n        \"nanosec\": 0\n      }\n    }\n  ]\n}",
+      "title": "Custom trajectory"
+    },
+    "Markdown!so00005": {
+      "markdown": "# SO-100 · Control center\n**SIMULATION ONLY** · ROS 2 / MuJoCo\n\n5 actuators · commands in radians\n\nDemo: 6 s · Home: 3 s\n\nStatus is an acknowledgement, not proof of motion completion. No hardware commands.",
+      "renderMode": "static",
+      "title": "SO-100 | Simulation control"
+    },
+    "RawMessages!so00006": {
+      "topicPath": "/so100/sim/trajectory_status.data",
+      "diffEnabled": false,
+      "diffTopicPath": "",
+      "diffMethod": "custom",
+      "showFullMessageForDiff": false,
+      "title": "Trajectory acknowledgement"
+    },
+    "RawMessages!so00007": {
+      "topicPath": "/so100/sim/joint_states",
+      "diffEnabled": false,
+      "diffTopicPath": "",
+      "diffMethod": "custom",
+      "showFullMessageForDiff": false,
+      "title": "Live joint state"
+    },
+    "Plot!so00008": {
+      "paths": [
+        {
+          "value": "/so100/sim/joint_states.position[0]",
+          "label": "Base",
+          "color": "#56B4E9",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/joint_states.position[1]",
+          "label": "Shoulder",
+          "color": "#E69F00",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/joint_states.position[2]",
+          "label": "Elbow",
+          "color": "#009E73",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/joint_states.position[3]",
+          "label": "Wrist",
+          "color": "#CC79A7",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/joint_states.position[4]",
+          "label": "Gripper",
+          "color": "#F0E442",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        }
+      ],
+      "xAxisVal": "timestamp",
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "isSynced": true,
+      "yAxisLabel": "rad",
+      "minYValue": "",
+      "maxYValue": "",
+      "timeWindowMode": "sliding",
+      "followingViewWidth": 30,
+      "title": "Joint position"
+    },
+    "Plot!so00009": {
+      "paths": [
+        {
+          "value": "/so100/sim/joint_states.velocity[0]",
+          "label": "Base",
+          "color": "#56B4E9",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/joint_states.velocity[1]",
+          "label": "Shoulder",
+          "color": "#E69F00",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/joint_states.velocity[2]",
+          "label": "Elbow",
+          "color": "#009E73",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/joint_states.velocity[3]",
+          "label": "Wrist",
+          "color": "#CC79A7",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/joint_states.velocity[4]",
+          "label": "Gripper",
+          "color": "#F0E442",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        }
+      ],
+      "xAxisVal": "timestamp",
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "isSynced": true,
+      "yAxisLabel": "rad/s",
+      "minYValue": "",
+      "maxYValue": "",
+      "timeWindowMode": "sliding",
+      "followingViewWidth": 30,
+      "title": "Joint velocity"
+    },
+    "Markdown!so00010": {
+      "markdown": "**Simulation telemetry patch required** for torque, tracking error and timing. Torque is simulated actuator effort, not measured current. Last completed duration is absent until completion.",
+      "renderMode": "static",
+      "title": "Telemetry notes"
+    },
+    "Plot!so00011": {
+      "paths": [
+        {
+          "value": "/so100/sim/joint_states.effort[0]",
+          "label": "Base",
+          "color": "#56B4E9",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/joint_states.effort[1]",
+          "label": "Shoulder",
+          "color": "#E69F00",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/joint_states.effort[2]",
+          "label": "Elbow",
+          "color": "#009E73",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/joint_states.effort[3]",
+          "label": "Wrist",
+          "color": "#CC79A7",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/joint_states.effort[4]",
+          "label": "Gripper",
+          "color": "#F0E442",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        }
+      ],
+      "xAxisVal": "timestamp",
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "isSynced": true,
+      "yAxisLabel": "N·m",
+      "minYValue": "",
+      "maxYValue": "",
+      "timeWindowMode": "sliding",
+      "followingViewWidth": 30,
+      "title": "Simulated actuator torque"
+    },
+    "Plot!so00012": {
+      "paths": [
+        {
+          "value": "/so100/sim/tracking_error_deg.data[0]",
+          "label": "Base",
+          "color": "#56B4E9",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/tracking_error_deg.data[1]",
+          "label": "Shoulder",
+          "color": "#E69F00",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/tracking_error_deg.data[2]",
+          "label": "Elbow",
+          "color": "#009E73",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/tracking_error_deg.data[3]",
+          "label": "Wrist",
+          "color": "#CC79A7",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/tracking_error_deg.data[4]",
+          "label": "Gripper",
+          "color": "#F0E442",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        }
+      ],
+      "xAxisVal": "timestamp",
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "isSynced": true,
+      "yAxisLabel": "deg",
+      "minYValue": "",
+      "maxYValue": "",
+      "timeWindowMode": "sliding",
+      "followingViewWidth": 30,
+      "title": "Tracking error"
+    },
+    "Plot!so00013": {
+      "paths": [
+        {
+          "value": "/so100/sim/timing.data[0]",
+          "label": "Planned",
+          "color": "#56B4E9",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/timing.data[1]",
+          "label": "Elapsed",
+          "color": "#E69F00",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/timing.data[3]",
+          "label": "Last completed",
+          "color": "#009E73",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        }
+      ],
+      "xAxisVal": "timestamp",
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "isSynced": true,
+      "yAxisLabel": "s",
+      "minYValue": "",
+      "maxYValue": "",
+      "timeWindowMode": "sliding",
+      "followingViewWidth": 30,
+      "title": "Trajectory timing"
+    },
+    "Plot!so00014": {
+      "paths": [
+        {
+          "value": "/so100/sim/timing.data[2]",
+          "label": "ROS bridge sample rate",
+          "color": "#56B4E9",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        }
+      ],
+      "xAxisVal": "timestamp",
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "isSynced": true,
+      "yAxisLabel": "Hz",
+      "minYValue": "",
+      "maxYValue": "",
+      "timeWindowMode": "sliding",
+      "followingViewWidth": 30,
+      "title": "Telemetry publication rate"
+    },
+    "3D!so00015": {
+      "title": "Robot 3D | TF / URDF required"
+    },
+    "Markdown!so00016": {
+      "markdown": "# Physical robot · Not connected\n\n**3D:** MuJoCo is currently a separate window. This panel needs TF + robot description or SceneUpdate.\n\n**Power:** INA226 ×2 → bus voltage, branch current, power.\n\n**Servos:** STS3215 ×5 → per-servo position, speed, current (if supported), temperature, fault flags. Torque estimation needs a calibrated model.\n\n**Vision:** PiVision → image / detections topics once exposed.\n\nNo synthetic values or hardware publish controls are configured.",
+      "renderMode": "static",
+      "title": "Hardware roadmap"
+    },
+    "Tab!so00017": {
+      "activeTabIdx": 0,
+      "tabs": [
+        {
+          "title": "01 Control",
+          "layout": {
+            "direction": "column",
+            "first": {
+              "direction": "row",
+              "first": "TopicGraph!so00001",
+              "second": {
+                "direction": "row",
+                "first": {
+                  "direction": "column",
+                  "first": "Publish!so00002",
+                  "second": {
+                    "direction": "column",
+                    "first": "Publish!so00003",
+                    "second": "Publish!so00004",
+                    "splitPercentage": 14.285714285714286
+                  },
+                  "splitPercentage": 12.5
+                },
+                "second": {
+                  "direction": "column",
+                  "first": "Markdown!so00005",
+                  "second": {
+                    "direction": "column",
+                    "first": "RawMessages!so00006",
+                    "second": "RawMessages!so00007",
+                    "splitPercentage": 39.682539682539684
+                  },
+                  "splitPercentage": 37.0
+                },
+                "splitPercentage": 50.0
+              },
+              "splitPercentage": 40.0
+            },
+            "second": {
+              "direction": "row",
+              "first": "Plot!so00008",
+              "second": "Plot!so00009",
+              "splitPercentage": 50.0
+            },
+            "splitPercentage": 57.0
+          }
+        },
+        {
+          "title": "02 Telemetry",
+          "layout": {
+            "direction": "column",
+            "first": "Markdown!so00010",
+            "second": {
+              "direction": "column",
+              "first": {
+                "direction": "row",
+                "first": "Plot!so00011",
+                "second": "Plot!so00012",
+                "splitPercentage": 50.0
+              },
+              "second": {
+                "direction": "row",
+                "first": "Plot!so00013",
+                "second": "Plot!so00014",
+                "splitPercentage": 50.0
+              },
+              "splitPercentage": 50.0
+            },
+            "splitPercentage": 12.0
+          }
+        },
+        {
+          "title": "03 3D & hardware",
+          "layout": {
+            "direction": "row",
+            "first": "3D!so00015",
+            "second": "Markdown!so00016",
+            "splitPercentage": 55.0
+          }
+        }
+      ]
+    }
+  },
+  "globalVariables": {},
+  "userNodes": {},
+  "linkedGlobalVariables": [],
+  "playbackConfig": {
+    "speed": 1,
+    "messageOrder": "receiveTime"
+  }
+}
