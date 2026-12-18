@@ -1,0 +1,8 @@
+services:
+  ros2:
+    build: .
+    environment:
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+    ports:
+      - '127.0.0.1:9090:9090'
+      - '127.0.0.1:8765:8765'

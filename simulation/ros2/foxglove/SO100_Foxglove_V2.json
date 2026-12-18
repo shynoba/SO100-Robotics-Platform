@@ -1,0 +1,130 @@
+{
+  "layout": {
+    "direction": "row",
+    "first": "Tab!so100commands",
+    "second": {
+      "direction": "column",
+      "first": "Plot!so1004",
+      "second": "RawMessages!so1005",
+      "splitPercentage": 77
+    },
+    "splitPercentage": 31
+  },
+  "configById": {
+    "Publish!so1001": {
+      "topicName": "/so100/sim/trajectory",
+      "datatype": "trajectory_msgs/msg/JointTrajectory",
+      "buttonText": "Lancer la démo",
+      "buttonColor": "#087c72",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"joint_names\": [\n    \"base\",\n    \"shoulder\",\n    \"elbow\",\n    \"wrist\",\n    \"gripper\"\n  ],\n  \"points\": [\n    {\n      \"positions\": [\n        0.35,\n        -0.61,\n        0.96,\n        -0.17,\n        0.49\n      ],\n      \"time_from_start\": {\n        \"sec\": 2,\n        \"nanosec\": 0\n      },\n      \"velocities\": [],\n      \"accelerations\": [],\n      \"effort\": []\n    },\n    {\n      \"positions\": [\n        0.35,\n        -0.61,\n        0.96,\n        -0.17,\n        0.14\n      ],\n      \"time_from_start\": {\n        \"sec\": 4,\n        \"nanosec\": 0\n      },\n      \"velocities\": [],\n      \"accelerations\": [],\n      \"effort\": []\n    },\n    {\n      \"positions\": [\n        0,\n        -0.6981317008,\n        0.9599310886,\n        -0.2617993878,\n        0.3141592654\n      ],\n      \"time_from_start\": {\n        \"sec\": 6,\n        \"nanosec\": 0\n      },\n      \"velocities\": [],\n      \"accelerations\": [],\n      \"effort\": []\n    }\n  ]\n}",
+      "buttonTooltip": "Joue trois poses et revient au départ en 6 secondes."
+    },
+    "Publish!so1002": {
+      "topicName": "/so100/sim/trajectory",
+      "datatype": "trajectory_msgs/msg/JointTrajectory",
+      "buttonText": "Retour au départ",
+      "buttonColor": "#465d8b",
+      "advancedView": false,
+      "value": "{\n  \"header\": {\n    \"stamp\": {\n      \"sec\": 0,\n      \"nanosec\": 0\n    },\n    \"frame_id\": \"\"\n  },\n  \"joint_names\": [\n    \"base\",\n    \"shoulder\",\n    \"elbow\",\n    \"wrist\",\n    \"gripper\"\n  ],\n  \"points\": [\n    {\n      \"positions\": [\n        0,\n        -0.6981317008,\n        0.9599310886,\n        -0.2617993878,\n        0.3141592654\n      ],\n      \"time_from_start\": {\n        \"sec\": 2,\n        \"nanosec\": 0\n      },\n      \"velocities\": [],\n      \"accelerations\": [],\n      \"effort\": []\n    }\n  ]\n}",
+      "buttonTooltip": "Ramène les cinq actionneurs à la pose CAO."
+    },
+    "Publish!so1003": {
+      "topicName": "/so100/sim/trajectory",
+      "datatype": "trajectory_msgs/msg/JointTrajectory",
+      "buttonText": "Envoyer la pose",
+      "buttonColor": "#6547a6",
+      "advancedView": true,
+      "value": "{\n  \"header\": {\"stamp\": {\"sec\": 0, \"nanosec\": 0}, \"frame_id\": \"\"},\n  \"joint_names\": [\"base\", \"shoulder\", \"elbow\", \"wrist\", \"gripper\"],\n  \"points\": [\n    {\n      \"positions\": [0.35, -0.61, 0.96, -0.17, 0.49],\n      \"time_from_start\": {\"sec\": 2, \"nanosec\": 0}\n    }\n  ]\n}",
+      "buttonTooltip": "Envoie les points du JSON à MuJoCo."
+    },
+    "Plot!so1004": {
+      "paths": [
+        {
+          "value": "/so100/sim/joint_states.position[0].@degrees",
+          "enabled": true,
+          "label": "Base",
+          "color": "#5eb9f5",
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/so100/sim/joint_states.position[1].@degrees",
+          "enabled": true,
+          "label": "Épaule",
+          "color": "#59d9ba",
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/so100/sim/joint_states.position[2].@degrees",
+          "enabled": true,
+          "label": "Coude",
+          "color": "#f3ab53",
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/so100/sim/joint_states.position[3].@degrees",
+          "enabled": true,
+          "label": "Flexion du poignet",
+          "color": "#d58dff",
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/so100/sim/joint_states.position[4].@degrees",
+          "enabled": true,
+          "label": "Pince",
+          "color": "#fa789c",
+          "timestampMethod": "receiveTime"
+        }
+      ],
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "timeWindowMode": "sliding",
+      "followingViewWidth": 18,
+      "xAxisVal": "timestamp",
+      "yAxisLabel": "°",
+      "isSynced": false
+    },
+    "RawMessages!so1005": {
+      "title": "Réponse de MuJoCo",
+      "topicPath": "/so100/sim/trajectory_status.data",
+      "diffEnabled": false
+    },
+    "Markdown!so100guide": {
+      "renderMode": "static",
+      "markdown": "# SO‑100\n\n**Pilotage MuJoCo via ROS 2**\n\nLa démo joue trois poses en 6 secondes. Le graphique montre les angles mesurés en degrés.\n\nUtilise **Pose libre** pour envoyer tes propres angles en radians."
+    },
+    "Tab!so100commands": {
+      "activeTabIdx": 0,
+      "tabs": [
+        {
+          "title": "Pilotage",
+          "layout": {
+            "direction": "column",
+            "first": "Markdown!so100guide",
+            "second": {
+              "direction": "row",
+              "first": "Publish!so1001",
+              "second": "Publish!so1002",
+              "splitPercentage": 50
+            },
+            "splitPercentage": 62
+          }
+        },
+        {
+          "title": "Pose libre",
+          "layout": "Publish!so1003"
+        }
+      ]
+    }
+  },
+  "globalVariables": {},
+  "userNodes": {},
+  "linkedGlobalVariables": [],
+  "playbackConfig": {
+    "speed": 1,
+    "messageOrder": "receiveTime"
+  }
+}

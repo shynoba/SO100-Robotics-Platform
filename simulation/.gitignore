@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+recordings/
+.DS_Store
+/models/cad_meshes/
