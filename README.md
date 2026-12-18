@@ -12,6 +12,29 @@ A development platform derived from the SO-100 manipulator, combining custom pow
 
 ![Proposed system architecture](architecture/SYS-002.svg)
 
+
+## ROS 2 Architecture & Control Center
+
+The robotic platform integrates ROS 2, MuJoCo simulation
+and Foxglove for distributed control, visualization
+and real-time telemetry monitoring.
+
+![ROS 2 Architecture](docs/ros2-architecture.svg)
+
+### Foxglove Control Center
+
+- Live ROS 2 topic graph
+- Joint trajectory commands
+- Joint position and velocity monitoring
+- Simulated actuator torque
+- Tracking error and execution timing
+- Hardware telemetry integration (planned)
+
+[Download the Foxglove layout](foxglove/SO100_Control_Center.json)
+
+[Architecture documentation](docs/ROS2_ARCHITECTURE.md)
+
+
 ## Engineering documents
 
 | Reference | Deliverable | Status |
