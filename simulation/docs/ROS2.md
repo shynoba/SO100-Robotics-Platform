@@ -42,7 +42,7 @@ docker compose -f simulation/ros2/compose.yaml up --build
 Dans Foxglove, ouvrir **Layouts → Import from file…** et choisir [SO100_Foxglove_V2.json](../ros2/foxglove/SO100_Foxglove_V2.json). Sélectionner le layout importé sur la connexion Foxglove WebSocket locale `ws://127.0.0.1:8765`.
 
 - **Pilotage** donne accès à la démo et au retour au départ. Le graphique affiche les angles simulés en degrés, et le panneau inférieur affiche le dernier retour de trajectoire.
-- **Pose libre** permet de saisir les cinq angles en radians dans la consigne ROS, puis de l’envoyer à MuJoCo.
+- **Pose libre** affiche les plages du simulateur dans l’ordre des cinq axes et permet d’envoyer une consigne en radians. Les limites en radians sont arrondies vers l’intérieur de la plage. En cas de dépassement, le retour ROS indique le rejet de la trajectoire.
 
 ## Lancer MuJoCo et publier une consigne
 

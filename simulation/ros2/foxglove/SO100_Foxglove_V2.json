@@ -115,9 +115,18 @@
         },
         {
           "title": "Pose libre",
-          "layout": "Publish!so1003"
+          "layout": {
+            "direction": "column",
+            "first": "Markdown!so100limits",
+            "second": "Publish!so1003",
+            "splitPercentage": 38
+          }
         }
       ]
+    },
+    "Markdown!so100limits": {
+      "renderMode": "static",
+      "markdown": "### Plages en simulation\n\n`positions` suit cet ordre et s’exprime en radians.\n\n| Axe | Degrés | Radians |\n| --- | ---: | ---: |\n| Base | -90 à 90 | -1.570 à 1.570 |\n| Épaule | -85 à 60 | -1.483 à 1.047 |\n| Coude | -100 à 100 | -1.745 à 1.745 |\n| Poignet | -80 à 80 | -1.396 à 1.396 |\n| Pince | 0 à 35 | 0.000 à 0.610 |\n\nUne trajectoire hors plage est rejetée. Les bornes du bras réel seront mesurées après montage."
     }
   },
   "globalVariables": {},
