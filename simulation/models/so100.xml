@@ -1,0 +1,58 @@
+<mujoco model="SO100 horizontal gripper - preliminary model">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+  <visual><global offwidth="1280" offheight="720"/><headlight ambient="0.35 0.35 0.35" diffuse="0.7 0.7 0.7"/></visual>
+  <default>
+    <joint damping="0.12" armature="0.015" limited="true"/>
+    <geom friction="0.8 0.1 0.01" rgba="0.12 0.34 0.75 1" density="500"/>
+    <position ctrllimited="true" forcelimited="true" forcerange="-2.0 2.0" kp="25" kv="3"/>
+  </default>
+  <asset><texture name="floor_tex" type="2d" builtin="checker" rgb1="0.18 0.20 0.24" rgb2="0.24 0.27 0.31" width="256" height="256"/><material name="floor_mat" texture="floor_tex" texrepeat="5 5" texuniform="true"/></asset>
+  <worldbody>
+    <light pos="0 -0.5 1.2" dir="0 0.5 -1" directional="true"/>
+    <geom name="floor" type="plane" size="1 1 0.05" material="floor_mat"/>
+    <geom name="fixed_base" type="cylinder" pos="0 0 0.025" size="0.065 0.025" rgba="0.15 0.17 0.20 1"/>
+    <body name="base" pos="0 0 0.055">
+      <joint name="base" axis="0 0 1" range="-90 90"/>
+      <geom type="cylinder" size="0.047 0.025" pos="0 0 0.025"/>
+      <geom type="box" size="0.028 0.035 0.035" pos="0 0 0.057"/>
+      <body name="upper_arm" pos="0 0 0.10">
+        <joint name="shoulder" axis="0 1 0" range="-85 60"/>
+        <geom type="capsule" fromto="0 0 0 0.115 0 0" size="0.023"/>
+        <geom type="cylinder" euler="90 0 0" size="0.028 0.032" rgba="0.18 0.19 0.22 1"/>
+        <body name="forearm" pos="0.115 0 0">
+          <joint name="elbow" axis="0 1 0" range="-100 100"/>
+          <geom type="capsule" fromto="0 0 0 0.135 0 0" size="0.020"/>
+          <geom type="cylinder" euler="90 0 0" size="0.025 0.029" rgba="0.18 0.19 0.22 1"/>
+          <body name="wrist" pos="0.135 0 0">
+            <joint name="wrist" axis="0 1 0" range="-80 80"/>
+            <geom type="box" size="0.035 0.040 0.021" pos="0.030 0 0"/>
+            <geom type="box" size="0.016 0.016 0.012" pos="0.025 0 0.033" rgba="0.10 0.12 0.15 1"/>
+            <site name="tool_center" pos="0.115 0 0" size="0.007" rgba="1 0.45 0.05 1"/>
+            <body name="left_jaw" pos="0.062 0.026 0">
+              <joint name="gripper" axis="0 0 1" range="0 35" damping="0.025" armature="0.001"/>
+              <geom type="capsule" fromto="0 0 0 0.053 -0.018 0" size="0.007" rgba="0.28 0.32 0.39 1"/>
+            </body>
+            <body name="right_jaw" pos="0.062 -0.026 0">
+              <joint name="gripper_mirror" axis="0 0 -1" range="0 35" damping="0.025" armature="0.001"/>
+              <geom type="capsule" fromto="0 0 0 0.053 0.018 0" size="0.007" rgba="0.28 0.32 0.39 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="test_cube" pos="0.28 0.16 0.021">
+      <freejoint/>
+      <geom type="box" size="0.02 0.02 0.02" mass="0.035" rgba="0.90 0.42 0.12 1"/>
+    </body>
+  </worldbody>
+  <contact><exclude body1="left_jaw" body2="right_jaw"/></contact>
+  <equality><joint joint1="gripper_mirror" joint2="gripper" polycoef="0 1 0 0 0"/></equality>
+  <actuator>
+    <position name="base" joint="base" ctrlrange="-1.570796327 1.570796327"/>
+    <position name="shoulder" joint="shoulder" ctrlrange="-1.483529864 1.047197551"/>
+    <position name="elbow" joint="elbow" ctrlrange="-1.745329252 1.745329252"/>
+    <position name="wrist" joint="wrist" ctrlrange="-1.396263402 1.396263402"/>
+    <position name="gripper" joint="gripper" ctrlrange="0 0.610865238" kp="5" kv="0.3" forcerange="-0.3 0.3"/>
+  </actuator>
+</mujoco>

@@ -1,0 +1,143 @@
+<mujoco model="SO100 | SO101 structure | horizontal gripper CAD">
+  <compiler angle="degree" autolimits="true" />
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" />
+  <visual>
+    <global offwidth="1280" offheight="720" />
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.7 0.7 0.7" />
+  </visual>
+  <default>
+    <joint damping="0.12" armature="0.015" limited="true" />
+    <geom friction="0.8 0.1 0.01" rgba="0.12 0.34 0.75 1" density="500" />
+    <position ctrllimited="true" forcelimited="true" forcerange="-2.0 2.0" kp="25" kv="3" />
+    <default class="cad_visual">
+      <geom type="mesh" contype="0" conaffinity="0" mass="0" />
+    </default>
+  </default>
+  <asset>
+    <texture name="floor_tex" type="2d" builtin="checker" rgb1="0.18 0.20 0.24" rgb2="0.24 0.27 0.31" width="256" height="256" />
+    <material name="floor_mat" texture="floor_tex" texrepeat="5 5" texuniform="true" />
+    <mesh name="STS3215_12V_1" file="cad_meshes/STS3215_12V_1.stl" />
+    <mesh name="Base_SO101_STS3215" file="cad_meshes/Base_SO101_STS3215.stl" />
+    <mesh name="Base_08p_STS3215" file="cad_meshes/Base_08p_STS3215.stl" />
+    <mesh name="WaveShare_Mounting_Plate_SO101_STS3215" file="cad_meshes/WaveShare_Mounting_Plate_SO101_STS3215.stl" />
+    <mesh name="Entretoise_passive_1" file="cad_meshes/Entretoise_passive_1.stl" />
+    <mesh name="STS3215_12V_2" file="cad_meshes/STS3215_12V_2.stl" />
+    <mesh name="Rotation_Pitch_SO101_STS3215" file="cad_meshes/Rotation_Pitch_SO101_STS3215.stl" />
+    <mesh name="Motor_holder_SO101_Base_STS3215" file="cad_meshes/Motor_holder_SO101_Base_STS3215.stl" />
+    <mesh name="Entretoise_passive_2" file="cad_meshes/Entretoise_passive_2.stl" />
+    <mesh name="STS3215_12V_3" file="cad_meshes/STS3215_12V_3.stl" />
+    <mesh name="Upper_arm_SO101_STS3215" file="cad_meshes/Upper_arm_SO101_STS3215.stl" />
+    <mesh name="Entretoise_passive_3" file="cad_meshes/Entretoise_passive_3.stl" />
+    <mesh name="STS3215_12V_4" file="cad_meshes/STS3215_12V_4.stl" />
+    <mesh name="Under_arm_SO101_STS3215" file="cad_meshes/Under_arm_SO101_STS3215.stl" />
+    <mesh name="Motor_holder_SO101_Wrist_STS3215" file="cad_meshes/Motor_holder_SO101_Wrist_STS3215.stl" />
+    <mesh name="01_Fourche_poignet_sans_roll" file="cad_meshes/01_Fourche_poignet_sans_roll.stl" />
+    <mesh name="02_Berceau_STS3215_pince" file="cad_meshes/02_Berceau_STS3215_pince.stl" />
+    <mesh name="03_Bride_arriere_servo" file="cad_meshes/03_Bride_arriere_servo.stl" />
+    <mesh name="05_Potence_camera" file="cad_meshes/05_Potence_camera.stl" />
+    <mesh name="06_Platine_camera_32x32" file="cad_meshes/06_Platine_camera_32x32.stl" />
+    <mesh name="07_STS3215_12V_reference" file="cad_meshes/07_STS3215_12V_reference.stl" />
+    <mesh name="Pince_Bottom_Plate" file="cad_meshes/Pince_Bottom_Plate.stl" />
+    <mesh name="Pince_Top_Plate" file="cad_meshes/Pince_Top_Plate.stl" />
+    <mesh name="Pince_Cilinder_Rear" file="cad_meshes/Pince_Cilinder_Rear.stl" />
+    <mesh name="Pince_Cilinder_Front" file="cad_meshes/Pince_Cilinder_Front.stl" />
+    <mesh name="Pince_Servo_Gear" file="cad_meshes/Pince_Servo_Gear.stl" />
+    <mesh name="04_Coupleur_palonnier_pince" file="cad_meshes/04_Coupleur_palonnier_pince.stl" />
+    <mesh name="Pince_Pivot_Arm_Right" file="cad_meshes/Pince_Pivot_Arm_Right.stl" />
+    <mesh name="Pince_Gripper_Right" file="cad_meshes/Pince_Gripper_Right.stl" />
+    <mesh name="Pince_Idol_Gear" file="cad_meshes/Pince_Idol_Gear.stl" />
+    <mesh name="Pince_Pivot_Arm_Left" file="cad_meshes/Pince_Pivot_Arm_Left.stl" />
+    <mesh name="Pince_Gripper_Left" file="cad_meshes/Pince_Gripper_Left.stl" />
+  </asset>
+  <worldbody>
+    <light pos="0 -0.5 1.2" dir="0 0.5 -1" directional="true" />
+    <geom name="floor" type="plane" size="1 1 0.05" material="floor_mat" />
+    <geom name="STS3215_12V_1" mesh="STS3215_12V_1" class="cad_visual" rgba="0.11 0.16 0.22 1" />
+    <geom name="Base_SO101_STS3215" mesh="Base_SO101_STS3215" class="cad_visual" rgba="0.08 0.38 0.78 1" />
+    <geom name="Base_08p_STS3215" mesh="Base_08p_STS3215" class="cad_visual" rgba="0.08 0.38 0.78 1" />
+    <geom name="WaveShare_Mounting_Plate_SO101_STS3215" mesh="WaveShare_Mounting_Plate_SO101_STS3215" class="cad_visual" rgba="0.08 0.38 0.78 1" />
+    <body name="base" pos="0 0 0.047187790817">
+      <inertial pos="0.00044459508195 -0.031360413371 0.033812002503" mass="0.1307675241" fullinertia="0.00013216424357 0.00013161940866 3.3494809703e-05 3.0502312586e-08 -1.9109263505e-06 4.3309296598e-06" />
+      <joint name="base" axis="9.0490556341e-17 -0.0087265354984 0.99996192306" range="-90 90" ref="0" />
+      <geom name="Entretoise_passive_1" mesh="Entretoise_passive_1" class="cad_visual" rgba="0.08 0.38 0.78 1" />
+      <geom name="STS3215_12V_2" mesh="STS3215_12V_2" class="cad_visual" rgba="0.11 0.16 0.22 1" />
+      <geom name="Rotation_Pitch_SO101_STS3215" mesh="Rotation_Pitch_SO101_STS3215" class="cad_visual" rgba="0.08 0.38 0.78 1" />
+      <geom name="Motor_holder_SO101_Base_STS3215" mesh="Motor_holder_SO101_Base_STS3215" class="cad_visual" rgba="0.08 0.38 0.78 1" />
+      <body name="upper_arm" pos="0.0012925744691 -0.031316932564 0.072176413117">
+        <inertial pos="0.0008549581234 0.077792060678 0.0054725910335" mass="0.1634956827" fullinertia="0.00025333042992 7.1024276438e-05 0.00027730606084 -1.8285489799e-07 -7.6099673962e-07 -2.954932167e-05" />
+        <joint name="shoulder" axis="-0.99996192306 -0.0087262032186 -7.6152421817e-05" range="-85 60" ref="-40" />
+        <geom name="Entretoise_passive_2" mesh="Entretoise_passive_2" class="cad_visual" rgba="0.08 0.38 0.78 1" />
+        <geom name="STS3215_12V_3" mesh="STS3215_12V_3" class="cad_visual" rgba="0.11 0.16 0.22 1" />
+        <geom name="Upper_arm_SO101_STS3215" mesh="Upper_arm_SO101_STS3215" class="cad_visual" rgba="0.08 0.38 0.78 1" />
+        <body name="forearm" pos="0.0015107322563 0.11244001211 0.028845553777">
+          <inertial pos="0.0016048316542 -0.083435845458 0.0012747181669" mass="0.1541875941" fullinertia="0.00024985485363 5.0169394747e-05 0.00028031112725 3.7519517782e-06 -4.3587338941e-07 9.1295850658e-06" />
+          <joint name="elbow" axis="-0.99992384758 -0.0086497185298 -0.0088023527408" range="-100 100" ref="55" />
+          <geom name="Entretoise_passive_3" mesh="Entretoise_passive_3" class="cad_visual" rgba="0.08 0.38 0.78 1" />
+          <geom name="STS3215_12V_4" mesh="STS3215_12V_4" class="cad_visual" rgba="0.11 0.16 0.22 1" />
+          <geom name="Under_arm_SO101_STS3215" mesh="Under_arm_SO101_STS3215" class="cad_visual" rgba="0.08 0.38 0.78 1" />
+          <geom name="Motor_holder_SO101_Wrist_STS3215" mesh="Motor_holder_SO101_Wrist_STS3215" class="cad_visual" rgba="0.08 0.38 0.78 1" />
+          <body name="wrist" pos="0.002081032811 -0.13428881221 0.0039505154079">
+            <inertial pos="-0.0007009927817 -0.045741362897 -0.02045678426" mass="0.1430942369" fullinertia="0.00015040235324 0.00014530059196 7.8284355e-05 6.1384273046e-08 1.080111696e-07 -3.3472317238e-05" />
+            <joint name="wrist" axis="-0.99984770096 0.00015296066644 -0.017451403875" range="-80 80" ref="-15" />
+            <geom name="01_Fourche_poignet_sans_roll" mesh="01_Fourche_poignet_sans_roll" class="cad_visual" rgba="0.08 0.38 0.78 1" />
+            <geom name="02_Berceau_STS3215_pince" mesh="02_Berceau_STS3215_pince" class="cad_visual" rgba="0.08 0.38 0.78 1" />
+            <geom name="03_Bride_arriere_servo" mesh="03_Bride_arriere_servo" class="cad_visual" rgba="0.08 0.38 0.78 1" />
+            <geom name="05_Potence_camera" mesh="05_Potence_camera" class="cad_visual" rgba="0.11 0.46 0.84 1" />
+            <geom name="06_Platine_camera_32x32" mesh="06_Platine_camera_32x32" class="cad_visual" rgba="0.11 0.46 0.84 1" />
+            <geom name="07_STS3215_12V_reference" mesh="07_STS3215_12V_reference" class="cad_visual" rgba="0.11 0.16 0.22 1" />
+            <geom name="Pince_Bottom_Plate" mesh="Pince_Bottom_Plate" class="cad_visual" rgba="0.08 0.38 0.78 1" />
+            <geom name="Pince_Top_Plate" mesh="Pince_Top_Plate" class="cad_visual" rgba="0.08 0.38 0.78 1" />
+            <geom name="Pince_Cilinder_Rear" mesh="Pince_Cilinder_Rear" class="cad_visual" rgba="0.08 0.38 0.78 1" />
+            <geom name="Pince_Cilinder_Front" mesh="Pince_Cilinder_Front" class="cad_visual" rgba="0.08 0.38 0.78 1" />
+            <site name="tool_center" pos="9.373349817e-08 -0.14104864485 -0.0012416544878" size="0.0025" rgba="1 0.55 0.15 0.7" />
+            <body name="right_gear" pos="-0.013997831929 -0.053995766355 -0.00071966448743">
+              <inertial pos="-0.0022725736675 -0.0020564413558 -0.0060615427806" mass="0.009242325145" fullinertia="1.1897396626e-06 1.1670613462e-06 1.4806890908e-06 -3.8297840128e-07 1.2357767797e-07 1.0765173864e-07" />
+              <joint name="gripper" axis="0.017452074196 0.0088013530527 -0.9998089624" range="0 35" damping="0.025" armature="0.001" ref="18" />
+              <geom name="Pince_Servo_Gear" mesh="Pince_Servo_Gear" class="cad_visual" rgba="0.09 0.53 0.71 1" />
+              <geom name="04_Coupleur_palonnier_pince" mesh="04_Coupleur_palonnier_pince" class="cad_visual" rgba="0.08 0.38 0.78 1" />
+              <body name="right_jaw" pos="-0.028279944784 -0.028278849011 -0.00074257768895">
+                <inertial pos="0.012172890084 -0.026496322351 -1.8476829645e-05" mass="0.009563938169" fullinertia="3.016083772e-06 1.2128419896e-06 3.6500826916e-06 1.4359291964e-06 1.7520903807e-09 3.2660385191e-09" />
+                <joint name="right_jaw_parallel" limited="false" damping="0.008" armature="0.0001" axis="-0.017452074196 -0.0088013530527 0.9998089624" ref="0" />
+                <geom name="Pince_Gripper_Right" mesh="Pince_Gripper_Right" class="cad_visual" rgba="0.08 0.38 0.78 1" />
+              </body>
+            </body>
+            <body name="right_lever" pos="-0.0069988847321 -0.073996062193 -0.00077355830222">
+              <inertial pos="-0.014139971788 -0.014139425313 -0.00037128832496" mass="0.00152252267" fullinertia="1.4600654535e-07 1.4601692192e-07 2.8309681541e-07 -1.3634314901e-07 -3.5948337867e-09 -3.5874880588e-09" />
+              <joint name="right_linkage" limited="false" damping="0.008" armature="0.0001" axis="0.017452074196 0.0088013530527 -0.9998089624" ref="0" />
+              <geom name="Pince_Pivot_Arm_Right" mesh="Pince_Pivot_Arm_Right" class="cad_visual" rgba="0.09 0.53 0.71 1" />
+            </body>
+            <body name="left_gear" pos="0.013997903698 -0.054000049254 -0.00023102517893">
+              <inertial pos="0.0048493909716 -0.0042775579905 4.6996514994e-05" mass="0.004559918995" fullinertia="5.5871306382e-07 5.2295622672e-07 1.0548145802e-06 3.3184781556e-07 -5.7397872227e-09 1.10951616e-09" />
+              <joint name="gripper_mirror" limited="false" damping="0.012" armature="0.0001" axis="-0.017452074196 -0.0088013530527 0.9998089624" ref="0" />
+              <geom name="Pince_Idol_Gear" mesh="Pince_Idol_Gear" class="cad_visual" rgba="0.09 0.53 0.71 1" />
+              <body name="left_jaw" pos="0.028279982375 -0.028287501773 0.00024462279274">
+                <inertial pos="-0.012172937462 -0.0264926004 -0.00044334987891" mass="0.009563936936" fullinertia="3.0160993825e-06 1.2137203414e-06 3.6491867683e-06 -1.4357194496e-06 -2.3884325719e-08 -4.6855640326e-08" />
+                <joint name="left_jaw_parallel" limited="false" damping="0.008" armature="0.0001" axis="0.017452074196 0.0088013530527 -0.9998089624" ref="0" />
+                <geom name="Pince_Gripper_Left" mesh="Pince_Gripper_Left" class="cad_visual" rgba="0.08 0.38 0.78 1" />
+              </body>
+            </body>
+            <body name="left_lever" pos="0.0069989830813 -0.073998203642 -0.00052923864797">
+              <inertial pos="0.014139991982 -0.014143750278 0.00012231193168" mass="0.00152252267" fullinertia="1.4600618258e-07 1.4593347557e-07 2.8318062452e-07 1.363853053e-07 -1.1940018381e-09 1.1723901969e-09" />
+              <joint name="left_linkage" limited="false" damping="0.008" armature="0.0001" axis="-0.017452074196 -0.0088013530527 0.9998089624" ref="0" />
+              <geom name="Pince_Pivot_Arm_Left" mesh="Pince_Pivot_Arm_Left" class="cad_visual" rgba="0.09 0.53 0.71 1" />
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <equality>
+    <joint joint1="right_linkage" joint2="gripper" polycoef="0 1 0 0 0" solref="0.004 1" solimp="0.995 0.999 0.001" />
+    <joint joint1="right_jaw_parallel" joint2="gripper" polycoef="0 1 0 0 0" solref="0.004 1" solimp="0.995 0.999 0.001" />
+    <joint joint1="gripper_mirror" joint2="gripper" polycoef="0 1 0 0 0" solref="0.004 1" solimp="0.995 0.999 0.001" />
+    <joint joint1="left_linkage" joint2="gripper" polycoef="0 1 0 0 0" solref="0.004 1" solimp="0.995 0.999 0.001" />
+    <joint joint1="left_jaw_parallel" joint2="gripper" polycoef="0 1 0 0 0" solref="0.004 1" solimp="0.995 0.999 0.001" />
+  </equality>
+  <actuator>
+    <position name="base" joint="base" ctrlrange="-1.570796327 1.570796327" />
+    <position name="shoulder" joint="shoulder" ctrlrange="-1.483529864 1.047197551" />
+    <position name="elbow" joint="elbow" ctrlrange="-1.745329252 1.745329252" />
+    <position name="wrist" joint="wrist" ctrlrange="-1.396263402 1.396263402" />
+    <position name="gripper" joint="gripper" ctrlrange="0 0.610865238" kp="12" kv="0.5" forcerange="-0.3 0.3" />
+  </actuator>
+</mujoco>
