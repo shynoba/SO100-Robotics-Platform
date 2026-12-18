@@ -64,3 +64,15 @@ Cette interface est réservée à la simulation. La commande porte sur les angle
 Le trajet WebSocket jusqu’à MuJoCo a été testé avec un serveur de test qui émet les messages de rosbridge. L’exécution avec un vrai graphe ROS 2 et Foxglove reste à vérifier sur la machine qui les héberge.
 
 [Documentation de rosbridge](https://github.com/RobotWebTools/rosbridge_suite/blob/ros2/ROSBRIDGE_PROTOCOL.md) · [Panneau Publish de Foxglove](https://docs.foxglove.dev/docs/visualization/panels/publish)
+
+## Mesures du tableau de bord
+
+| Source ROS | Mesure |
+| --- | --- |
+| `/so100/sim/joint_states` | Angles en rad, vitesses en rad/s, couples d’actionnement calculés par MuJoCo dans `effort` en N·m |
+| `/so100/sim/tracking_error_deg` | Référence après limite de vitesse moins position simulée, en degrés pour chaque axe |
+| `/so100/sim/timing` | `data[0]` durée planifiée en temps simulé, `data[1]` temps réel écoulé, `data[2]` fréquence de publication ROS, `data[3]` durée de la dernière pose stabilisée, si connue |
+
+Le temps écoulé démarre quand MuJoCo prend la trajectoire en charge. La pose est stabilisée après le dernier point si les cinq écarts restent à ±2° et les cinq vitesses à ±5°/s pendant au moins 100 ms. Ce sont les critères d’affichage de la simulation. La fréquence en Hz est la moyenne des derniers intervalles de publication côté bridge. Les angles reçus par ROS sont convertis en degrés dans Foxglove.
+
+Les courants, tensions et températures des servos viendront des lectures TTL du bras réel. La puissance, la tension et le courant de chaque branche équipée viendront des INA226. Les valeurs d’effort de MuJoCo décrivent le modèle mécanique, tandis que le couple réel demanderait une mesure ou une estimation étalonnée.

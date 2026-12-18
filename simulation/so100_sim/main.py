@@ -7,6 +7,7 @@ from xml.etree import ElementTree
 from .control import JOINTS, HOME, advance, demo, CommandBuffer
 from .bridge import Bridge
 from .rosbridge import RosBridge
+from .monitor import MotionMonitor
 
 MODEL_DIR = Path(__file__).resolve().parents[1] / 'models'
 MODELS = {'cad': MODEL_DIR / 'so100_cad.xml', 'primitive': MODEL_DIR / 'so100.xml'}
@@ -30,6 +31,7 @@ def run(args):
     cmd=CommandBuffer(); ref=HOME
     bridge=None; ros=None; csvfile=None; writer=None
     trajectory = None
+    monitor = MotionMonitor()
     try:
         if args.rosbridge:
             ros = RosBridge(args.rosbridge).start()
@@ -59,6 +61,7 @@ def run(args):
                         trajectory = incoming
                         trajectory_start = data.time
                         trajectory_origin = ref
+                        monitor.start(time.monotonic(), trajectory.times[-1])
                     target, mode = HOME, 'ros_idle'
                     if trajectory is not None:
                         elapsed = data.time - trajectory_start
@@ -79,7 +82,11 @@ def run(args):
                             for k,v in [('target_deg',target[i]),('reference_deg',ref[i]),('position_deg',measured[i]),('velocity_deg_s',vel[i]),('error_deg',ref[i]-measured[i])]: state[f'{j}_{k}']=float(v)
                         state.update({f'tool_{a}_m':float(v) for a,v in zip('xyz',xyz)})
                         if bridge: bridge.update(state)
-                        if ros: ros.update(measured, vel)
+                        if ros:
+                            if trajectory is not None:
+                                monitor.observe(time.monotonic(), mode == 'ros_hold',
+                                                measured - trajectory.positions_deg[-1], vel)
+                            ros.update(measured, vel, data.qfrc_actuator[vidx], np.array(ref) - measured, monitor)
                         if csvfile:
                             if writer is None: writer=csv.DictWriter(csvfile,fieldnames=list(state)); writer.writeheader()
                             writer.writerow(state)

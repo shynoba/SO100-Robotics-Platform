@@ -4,9 +4,9 @@
     "first": "Tab!so100commands",
     "second": {
       "direction": "column",
-      "first": "Plot!so1004",
+      "first": "Tab!so100monitor",
       "second": "RawMessages!so1005",
-      "splitPercentage": 77
+      "splitPercentage": 82
     },
     "splitPercentage": 31
   },
@@ -94,7 +94,7 @@
     },
     "Markdown!so100guide": {
       "renderMode": "static",
-      "markdown": "# SO‑100\n\n**Pilotage MuJoCo via ROS 2**\n\nLa démo joue trois poses en 6 secondes. Le graphique montre les angles mesurés en degrés.\n\nUtilise **Pose libre** pour envoyer tes propres angles en radians."
+      "markdown": "# SO‑100\n\n**Pilotage MuJoCo via ROS 2**\n\nLa démo joue trois poses en 6 secondes. Le graphique montre les angles mesurés en degrés.\n\nUtilise **Pose libre** pour envoyer tes propres angles en radians.\n\n**Couple et suivi** montre l’effort par axe et l’écart à la référence. **Temps et fréquence** sépare la durée de l’action (s) du débit de télémétrie (Hz)."
     },
     "Tab!so100commands": {
       "activeTabIdx": 0,
@@ -127,6 +127,249 @@
     "Markdown!so100limits": {
       "renderMode": "static",
       "markdown": "### Plages en simulation\n\n`positions` suit cet ordre et s’exprime en radians.\n\n| Axe | Degrés | Radians |\n| --- | ---: | ---: |\n| Base | -90 à 90 | -1.570 à 1.570 |\n| Épaule | -85 à 60 | -1.483 à 1.047 |\n| Coude | -100 à 100 | -1.745 à 1.745 |\n| Poignet | -80 à 80 | -1.396 à 1.396 |\n| Pince | 0 à 35 | 0.000 à 0.610 |\n\nUne trajectoire hors plage est rejetée. Les bornes du bras réel seront mesurées après montage."
+    },
+    "Plot!so100velocity": {
+      "paths": [
+        {
+          "value": "/so100/sim/joint_states.velocity[0].@degrees",
+          "label": "Base",
+          "color": "#5eb9f5",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/so100/sim/joint_states.velocity[1].@degrees",
+          "label": "Épaule",
+          "color": "#59d9ba",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/so100/sim/joint_states.velocity[2].@degrees",
+          "label": "Coude",
+          "color": "#f3ab53",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/so100/sim/joint_states.velocity[3].@degrees",
+          "label": "Flexion du poignet",
+          "color": "#d58dff",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/so100/sim/joint_states.velocity[4].@degrees",
+          "label": "Pince",
+          "color": "#fa789c",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        }
+      ],
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "timeWindowMode": "sliding",
+      "followingViewWidth": 18,
+      "xAxisVal": "timestamp",
+      "yAxisLabel": "°/s",
+      "isSynced": false
+    },
+    "Plot!so100torque": {
+      "paths": [
+        {
+          "value": "/so100/sim/joint_states.effort[0]",
+          "label": "Base",
+          "color": "#5eb9f5",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/so100/sim/joint_states.effort[1]",
+          "label": "Épaule",
+          "color": "#59d9ba",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/so100/sim/joint_states.effort[2]",
+          "label": "Coude",
+          "color": "#f3ab53",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/so100/sim/joint_states.effort[3]",
+          "label": "Flexion du poignet",
+          "color": "#d58dff",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/so100/sim/joint_states.effort[4]",
+          "label": "Pince",
+          "color": "#fa789c",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        }
+      ],
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "timeWindowMode": "sliding",
+      "followingViewWidth": 18,
+      "xAxisVal": "timestamp",
+      "yAxisLabel": "N·m",
+      "isSynced": false
+    },
+    "Plot!so100error": {
+      "paths": [
+        {
+          "value": "/so100/sim/tracking_error_deg.data[0]",
+          "label": "Base",
+          "color": "#5eb9f5",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/so100/sim/tracking_error_deg.data[1]",
+          "label": "Épaule",
+          "color": "#59d9ba",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/so100/sim/tracking_error_deg.data[2]",
+          "label": "Coude",
+          "color": "#f3ab53",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/so100/sim/tracking_error_deg.data[3]",
+          "label": "Flexion du poignet",
+          "color": "#d58dff",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/so100/sim/tracking_error_deg.data[4]",
+          "label": "Pince",
+          "color": "#fa789c",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        }
+      ],
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "timeWindowMode": "sliding",
+      "followingViewWidth": 18,
+      "xAxisVal": "timestamp",
+      "yAxisLabel": "°",
+      "isSynced": false
+    },
+    "Plot!so100seconds": {
+      "paths": [
+        {
+          "value": "/so100/sim/timing.data[0]",
+          "label": "Durée prévue",
+          "color": "#5eb9f5",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/so100/sim/timing.data[1]",
+          "label": "Temps écoulé",
+          "color": "#59d9ba",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/so100/sim/timing.data[3]",
+          "label": "Dernière pose stabilisée",
+          "color": "#f3ab53",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        }
+      ],
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "timeWindowMode": "sliding",
+      "followingViewWidth": 18,
+      "xAxisVal": "timestamp",
+      "yAxisLabel": "s",
+      "isSynced": false
+    },
+    "Plot!so100hz": {
+      "paths": [
+        {
+          "value": "/so100/sim/timing.data[2]",
+          "label": "Publication de la télémétrie",
+          "color": "#5eb9f5",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        }
+      ],
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "timeWindowMode": "sliding",
+      "followingViewWidth": 18,
+      "xAxisVal": "timestamp",
+      "yAxisLabel": "Hz",
+      "isSynced": false
+    },
+    "Markdown!so100electric": {
+      "renderMode": "static",
+      "markdown": "# Télémétrie électrique\n\n**En attente du bras réel.** Les mesures arrivent avec le driver TTL et la carte de puissance.\n\n| Source | Mesures à afficher |\n| --- | --- |\n| STS3215 · chaque servo | Courant (A), tension (V), température (°C), charge, défauts de communication |\n| INA226 · chaque branche équipée | Courant (A), tension (V), puissance (W) |\n\nLe panneau **Couple et suivi** affiche le couple calculé par MuJoCo."
+    },
+    "Tab!so100monitor": {
+      "activeTabIdx": 0,
+      "tabs": [
+        {
+          "title": "Mouvement",
+          "layout": {
+            "direction": "column",
+            "first": "Plot!so1004",
+            "second": "Plot!so100velocity",
+            "splitPercentage": 58
+          }
+        },
+        {
+          "title": "Couple et suivi",
+          "layout": {
+            "direction": "column",
+            "first": "Plot!so100torque",
+            "second": "Plot!so100error",
+            "splitPercentage": 55
+          }
+        },
+        {
+          "title": "Temps et fréquence",
+          "layout": {
+            "direction": "column",
+            "first": "Plot!so100seconds",
+            "second": "Plot!so100hz",
+            "splitPercentage": 57
+          }
+        },
+        {
+          "title": "Électrique",
+          "layout": "Markdown!so100electric"
+        }
+      ]
     }
   },
   "globalVariables": {},
