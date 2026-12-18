@@ -1,0 +1,7 @@
+{
+  "base":     {"id": null, "min_tick": null, "max_tick": null, "margin_ticks": null},
+  "shoulder": {"id": null, "min_tick": null, "max_tick": null, "margin_ticks": null},
+  "elbow":    {"id": null, "min_tick": null, "max_tick": null, "margin_ticks": null},
+  "wrist":    {"id": null, "min_tick": null, "max_tick": null, "margin_ticks": null},
+  "gripper":  {"id": null, "min_tick": null, "max_tick": null, "margin_ticks": null}
+}
