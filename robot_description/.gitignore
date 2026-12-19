@@ -1,0 +1,3 @@
+*.local.urdf
+cad_meshes/
+__pycache__/

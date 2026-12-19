@@ -1,0 +1,439 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="so100_horizontal_gripper">
+  <!--Visualization model. All limits and collision meshes are provisional; NOT approved for hardware control.-->
+  <link name="base_link">
+    <visual name="STS3215_12V_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/STS3215_12V_1.stl" scale="1 1 1" />
+      </geometry>
+      <material name="STS3215_12V_1_material">
+        <color rgba="0.11 0.16 0.22 1" />
+      </material>
+    </visual>
+    <visual name="Base_SO101_STS3215">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/Base_SO101_STS3215.stl" scale="1 1 1" />
+      </geometry>
+      <material name="Base_SO101_STS3215_material">
+        <color rgba="0.08 0.38 0.78 1" />
+      </material>
+    </visual>
+    <visual name="Base_08p_STS3215">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/Base_08p_STS3215.stl" scale="1 1 1" />
+      </geometry>
+      <material name="Base_08p_STS3215_material">
+        <color rgba="0.08 0.38 0.78 1" />
+      </material>
+    </visual>
+    <visual name="WaveShare_Mounting_Plate_SO101_STS3215">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/WaveShare_Mounting_Plate_SO101_STS3215.stl" scale="1 1 1" />
+      </geometry>
+      <material name="WaveShare_Mounting_Plate_SO101_STS3215_material">
+        <color rgba="0.08 0.38 0.78 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="base">
+    <inertial>
+      <origin xyz="0.00044459508195 -0.031360413371 0.033812002503" rpy="0 0 0" />
+      <mass value="0.1307675241" />
+      <inertia ixx="0.00013216424357" iyy="0.00013161940866" izz="3.3494809703e-05" ixy="3.0502312586e-08" ixz="-1.9109263505e-06" iyz="4.3309296598e-06" />
+    </inertial>
+    <visual name="Entretoise_passive_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/Entretoise_passive_1.stl" scale="1 1 1" />
+      </geometry>
+      <material name="Entretoise_passive_1_material">
+        <color rgba="0.08 0.38 0.78 1" />
+      </material>
+    </visual>
+    <visual name="STS3215_12V_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/STS3215_12V_2.stl" scale="1 1 1" />
+      </geometry>
+      <material name="STS3215_12V_2_material">
+        <color rgba="0.11 0.16 0.22 1" />
+      </material>
+    </visual>
+    <visual name="Rotation_Pitch_SO101_STS3215">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/Rotation_Pitch_SO101_STS3215.stl" scale="1 1 1" />
+      </geometry>
+      <material name="Rotation_Pitch_SO101_STS3215_material">
+        <color rgba="0.08 0.38 0.78 1" />
+      </material>
+    </visual>
+    <visual name="Motor_holder_SO101_Base_STS3215">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/Motor_holder_SO101_Base_STS3215.stl" scale="1 1 1" />
+      </geometry>
+      <material name="Motor_holder_SO101_Base_STS3215_material">
+        <color rgba="0.08 0.38 0.78 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="base" type="revolute">
+    <parent link="base_link" />
+    <child link="base" />
+    <origin xyz="0 0 0.047187790817" rpy="-0 -0 -0" />
+    <axis xyz="9.04905563413774e-17 -0.0087265354984364 0.999961923064171" />
+    <limit lower="-1.5707963267949" upper="1.5707963267949" velocity="0.959931088596881" effort="2" />
+  </joint>
+  <link name="upper_arm">
+    <inertial>
+      <origin xyz="0.0008549581234 0.077792060678 0.0054725910335" rpy="0 0 0" />
+      <mass value="0.1634956827" />
+      <inertia ixx="0.00025333042992" iyy="7.1024276438e-05" izz="0.00027730606084" ixy="-1.8285489799e-07" ixz="-7.6099673962e-07" iyz="-2.954932167e-05" />
+    </inertial>
+    <visual name="Entretoise_passive_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/Entretoise_passive_2.stl" scale="1 1 1" />
+      </geometry>
+      <material name="Entretoise_passive_2_material">
+        <color rgba="0.08 0.38 0.78 1" />
+      </material>
+    </visual>
+    <visual name="STS3215_12V_3">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/STS3215_12V_3.stl" scale="1 1 1" />
+      </geometry>
+      <material name="STS3215_12V_3_material">
+        <color rgba="0.11 0.16 0.22 1" />
+      </material>
+    </visual>
+    <visual name="Upper_arm_SO101_STS3215">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/Upper_arm_SO101_STS3215.stl" scale="1 1 1" />
+      </geometry>
+      <material name="Upper_arm_SO101_STS3215_material">
+        <color rgba="0.08 0.38 0.78 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="shoulder" type="revolute">
+    <parent link="base" />
+    <child link="upper_arm" />
+    <origin xyz="0.0012925744691 -0.031316932564 0.072176413117" rpy="-0.698112831300312 -0.00562694060616147 0.00199254902743651" />
+    <axis xyz="-0.999961923064171 -0.0087262032186364 -7.61524218173177e-05" />
+    <limit lower="-1.48352986419518" upper="1.0471975511966" velocity="0.785398163397448" effort="2" />
+  </joint>
+  <link name="forearm">
+    <inertial>
+      <origin xyz="0.0016048316542 -0.083435845458 0.0012747181669" rpy="0 0 0" />
+      <mass value="0.1541875941" />
+      <inertia ixx="0.00024985485363" iyy="5.0169394747e-05" izz="0.00028031112725" ixy="3.7519517782e-06" ixz="-4.3587338941e-07" iyz="9.1295850658e-06" />
+    </inertial>
+    <visual name="Entretoise_passive_3">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/Entretoise_passive_3.stl" scale="1 1 1" />
+      </geometry>
+      <material name="Entretoise_passive_3_material">
+        <color rgba="0.08 0.38 0.78 1" />
+      </material>
+    </visual>
+    <visual name="STS3215_12V_4">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/STS3215_12V_4.stl" scale="1 1 1" />
+      </geometry>
+      <material name="STS3215_12V_4_material">
+        <color rgba="0.11 0.16 0.22 1" />
+      </material>
+    </visual>
+    <visual name="Under_arm_SO101_STS3215">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/Under_arm_SO101_STS3215.stl" scale="1 1 1" />
+      </geometry>
+      <material name="Under_arm_SO101_STS3215_material">
+        <color rgba="0.08 0.38 0.78 1" />
+      </material>
+    </visual>
+    <visual name="Motor_holder_SO101_Wrist_STS3215">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/Motor_holder_SO101_Wrist_STS3215.stl" scale="1 1 1" />
+      </geometry>
+      <material name="Motor_holder_SO101_Wrist_STS3215_material">
+        <color rgba="0.08 0.38 0.78 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="elbow" type="revolute">
+    <parent link="upper_arm" />
+    <child link="forearm" />
+    <origin xyz="0.0015107322563 0.11244001211 0.028845553777" rpy="0.959886866011473 0.00333219599894402 0.0108989044369821" />
+    <axis xyz="-0.999923847578196 -0.00864971852978439 -0.00880235274078412" />
+    <limit lower="-1.74532925199433" upper="1.74532925199433" velocity="0.785398163397448" effort="2" />
+  </joint>
+  <link name="wrist">
+    <inertial>
+      <origin xyz="-0.0007009927817 -0.045741362897 -0.02045678426" rpy="0 0 0" />
+      <mass value="0.1430942369" />
+      <inertia ixx="0.00015040235324" iyy="0.00014530059196" izz="7.8284355e-05" ixy="6.1384273046e-08" ixz="1.080111696e-07" iyz="-3.3472317238e-05" />
+    </inertial>
+    <visual name="01_Fourche_poignet_sans_roll">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/01_Fourche_poignet_sans_roll.stl" scale="1 1 1" />
+      </geometry>
+      <material name="01_Fourche_poignet_sans_roll_material">
+        <color rgba="0.08 0.38 0.78 1" />
+      </material>
+    </visual>
+    <visual name="02_Berceau_STS3215_pince">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/02_Berceau_STS3215_pince.stl" scale="1 1 1" />
+      </geometry>
+      <material name="02_Berceau_STS3215_pince_material">
+        <color rgba="0.08 0.38 0.78 1" />
+      </material>
+    </visual>
+    <visual name="03_Bride_arriere_servo">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/03_Bride_arriere_servo.stl" scale="1 1 1" />
+      </geometry>
+      <material name="03_Bride_arriere_servo_material">
+        <color rgba="0.08 0.38 0.78 1" />
+      </material>
+    </visual>
+    <visual name="05_Potence_camera">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/05_Potence_camera.stl" scale="1 1 1" />
+      </geometry>
+      <material name="05_Potence_camera_material">
+        <color rgba="0.11 0.46 0.84 1" />
+      </material>
+    </visual>
+    <visual name="06_Platine_camera_32x32">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/06_Platine_camera_32x32.stl" scale="1 1 1" />
+      </geometry>
+      <material name="06_Platine_camera_32x32_material">
+        <color rgba="0.11 0.46 0.84 1" />
+      </material>
+    </visual>
+    <visual name="07_STS3215_12V_reference">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/07_STS3215_12V_reference.stl" scale="1 1 1" />
+      </geometry>
+      <material name="07_STS3215_12V_reference_material">
+        <color rgba="0.11 0.16 0.22 1" />
+      </material>
+    </visual>
+    <visual name="Pince_Bottom_Plate">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/Pince_Bottom_Plate.stl" scale="1 1 1" />
+      </geometry>
+      <material name="Pince_Bottom_Plate_material">
+        <color rgba="0.08 0.38 0.78 1" />
+      </material>
+    </visual>
+    <visual name="Pince_Top_Plate">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/Pince_Top_Plate.stl" scale="1 1 1" />
+      </geometry>
+      <material name="Pince_Top_Plate_material">
+        <color rgba="0.08 0.38 0.78 1" />
+      </material>
+    </visual>
+    <visual name="Pince_Cilinder_Rear">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/Pince_Cilinder_Rear.stl" scale="1 1 1" />
+      </geometry>
+      <material name="Pince_Cilinder_Rear_material">
+        <color rgba="0.08 0.38 0.78 1" />
+      </material>
+    </visual>
+    <visual name="Pince_Cilinder_Front">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/Pince_Cilinder_Front.stl" scale="1 1 1" />
+      </geometry>
+      <material name="Pince_Cilinder_Front_material">
+        <color rgba="0.08 0.38 0.78 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="wrist" type="revolute">
+    <parent link="forearm" />
+    <child link="wrist" />
+    <origin xyz="0.002081032811 -0.13428881221 0.0039505154079" rpy="-0.261758715035921 -0.000554962498560197 -0.00452198300863722" />
+    <axis xyz="-0.999847700955415 0.000152960666439299 -0.01745140387492" />
+    <limit lower="-1.39626340159546" upper="1.39626340159546" velocity="0.959931088596881" effort="2" />
+  </joint>
+  <link name="right_gear">
+    <inertial>
+      <origin xyz="-0.0022725736675 -0.0020564413558 -0.0060615427806" rpy="0 0 0" />
+      <mass value="0.009242325145" />
+      <inertia ixx="1.1897396626e-06" iyy="1.1670613462e-06" izz="1.4806890908e-06" ixy="-3.8297840128e-07" ixz="1.2357767797e-07" iyz="1.0765173864e-07" />
+    </inertial>
+    <visual name="Pince_Servo_Gear">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/Pince_Servo_Gear.stl" scale="1 1 1" />
+      </geometry>
+      <material name="Pince_Servo_Gear_material">
+        <color rgba="0.09 0.53 0.71 1" />
+      </material>
+    </visual>
+    <visual name="04_Coupleur_palonnier_pince">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/04_Coupleur_palonnier_pince.stl" scale="1 1 1" />
+      </geometry>
+      <material name="04_Coupleur_palonnier_pince_material">
+        <color rgba="0.08 0.38 0.78 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="gripper" type="revolute">
+    <parent link="wrist" />
+    <child link="right_gear" />
+    <origin xyz="-0.013997831929 -0.053995766355 -0.00071966448743" rpy="-0.00582371715583847 -0.00186576661792057 0.314105664082787" />
+    <axis xyz="0.0174520741959593 0.00880135305267947 -0.999808962397668" />
+    <limit lower="0" upper="0.610865238198015" velocity="0.523598775598299" effort="0.3" />
+  </joint>
+  <link name="right_jaw">
+    <inertial>
+      <origin xyz="0.012172890084 -0.026496322351 -1.8476829645e-05" rpy="0 0 0" />
+      <mass value="0.009563938169" />
+      <inertia ixx="3.016083772e-06" iyy="1.2128419896e-06" izz="3.6500826916e-06" ixy="1.4359291964e-06" ixz="1.7520903807e-09" iyz="3.2660385191e-09" />
+    </inertial>
+    <visual name="Pince_Gripper_Right">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/Pince_Gripper_Right.stl" scale="1 1 1" />
+      </geometry>
+      <material name="Pince_Gripper_Right_material">
+        <color rgba="0.08 0.38 0.78 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="right_jaw_parallel" type="revolute">
+    <parent link="right_gear" />
+    <child link="right_jaw" />
+    <origin xyz="-0.028279944784 -0.028278849011 -0.00074257768895" rpy="0 0 0" />
+    <axis xyz="-0.0174520741959593 -0.00880135305267947 0.999808962397668" />
+    <mimic joint="gripper" multiplier="1" offset="-0.314159265358979" />
+    <limit lower="-0.314159265358979" upper="0.296705972839036" velocity="0.523598775598299" effort="0.3" />
+  </joint>
+  <link name="right_lever">
+    <inertial>
+      <origin xyz="-0.014139971788 -0.014139425313 -0.00037128832496" rpy="0 0 0" />
+      <mass value="0.00152252267" />
+      <inertia ixx="1.4600654535e-07" iyy="1.4601692192e-07" izz="2.8309681541e-07" ixy="-1.3634314901e-07" ixz="-3.5948337867e-09" iyz="-3.5874880588e-09" />
+    </inertial>
+    <visual name="Pince_Pivot_Arm_Right">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/Pince_Pivot_Arm_Right.stl" scale="1 1 1" />
+      </geometry>
+      <material name="Pince_Pivot_Arm_Right_material">
+        <color rgba="0.09 0.53 0.71 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="right_linkage" type="revolute">
+    <parent link="wrist" />
+    <child link="right_lever" />
+    <origin xyz="-0.0069988847321 -0.073996062193 -0.00077355830222" rpy="-0 -0 0" />
+    <axis xyz="0.0174520741959593 0.00880135305267947 -0.999808962397668" />
+    <mimic joint="gripper" multiplier="1" offset="-0.314159265358979" />
+    <limit lower="-0.314159265358979" upper="0.296705972839036" velocity="0.523598775598299" effort="0.3" />
+  </joint>
+  <link name="left_gear">
+    <inertial>
+      <origin xyz="0.0048493909716 -0.0042775579905 4.6996514994e-05" rpy="0 0 0" />
+      <mass value="0.004559918995" />
+      <inertia ixx="5.5871306382e-07" iyy="5.2295622672e-07" izz="1.0548145802e-06" ixy="3.3184781556e-07" ixz="-5.7397872227e-09" iyz="1.10951616e-09" />
+    </inertial>
+    <visual name="Pince_Idol_Gear">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/Pince_Idol_Gear.stl" scale="1 1 1" />
+      </geometry>
+      <material name="Pince_Idol_Gear_material">
+        <color rgba="0.09 0.53 0.71 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="gripper_mirror" type="revolute">
+    <parent link="wrist" />
+    <child link="left_gear" />
+    <origin xyz="0.013997903698 -0.054000049254 -0.00023102517893" rpy="0 0 0" />
+    <axis xyz="-0.0174520741959593 -0.00880135305267947 0.999808962397668" />
+    <mimic joint="gripper" multiplier="1" offset="-0.314159265358979" />
+    <limit lower="-0.314159265358979" upper="0.296705972839036" velocity="0.523598775598299" effort="0.3" />
+  </joint>
+  <link name="left_jaw">
+    <inertial>
+      <origin xyz="-0.012172937462 -0.0264926004 -0.00044334987891" rpy="0 0 0" />
+      <mass value="0.009563936936" />
+      <inertia ixx="3.0160993825e-06" iyy="1.2137203414e-06" izz="3.6491867683e-06" ixy="-1.4357194496e-06" ixz="-2.3884325719e-08" iyz="-4.6855640326e-08" />
+    </inertial>
+    <visual name="Pince_Gripper_Left">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/Pince_Gripper_Left.stl" scale="1 1 1" />
+      </geometry>
+      <material name="Pince_Gripper_Left_material">
+        <color rgba="0.08 0.38 0.78 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_jaw_parallel" type="revolute">
+    <parent link="left_gear" />
+    <child link="left_jaw" />
+    <origin xyz="0.028279982375 -0.028287501773 0.00024462279274" rpy="-0 -0 0" />
+    <axis xyz="0.0174520741959593 0.00880135305267947 -0.999808962397668" />
+    <mimic joint="gripper" multiplier="1" offset="-0.314159265358979" />
+    <limit lower="-0.314159265358979" upper="0.296705972839036" velocity="0.523598775598299" effort="0.3" />
+  </joint>
+  <link name="left_lever">
+    <inertial>
+      <origin xyz="0.014139991982 -0.014143750278 0.00012231193168" rpy="0 0 0" />
+      <mass value="0.00152252267" />
+      <inertia ixx="1.4600618258e-07" iyy="1.4593347557e-07" izz="2.8318062452e-07" ixy="1.363853053e-07" ixz="-1.1940018381e-09" iyz="1.1723901969e-09" />
+    </inertial>
+    <visual name="Pince_Pivot_Arm_Left">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://so100_description/cad_meshes/Pince_Pivot_Arm_Left.stl" scale="1 1 1" />
+      </geometry>
+      <material name="Pince_Pivot_Arm_Left_material">
+        <color rgba="0.09 0.53 0.71 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_linkage" type="revolute">
+    <parent link="wrist" />
+    <child link="left_lever" />
+    <origin xyz="0.0069989830813 -0.073998203642 -0.00052923864797" rpy="0 0 0" />
+    <axis xyz="-0.0174520741959593 -0.00880135305267947 0.999808962397668" />
+    <mimic joint="gripper" multiplier="1" offset="-0.314159265358979" />
+    <limit lower="-0.314159265358979" upper="0.296705972839036" velocity="0.523598775598299" effort="0.3" />
+  </joint>
+</robot>

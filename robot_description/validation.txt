@@ -1,0 +1,2 @@
+PASS: 502 poses x 11 links; maximum position error 2.486e-16 m, orientation error 9.680e-16 rad
+PASS: 32 mesh references, 10 joint names, 5 passive couplings. No physical or collision validation.
