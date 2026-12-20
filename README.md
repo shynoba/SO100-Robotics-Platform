@@ -13,6 +13,12 @@ A development platform derived from the SO-100 manipulator, combining custom pow
 ![Proposed system architecture](architecture/SYS-002.svg)
 
 
+## MoveIt 2 obstacle planning
+
+[Run the simulation and plan on Raspberry Pi](simulation/moveit2/README.md) · [Foxglove Studio layout](foxglove/SO100_Studio.json)
+
+Explore stairs, a cube, a T-shaped obstacle and a zigzag wall with the five-servo CAD model. Generate an offline MuJoCo demo or request a joint trajectory from MoveIt 2 on ROS 2 Lyrical. Compare the blocked path, planned detour and simulated tool motion in Foxglove. Both workflows require local CAD meshes. Hardware execution is disabled.
+
 ## ROS 2 Architecture & Control Center
 
 The robotic platform integrates ROS 2, MuJoCo simulation
