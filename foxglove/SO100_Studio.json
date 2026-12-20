@@ -1,0 +1,597 @@
+{
+  "layout": "Tab!so100obstacles",
+  "configById": {
+    "Plot!clearance": {
+      "title": "Distance à l’obstacle",
+      "paths": [
+        {
+          "value": "/so100/sim/state.clearance_mm",
+          "label": "Distance minimale",
+          "color": "#4bdbbf",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        }
+      ],
+      "xAxisVal": "timestamp",
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "isSynced": true,
+      "yAxisLabel": "mm",
+      "timeWindowMode": "sliding",
+      "followingViewWidth": 7.2
+    },
+    "Plot!height": {
+      "title": "Hauteur de la pince",
+      "paths": [
+        {
+          "value": "/so100/sim/state.height_mm",
+          "label": "Hauteur",
+          "color": "#ffbf57",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        }
+      ],
+      "xAxisVal": "timestamp",
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "isSynced": true,
+      "yAxisLabel": "mm",
+      "timeWindowMode": "sliding",
+      "followingViewWidth": 7.2
+    },
+    "Plot!error": {
+      "title": "Suivi articulaire",
+      "paths": [
+        {
+          "value": "/so100/sim/state.max_error_deg",
+          "label": "Erreur max.",
+          "color": "#ef7e99",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        }
+      ],
+      "xAxisVal": "timestamp",
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "isSynced": true,
+      "yAxisLabel": "°",
+      "timeWindowMode": "sliding",
+      "followingViewWidth": 7.2
+    },
+    "3D!overview": {
+      "title": "SO-100   /   Évitement",
+      "cameraState": {
+        "perspective": true,
+        "distance": 0.82,
+        "phi": 61,
+        "thetaOffset": -27,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOffset": [
+          0,
+          -0.055,
+          0.126
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovy": 43,
+        "near": 0.006,
+        "far": 50
+      },
+      "followMode": "follow-pose",
+      "scene": {
+        "backgroundColor": "#0c1524",
+        "enableStats": false,
+        "meshUpAxis": "z_up",
+        "transforms": {
+          "visible": false,
+          "showLabel": false,
+          "axisScale": 0.001,
+          "labelSize": 0.001
+        }
+      },
+      "transforms": {
+        "frame:world": {
+          "visible": false
+        },
+        "world": {
+          "visible": false
+        }
+      },
+      "topics": {
+        "/so100/view": {
+          "visible": true
+        }
+      },
+      "layers": {},
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "synchronize": false,
+      "imageMode": {},
+      "followTf": "world"
+    },
+    "3D!side": {
+      "title": "Profil",
+      "cameraState": {
+        "perspective": true,
+        "distance": 0.87,
+        "phi": 82,
+        "thetaOffset": 5,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOffset": [
+          0,
+          -0.055,
+          0.126
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovy": 43,
+        "near": 0.006,
+        "far": 50
+      },
+      "followMode": "follow-pose",
+      "scene": {
+        "backgroundColor": "#0c1524",
+        "enableStats": false,
+        "meshUpAxis": "z_up",
+        "transforms": {
+          "visible": false,
+          "showLabel": false,
+          "axisScale": 0.001,
+          "labelSize": 0.001
+        }
+      },
+      "transforms": {
+        "frame:world": {
+          "visible": false
+        },
+        "world": {
+          "visible": false
+        }
+      },
+      "topics": {
+        "/so100/view": {
+          "visible": true
+        }
+      },
+      "layers": {},
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "synchronize": false,
+      "imageMode": {},
+      "followTf": "world"
+    },
+    "3D!top": {
+      "title": "Vue de dessus",
+      "cameraState": {
+        "perspective": true,
+        "distance": 0.87,
+        "phi": 3,
+        "thetaOffset": 0,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOffset": [
+          0,
+          -0.055,
+          0.126
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovy": 43,
+        "near": 0.006,
+        "far": 50
+      },
+      "followMode": "follow-pose",
+      "scene": {
+        "backgroundColor": "#0c1524",
+        "enableStats": false,
+        "meshUpAxis": "z_up",
+        "transforms": {
+          "visible": false,
+          "showLabel": false,
+          "axisScale": 0.001,
+          "labelSize": 0.001
+        }
+      },
+      "transforms": {
+        "frame:world": {
+          "visible": false
+        },
+        "world": {
+          "visible": false
+        }
+      },
+      "topics": {
+        "/so100/view": {
+          "visible": true
+        }
+      },
+      "layers": {},
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "synchronize": false,
+      "imageMode": {},
+      "followTf": "world"
+    },
+    "Plot!positions": {
+      "title": "Angles articulaires",
+      "paths": [
+        {
+          "value": "/so100/sim/state.base_position_deg",
+          "label": "Base",
+          "color": "#5eb9ff",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/state.shoulder_position_deg",
+          "label": "Épaule",
+          "color": "#ffbf57",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/state.elbow_position_deg",
+          "label": "Coude",
+          "color": "#4bdbbf",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/state.wrist_position_deg",
+          "label": "Poignet",
+          "color": "#bb93ff",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/state.gripper_position_deg",
+          "label": "Pince",
+          "color": "#f17c9a",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        }
+      ],
+      "xAxisVal": "timestamp",
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "isSynced": true,
+      "yAxisLabel": "°",
+      "timeWindowMode": "sliding",
+      "followingViewWidth": 7.2
+    },
+    "Plot!velocity": {
+      "title": "Vitesses articulaires",
+      "paths": [
+        {
+          "value": "/so100/sim/state.base_velocity_deg_s",
+          "label": "Base",
+          "color": "#5eb9ff",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/state.shoulder_velocity_deg_s",
+          "label": "Épaule",
+          "color": "#ffbf57",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/state.elbow_velocity_deg_s",
+          "label": "Coude",
+          "color": "#4bdbbf",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/state.wrist_velocity_deg_s",
+          "label": "Poignet",
+          "color": "#bb93ff",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/state.gripper_velocity_deg_s",
+          "label": "Pince",
+          "color": "#f17c9a",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        }
+      ],
+      "xAxisVal": "timestamp",
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "isSynced": true,
+      "yAxisLabel": "°/s",
+      "timeWindowMode": "sliding",
+      "followingViewWidth": 7.2
+    },
+    "Plot!angles": {
+      "title": "Base   /   Suivi",
+      "paths": [
+        {
+          "value": "/so100/sim/state.base_target_deg",
+          "label": "Consigne",
+          "color": "#5eb9ff",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/state.base_position_deg",
+          "label": "MuJoCo",
+          "color": "#ffbf57",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        }
+      ],
+      "xAxisVal": "timestamp",
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "isSynced": true,
+      "yAxisLabel": "°",
+      "timeWindowMode": "sliding",
+      "followingViewWidth": 7.2
+    },
+    "Plot!err": {
+      "title": "Écarts articulaires",
+      "paths": [
+        {
+          "value": "/so100/sim/state.base_error_deg",
+          "label": "Base",
+          "color": "#5eb9ff",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/state.shoulder_error_deg",
+          "label": "Épaule",
+          "color": "#ffbf57",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/state.elbow_error_deg",
+          "label": "Coude",
+          "color": "#4bdbbf",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/state.wrist_error_deg",
+          "label": "Poignet",
+          "color": "#bb93ff",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        },
+        {
+          "value": "/so100/sim/state.gripper_error_deg",
+          "label": "Pince",
+          "color": "#f17c9a",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "showLine": true
+        }
+      ],
+      "xAxisVal": "timestamp",
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "isSynced": true,
+      "yAxisLabel": "°",
+      "timeWindowMode": "sliding",
+      "followingViewWidth": 7.2
+    },
+    "3D!cinema": {
+      "title": "SO-100   /   MuJoCo",
+      "cameraState": {
+        "perspective": true,
+        "distance": 0.87,
+        "phi": 63,
+        "thetaOffset": -32,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOffset": [
+          0,
+          -0.055,
+          0.126
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovy": 43,
+        "near": 0.006,
+        "far": 50
+      },
+      "followMode": "follow-pose",
+      "scene": {
+        "backgroundColor": "#0c1524",
+        "enableStats": false,
+        "meshUpAxis": "z_up",
+        "transforms": {
+          "visible": false,
+          "showLabel": false,
+          "axisScale": 0.001,
+          "labelSize": 0.001
+        }
+      },
+      "transforms": {
+        "frame:world": {
+          "visible": false
+        },
+        "world": {
+          "visible": false
+        }
+      },
+      "topics": {
+        "/so100/view": {
+          "visible": true
+        }
+      },
+      "layers": {},
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "synchronize": false,
+      "imageMode": {},
+      "followTf": "world"
+    },
+    "Tab!so100obstacles": {
+      "activeTabIdx": 0,
+      "tabs": [
+        {
+          "title": "01   Parcours",
+          "layout": {
+            "direction": "row",
+            "first": "3D!overview",
+            "second": {
+              "direction": "column",
+              "first": "Plot!clearance",
+              "second": {
+                "direction": "column",
+                "first": "Plot!height",
+                "second": "Plot!error",
+                "splitPercentage": 50
+              },
+              "splitPercentage": 34
+            },
+            "splitPercentage": 69
+          }
+        },
+        {
+          "title": "02   Deux angles",
+          "layout": {
+            "direction": "row",
+            "first": "3D!side",
+            "second": "3D!top",
+            "splitPercentage": 50
+          }
+        },
+        {
+          "title": "03   Articulations",
+          "layout": {
+            "direction": "column",
+            "first": {
+              "direction": "row",
+              "first": "Plot!positions",
+              "second": "Plot!velocity",
+              "splitPercentage": 50
+            },
+            "second": {
+              "direction": "row",
+              "first": "Plot!angles",
+              "second": "Plot!err",
+              "splitPercentage": 50
+            },
+            "splitPercentage": 50
+          }
+        },
+        {
+          "title": "04   Plein cadre",
+          "layout": "3D!cinema"
+        }
+      ]
+    }
+  },
+  "globalVariables": {},
+  "userNodes": {},
+  "linkedGlobalVariables": [],
+  "playbackConfig": {
+    "speed": 1,
+    "messageOrder": "receiveTime"
+  }
+}
