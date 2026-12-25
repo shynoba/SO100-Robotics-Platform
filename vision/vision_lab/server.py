@@ -463,7 +463,7 @@ class Lab:
                 except (OSError, ValueError, KeyError, TypeError):
                     raise APIError("Les classes sauvegardées du modèle sont invalides.")
         for item in state["exports"]:
-            if not isinstance(item, dict) or not ID_PATTERN.fullmatch(str(item.get("id", ""))) or item.get("format") not in ("ncnn", "onnx"):
+            if not isinstance(item, dict) or not ID_PATTERN.fullmatch(str(item.get("id", ""))) or item.get("format") not in ("ncnn", "onnx", "pivision8"):
                 raise APIError("Export sauvegardé invalide.")
             if not re.fullmatch(r"exports/[a-f0-9]{32}\.(zip|onnx)", item.get("file", "")):
                 raise APIError("Chemin d'export invalide.")
@@ -1168,8 +1168,8 @@ class Lab:
     def export(self, payload: dict) -> dict:
         self.require_yolo()
         fmt = payload.get("format", "ncnn")
-        if fmt not in ("ncnn", "onnx"):
-            raise APIError("Choisir un export NCNN ou ONNX.")
+        if fmt not in ("ncnn", "onnx", "pivision8"):
+            raise APIError("Choisir PiVision 8, NCNN ou ONNX.")
         imgsz = number(payload.get("imgsz", 640), "Taille image", 128, 1280, integer=True)
         if imgsz % 32:
             raise APIError("La taille d'image doit être un multiple de 32.")
@@ -1180,6 +1180,10 @@ class Lab:
             trained = self.model_job()
             if not trained:
                 raise APIError("Aucun modèle entraîné disponible.", 409)
+            if fmt == "pivision8":
+                if trained["config"]["model"] != "yolo26n.pt":
+                    raise APIError("PiVision 8 demande un entraînement YOLO26 nano.")
+                imgsz = [[192, 256], [224, 288], [256, 320]]
             job_id = uuid.uuid4().hex
             folder = self.data_dir / "jobs" / job_id
             folder.mkdir(parents=True, exist_ok=True)
@@ -1203,10 +1207,13 @@ class Lab:
             raise APIError("La conversion a produit un chemin de fichier invalide.")
         fmt = job["config"]["format"]
         export_id = uuid.uuid4().hex
-        dest = self.data_dir / "exports" / (export_id + (".zip" if fmt == "ncnn" else ".onnx"))
+        dest = self.data_dir / "exports" / (export_id + (".onnx" if fmt == "onnx" else ".zip"))
         dest.parent.mkdir(parents=True, exist_ok=True)
         manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
-        if fmt == "onnx":
+        if fmt == "pivision8":
+            from pivision_export import package
+            package(source, dest, job["dataset_version"])
+        elif fmt == "onnx":
             if not source.is_file() or source.suffix != ".onnx":
                 raise APIError("La conversion ONNX n'a produit aucun modèle ONNX.")
             shutil.copy2(source, dest)
@@ -1229,6 +1236,8 @@ class Lab:
         item = {"id": export_id, "format": fmt, "name": f"vision-lab-{manifest['version']}.{ 'zip' if fmt == 'ncnn' else 'onnx'}",
                 "url": f"/api/exports/{export_id}/file", "file": dest.relative_to(self.data_dir).as_posix(),
                 "created_at": now(), "job_id": job["id"], "dataset_version": manifest["version"]}
+        if fmt == "pivision8":
+            item["name"] = f"pivision8-{export_id[:12]}.zip"
         self.state["exports"].append(item)
         return item
 

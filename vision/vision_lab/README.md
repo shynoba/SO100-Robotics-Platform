@@ -1,18 +1,18 @@
-# Vision Lab
+# Vision Lab pour Mac · SO-100
 
-Une application locale pour apprendre au robot à reconnaître tes objets : préparer les images sur le Mac, entraîner un vrai modèle YOLO, vérifier ses détections, puis envoyer un export NCNN au Raspberry Pi.
+Entraîne un détecteur sur tes propres objets et livre ses trois profils au pilote du Raspberry Pi. Tu peux faire tout le parcours sur ton Mac, sans robot et sans compte GitHub.
 
-Les images, annotations et modèles restent dans le dossier `data/` sur ton Mac. L'interface n'a pas de mode démo ni de courbes inventées. La préparation du jeu d'images fonctionne sans installer YOLO.
+## Premier essai
 
-**Le moteur YOLO et les convertisseurs sont déjà installés dans le dossier livré sur ce Mac.** Tu peux lancer `Start.command` et commencer directement. L'archive ZIP propre conserve les fichiers de l'application ; si tu utilises cette archive ou déplaces l'application vers une autre machine, lance `Install-YOLO.command` pour recréer son environnement.
+1. Installe [Python 3.13 pour macOS](https://www.python.org/downloads/macos/) et décompresse le ZIP dans un dossier où tu souhaites conserver tes données. La configuration testée est un Mac Apple Silicon. Les versions fixées peuvent manquer sur Mac Intel.
+2. Ouvre Terminal dans ce dossier. Lance une fois `zsh Install-YOLO.command`, puis `zsh Start.command`. Le premier script installe les dépendances dans `.venv`. Le second ouvre [Vision Lab](http://127.0.0.1:8765). Garde le Terminal ouvert. Pour les sessions suivantes, seul le second script est nécessaire. Arrête le serveur avec Ctrl+C.
+3. Dans **Images**, crée une classe, par exemple « cube ». Photographie trois scènes distinctes ou importe-les séparément. Ajoute aussi des vues sans objet. Dans **Annoter**, encadre chaque objet de la classe et valide chaque image.
+4. Dans **Entraîner**, répartis les sessions entre entraînement, validation et test. Choisis **YOLO26 nano**, 320 px, lot de 2 et appareil automatique (MPS si disponible, sinon CPU). Le premier lancement peut télécharger les poids initiaux. Une époque suffit pour vérifier le parcours. Pour juger la qualité, compare plusieurs essais sur des scènes inédites.
+5. Dans **Tester & exporter**, teste une photo du lot réservé. Choisis **PiVision 8 → Exporter** et télécharge le ZIP après la conversion. Il contient trois graphes NCNN (256 × 192, 288 × 224 et 320 × 256), leurs poids, les noms de classes, la version du jeu et les empreintes des fichiers. Les dimensions sont indiquées en largeur × hauteur.
 
-## Démarrer en trois étapes
+**À partager en privé** — uniquement le fichier `pivision8-….zip` avec les résultats et les cas d’échec observés. Conserve le dossier `data/` et le modèle `best.pt` sur ton Mac. Évite de partager une sauvegarde de projet, elle peut contenir tes photos et un jeton. L’export **NCNN standard** et le bouton d’envoi au compagnon sont un parcours séparé.
 
-1. **Ouvre `Start.command` par double clic.** Le navigateur s'ouvre sur [Vision Lab local](http://127.0.0.1:8765). Laisse la fenêtre Terminal ouverte ; `Ctrl+C` arrête l'application. Il faut Python 3.10 ou plus récent. Si nécessaire, installe la version macOS depuis [Python.org](https://www.python.org/downloads/macos/).
-2. **Crée tes classes et ajoute des images.** Commence avec deux ou trois objets utiles pour le bras. Importe des photos, utilise la caméra du Mac, ou connecte le Raspberry avec les instructions ci-dessous. Dessine un rectangle autour de chaque objet visible, puis valide l'image.
-3. **Vérifie le jeu d'images et lance un premier entraînement.** Sur ce Mac, le moteur est prêt. Depuis une nouvelle copie du ZIP, ouvre d'abord `Install-YOLO.command` : cette installation télécharge le moteur et ses convertisseurs NCNN / ONNX dans `.venv/`. Arrête et relance ensuite `Start.command`. Le premier entraînement peut télécharger les poids du modèle préentraîné choisi. L'export n'installe aucun paquet automatiquement.
-
-Une première réussite concrète : obtenir un modèle qui détecte un de tes objets sur une photo qu'il n'a jamais vue, puis envoyer ce modèle au Pi. Les performances se mesurent ensuite avec ta caméra et tes scènes réelles.
+[Guide de réception sur le Pi](https://github.com/shynoba/SO100-Robotics-Platform/tree/main/vision) · [Dépendances testées](requirements-tested.txt) · [Licence du moteur Ultralytics](https://www.ultralytics.com/license)
 
 Le bouton de thème en haut à droite permet de passer du mode clair au mode sombre. Ton choix reste mémorisé dans ce navigateur ; au premier démarrage, l'application suit le thème de ton système. Changer de thème conserve le travail en cours.
 

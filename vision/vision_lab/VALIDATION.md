@@ -1,3 +1,7 @@
+# Export PiVision 8 · 25 décembre 2026
+
+Sur Mac M3, Python 3.13, entraînement CPU de YOLO26n pendant une époque à 320 px sur six images synthétiques, puis export NCNN aux trois formats. Contrôle de la forme des tenseurs et lecture par le détecteur local de PiVision. Cet essai vérifie le transfert de format. Il reste à mesurer la précision sur de vrais objets, le fonctionnement du tunnel et la cadence sur le Raspberry Pi. Les essais HTTP d’octobre ci-dessous concernent la version antérieure.
+
 # Ce qui a été vérifié
 
 Validation effectuée le 11 octobre 2026 sur le Mac, avec Python 3.13, Ultralytics 8.4.175 et PyTorch 2.14.1. Les versions des dépendances directes installées figurent dans `requirements-tested.txt`.

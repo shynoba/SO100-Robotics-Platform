@@ -15,7 +15,7 @@ TASK_PYTHON=""
 if [[ -x "$TASK_DIR/.venv/bin/python" ]]; then
   TASK_PYTHON="$TASK_DIR/.venv/bin/python"
 else
-  for candidate in python3 python3.13 python3.12 python3.11 python3.10; do
+  for candidate in python3.13 python3 python3.12 python3.11 python3.10; do
     if command -v "$candidate" >/dev/null 2>&1 && "$candidate" -c 'import sys; raise SystemExit(sys.version_info < (3, 10))' >/dev/null 2>&1; then
       TASK_PYTHON="$(command -v "$candidate")"
       break

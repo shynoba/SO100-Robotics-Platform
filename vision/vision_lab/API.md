@@ -32,6 +32,11 @@ Application locale, un projet persistant. Serveur Python standard library, boucl
 - `GET /api/jobs/{id}` -> job; `GET /api/state` jobs triés récent d'abord max 10.
 - job `{id,type:"train"|"export",status:"queued"|"running"|"done"|"failed"|"stopped",created_at,epoch,epochs,metrics:[{epoch,box_loss,map50,map5095,precision,recall}],log:[string],error?,config?,model_url?}`. Vrai CSV Ultralytics, reprendre jobs interrompus en stopped après restart. Model available si best.pt existe et statut done; associer class remap du snapshot.
 - `POST /api/predict` `{image_id?,data_url?,conf:0.35}` -> `{boxes:[{class_id,x,y,w,h,confidence,name}],elapsed_ms,model_version,metrics?}`. Réel best.pt seulement, no fake. Map names/classes du modèle entraîné snapshot même si projet modifié. Serial lock predict, processtype recommandé.
-- `POST /api/export` `{format:"ncnn"|"onnx",imgsz:640}` -> job. NCNN default recommandé Pi, conversion real. Pas quantization fictive. Prérequis réel. Exports liste téléchargement zip/fichier via `/api/exports/{id}/file`. NCNN zip contient modèles et labels snapshot et README + script d'inférence Pi. Peut inclure best.pt à part via model_url.
+- `POST /api/export` `{format:"pivision8"|"ncnn"|"onnx",imgsz:640}` -> job. NCNN default recommandé Pi, conversion real. Pas quantization fictive. Prérequis réel. Exports liste téléchargement zip/fichier via `/api/exports/{id}/file`. NCNN zip contient modèles et labels snapshot et README + script d'inférence Pi. Peut inclure best.pt à part via model_url.
 
 Serveur `python3 server.py --port 8765 --data-dir PATH`; static/ servi. Modules `worker.py` si besoin. Start.command Mac crée .venv si absent et lance serveur (aucune installation réseau silencieuse); Install-YOLO.command explicite installe requirements.txt. requirements optionnel Ultralytics et Pillow. `.gitignore`: data, .venv, __pycache__. Ne pas écrire test sur frontend implementation miroir.
+
+
+## PiVision 8
+
+Avec `{"format":"pivision8"}`, le dernier entraînement réussi doit être YOLO26 nano. Les dimensions sont fixes. Télécharger le ZIP via la liste des exports. Seul le format `ncnn` standard utilise `/api/pi/deploy`. Le lanceur PiVision attend `pivision.json` et les répertoires `256/`, `288/`, `320/`, chacun contenant `model.ncnn.bin`, `model.ncnn.param` et `metadata.yaml`.

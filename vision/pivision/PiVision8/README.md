@@ -1,6 +1,12 @@
+# PiVision 8 · essai d’un modèle entraîné sur Mac
+
+Depuis ce dossier, lancer `bash Live.command utilisateur@robot.local /chemin/pivision8-modele.zip` avec un ZIP issu du bouton **PiVision 8**. Le modèle est chargé pour cette session seulement. Le lanceur copie le ZIP dans un dossier privé sur le Pi et tente de le retirer en quittant. Après une coupure réseau, vérifier le dossier temporaire si nécessaire. Utiliser uniquement des modèles de provenance connue. Les empreintes détectent les erreurs de transfert, sans authentifier l’auteur.
+
+Le lecteur vérifie les fichiers, les classes et les trois dimensions. Le moteur charge les graphes préexportés depuis un dossier temporaire. Sans ZIP, les conversions V5 et leurs contrôles d’empreintes restent inchangés. [Parcours complet](../../README.md) · [Prérequis locaux](../README.md)
+
 # PiVision8 — réactivité et mesures
 
-Le dossier PiVision8 est la version de travail importée. Le pack v2 installe PiVision5 à côté (ignoré par Git jusqu’à revue des droits), ou définir PIVISION5_DIR vers une autre copie locale. Fermer les lanceurs de benchmark précédents. `bash PiVision8/Live.command utilisateur@robot.local`. Saisir le mot de passe sudo du Pi si demandé. Interface : http://127.0.0.1:18778. Le port du conteneur est 8778, publié en loopback seulement. Le moteur utilise l'image Docker existante, les fichiers de conversion et le détecteur V5 non modifiés. Le volume des modèles est en lecture seule. La caméra est celle du Mac, aucun accès aux moteurs.
+Le dossier PiVision8 est la version de travail importée. Le pack v2 installe PiVision5 à côté (ignoré par Git jusqu’à revue des droits), ou définir PIVISION5_DIR vers une autre copie locale. Fermer les lanceurs de benchmark précédents. `bash PiVision8/Live.command utilisateur@robot.local`. Saisir le mot de passe sudo du Pi si demandé. Interface : http://127.0.0.1:18778. Le port du conteneur est 8778, publié en loopback seulement. Le moteur utilise l’image Docker existante et le détecteur V5. Le volume des modèles est en lecture seule. La caméra est celle du Mac, aucun accès aux moteurs.
 
 ## Modes
 - Équilibré : cible de cadence (maximum logiciel), un seul calcul à la fois, au maximum deux requêtes en vol. Régulation de l'espacement des captures selon le temps de service, la file côté Pi et la fréquence de résultats périmés. La cadence réelle dépend aussi de la caméra et du réseau. Le plafond de 20 FPS peut être réduit à 18 ou 15.

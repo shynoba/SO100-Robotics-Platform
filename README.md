@@ -13,6 +13,16 @@ A development platform derived from the SO-100 manipulator, combining custom pow
 ![Proposed system architecture](architecture/SYS-002.svg)
 
 
+## PiVision · computer vision
+
+[**Download Vision Lab for Mac (ZIP)**](https://raw.githubusercontent.com/shynoba/SO100-Robotics-Platform/main/vision/SO100-Vision-Lab-Mac.zip) · [Mac → Raspberry Pi guide (FR)](vision/README.md) · [Measurements and method](vision/benchmarks/README.md)
+
+Annotate images and train YOLO26n locally on a Mac. The **PiVision 8** export produces three NCNN profiles for the existing Raspberry Pi 4 runtime. The Mac workflow runs independently of the robot. The kit includes source and setup scripts. Training dependencies and initial weights download separately.
+
+[![PiVision throughput and median delay on Raspberry Pi 4](vision/benchmarks/performance.svg)](vision/benchmarks/README.md)
+
+V7 delivered **18.22 results/s** in its longest fixed-settings segment. V6 at 256 px had the lowest median delay (**68 ms**). V8 returned **16.67 results/s** and displayed **14.87/s** with age filtering. These historical runs used different input settings. Recheck accuracy and latency on the Pi for each new model.
+
 ## MoveIt 2 obstacle planning
 
 [Run the simulation and plan on Raspberry Pi](simulation/moveit2/README.md) · [Foxglove Studio layout](foxglove/SO100_Studio.json)
@@ -122,7 +132,7 @@ Third-party components retain their respective licenses.
 ## Imported development sources
 
 - [PCB design and manufacturing](hardware/PCB_IMPORT.md) — V2.30 R11d prototype; supplied checks require reconciliation with the delivered file.
-- [PiVision8 and Vision Lab](vision/IMPORT_STATUS.md) — source baseline; V5 prerequisite supplied locally; exact model files still needed.
+- [PiVision8 and Vision Lab](vision/IMPORT_STATUS.md) — Mac training kit, NCNN export and local Pi runtime prerequisites.
 - [Mechanical print files](mechanical/STL_IMPORT.md) — supplied STL meshes; editable CAD not yet supplied.
 - [Vision technical notes (PDF)](docs/vision/Vision_Robotique.pdf).
 - [Import status and limitations](docs/IMPORT_2026-12-17.md).

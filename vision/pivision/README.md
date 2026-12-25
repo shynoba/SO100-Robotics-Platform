@@ -9,6 +9,9 @@ On the Mac, after local import and verification of SSH host keys:
 
 ```bash
 cd vision/pivision/PiVision8
+# Session with a collaborator’s PiVision 8 export
+bash Live.command user@robot.local "$HOME/Downloads/pivision8-example.zip"
+# After Ctrl+C, restart with the original model
 bash Live.command user@robot.local
 ```
 

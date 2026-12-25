@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="321" viewBox="0 0 960 321" role="img" aria-labelledby="title desc">
+<title id="title">PiVision on Raspberry Pi 4</title>
+<desc id="desc">Highest throughput in V7 at 18.22 FPS. Lowest median delay in V6 at 68 ms. Settings vary by run.</desc>
+<rect width="960" height="321" rx="14" fill="#101d2b"/>
+<g font-family="system-ui, sans-serif" fill="#f3f6fa" font-size="17">
+<g font-weight="600"><text x="26" y="38">Raspberry Pi 4</text><text x="212" y="38">Throughput · FPS ↑</text><text x="594" y="38">Median delay · ms ↓</text></g>
+<path d="M25 57H935" stroke="#394a60"/>
+<text x="26" y="89">Initial*</text>
+<rect x="212" y="76" width="246" height="14" rx="4" fill="#293d51"/><rect x="212" y="76" width="43.5" height="14" rx="4" fill="#45d6bd"/><text x="543" y="89" text-anchor="end" fill="#45d6bd" font-weight="600">3.54</text>
+<rect x="594" y="76" width="246" height="14" rx="4" fill="#293d51"/><rect x="594" y="76" width="226.0" height="14" rx="4" fill="#92b9ff"/><text x="925" y="89" text-anchor="end" fill="#92b9ff" font-weight="600">165.35</text>
+<text x="26" y="131">V6   /   320 px</text>
+<rect x="212" y="118" width="246" height="14" rx="4" fill="#293d51"/><rect x="212" y="118" width="114.0" height="14" rx="4" fill="#45d6bd"/><text x="543" y="131" text-anchor="end" fill="#45d6bd" font-weight="600">9.27</text>
+<rect x="594" y="118" width="246" height="14" rx="4" fill="#293d51"/><rect x="594" y="118" width="143.4" height="14" rx="4" fill="#92b9ff"/><text x="925" y="131" text-anchor="end" fill="#92b9ff" font-weight="600">104.90</text>
+<text x="26" y="173">V6   /   256 px</text>
+<rect x="212" y="160" width="246" height="14" rx="4" fill="#293d51"/><rect x="212" y="160" width="172.9" height="14" rx="4" fill="#45d6bd"/><text x="543" y="173" text-anchor="end" fill="#45d6bd" font-weight="600">14.06</text>
+<rect x="594" y="160" width="246" height="14" rx="4" fill="#293d51"/><rect x="594" y="160" width="92.9" height="14" rx="4" fill="#92b9ff"/><text x="925" y="173" text-anchor="end" fill="#92b9ff" font-weight="600">68.00</text>
+<text x="26" y="215">V7   /   256 px</text>
+<rect x="212" y="202" width="246" height="14" rx="4" fill="#293d51"/><rect x="212" y="202" width="224.1" height="14" rx="4" fill="#45d6bd"/><text x="543" y="215" text-anchor="end" fill="#45d6bd" font-weight="600">18.22</text>
+<rect x="594" y="202" width="246" height="14" rx="4" fill="#293d51"/><rect x="594" y="202" width="124.0" height="14" rx="4" fill="#92b9ff"/><text x="925" y="215" text-anchor="end" fill="#92b9ff" font-weight="600">90.70</text>
+<text x="26" y="257">V8   /   256 px</text>
+<rect x="212" y="244" width="246" height="14" rx="4" fill="#293d51"/><rect x="212" y="244" width="205.0" height="14" rx="4" fill="#45d6bd"/><text x="543" y="257" text-anchor="end" fill="#45d6bd" font-weight="600">16.67</text>
+<rect x="594" y="244" width="246" height="14" rx="4" fill="#293d51"/><rect x="594" y="244" width="134.5" height="14" rx="4" fill="#92b9ff"/><text x="925" y="257" text-anchor="end" fill="#92b9ff" font-weight="600">98.40</text>
+<text x="26" y="300" font-size="14" fill="#b9c9de">* Estimated from serial cycles. Camera settings and input sizes vary across runs.   ·   December 2026</text></g></svg>

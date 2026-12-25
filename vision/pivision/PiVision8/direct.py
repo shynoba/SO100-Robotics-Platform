@@ -12,8 +12,7 @@ import ncnn
 from io import BytesIO
 from PIL import Image
 from fast_ncnn import Detector
-from essais import SRC, convert
-from profils import derive
+from bundle import load_bundle
 
 BASE = Path(__file__).resolve().parent
 HOST = '127.0.0.1:18778'
@@ -85,16 +84,22 @@ class Engine:
 def owner(folder):
     try:
         cv2.setNumThreads(1)
-        root = Path(folder)/'rect_ncnn_model'
-        convert(SRC,root)
-        models = {'320':root}
-        for w in (288,256):
-            try: models[str(w)] = derive(root,w,folder)
-            except (ValueError,OSError) as exc: print('Profil ignoré',w,exc,flush=True)
+        bundle = BASE / 'pivision.zip'
+        if bundle.exists():
+            models = load_bundle(bundle, folder)
+        else:
+            from essais import SRC, convert
+            from profils import derive
+            root = Path(folder)/'rect_ncnn_model'
+            convert(SRC,root)
+            models = {'320':root}
+            for w in (288,256):
+                try: models[str(w)] = derive(root,w,folder)
+                except (ValueError,OSError) as exc: print('Profil ignoré',w,exc,flush=True)
         engine = Engine(models)
         default = '256' if '256' in models else '320'
         engine.select((default,'4T-direct'))
-        STATE.update(models={k:{'width':int(k),'height':{'320':256,'288':224,'256':192}[k]} for k in models},ready=True,progress='Prêt')
+        STATE.update(models={k:{'width':int(k),'height':{'320':256,'288':224,'256':192}[k]} for k in models},ready=True,progress='Prêt · ZIP PiVision 8' if bundle.exists() else 'Prêt · référence')
         print('PiVision8 prêt :',list(models),flush=True)
         while True:
             job = JOBS.get()

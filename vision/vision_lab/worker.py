@@ -44,6 +44,9 @@ def run(config: dict, job_dir: Path) -> dict:
         return {"ok": True, "model_path": str(best)}
     if mode == "export":
         model = YOLO(config["model_path"])
+        if config["format"] == "pivision8":
+            from pivision_export import convert
+            return {"ok": True, "export_path": str(convert(model, job_dir))}
         exported = model.export(format=config["format"], imgsz=config["imgsz"], device="cpu")
         path = Path(exported).resolve()
         if not path.exists():
