@@ -25,3 +25,7 @@ Depuis la racine du dépôt, exécuter `python3 vision/benchmarks/report.py`. Le
 - Les largeurs réseau sont 320 puis 256 px en V6 (hauteurs absentes des journaux), 256 × 192 en V7 et V8. Les JPEG sont respectivement 640 × 360 à 80 %, 320 × 180 à 65 %, 320 × 180 à 45 % et 256 × 144 à 65 %. V7 et V8 utilisent le mode Performance (`overlap`).
 - **Débit** = (N − 1) / intervalle en secondes entre la première et la dernière fin. Pour l’affichage on compte uniquement les `drawn=true` après la première fin. Une image sans objet compte aussi. **Détecteur** = `ms`. **Total** = `total` côté client, de la préparation à la fin du traitement de la réponse, rendu éventuel compris. L’exposition du capteur et le mouvement du bras ne sont pas chronométrés.
 - p50 désigne la médiane. p95 et p99 utilisent les rangs supérieurs de la série triée. Pour comparer deux nouveaux modèles, appliquer le [protocole VIS-001](../VIS-001_Benchmark.md) sur les mêmes images et conserver les résultats de précision par classe.
+
+## Reproduire le tableau du dépôt
+
+Le [tableau I en SVG](table.svg) utilise les mêmes séquences et statistiques que ce rapport. Depuis la racine du dépôt, lancer `python3 vision/benchmarks/build_table.py` avec LaTeX, les paquets `standalone`, `array` et `booktabs`, ainsi que `dvisvgm`. Le script remplit le [gabarit LaTeX](table.tex) et convertit les caractères en tracés vectoriels.

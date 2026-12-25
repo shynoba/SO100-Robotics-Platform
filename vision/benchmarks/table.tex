@@ -1,0 +1,35 @@
+% Run python3 build_table.py to supply rows from timings.csv.
+\documentclass[border=0pt]{standalone}
+\usepackage{booktabs}
+\usepackage{array}
+\newcommand{\best}[1]{\textbf{#1}}
+\newcommand{\down}{\ensuremath{\downarrow}}
+\newcommand{\up}{\ensuremath{\uparrow}}
+\begin{document}
+\begin{minipage}{466pt}
+\centering
+{\small TABLE I\par}
+\vspace{3pt}
+{\large\scshape Real-time object detection on Raspberry Pi 4\par}
+\vspace{4pt}
+{\small YOLO26n with NCNN \quad $\cdot$ \quad December 2026\par}
+\vspace{8pt}
+\renewcommand{\arraystretch}{1.34}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrrr@{}}
+\toprule
+\textbf{Pipeline} & \textbf{Input width} & \textbf{Inference} &
+\multicolumn{2}{c}{\textbf{Total latency}} & \textbf{Throughput}\\
+\cmidrule(lr){4-5}
+ & (px) & p50 (ms) \down & p50 (ms) \down & p95 (ms) \down & FPS \up \\
+\midrule
+\input{rows.tex}
+\bottomrule
+\end{tabular*}
+\par\vspace{6pt}
+\raggedright\small
+\textbf{Bold} marks the best observed value. \quad
+\down\ Lower is better. \quad \up\ Higher is better.\par
+\vspace{2pt}
+$^{*}$Baseline FPS are estimated from sequential cycles. Input and camera settings varied across runs.
+\end{minipage}
+\end{document}

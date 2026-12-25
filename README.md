@@ -21,6 +21,8 @@ Annotate images and train YOLO26n locally on a Mac. The **PiVision 8** export pr
 
 [![PiVision throughput and median delay on Raspberry Pi 4](vision/benchmarks/performance.svg)](vision/benchmarks/README.md)
 
+[![Table I. PiVision inference, median and 95th percentile latency, and throughput on Raspberry Pi 4](vision/benchmarks/table.svg)](vision/benchmarks/README.md)
+
 V7 delivered **18.22 results/s** in its longest fixed-settings segment. V6 at 256 px had the lowest median delay (**68 ms**). V8 returned **16.67 results/s** and displayed **14.87/s** with age filtering. These historical runs used different input settings. Recheck accuracy and latency on the Pi for each new model.
 
 ## MoveIt 2 obstacle planning
